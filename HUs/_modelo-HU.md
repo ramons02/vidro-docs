@@ -6,7 +6,7 @@
 
 **Módulo:** (ex.: Orçamentos, Esquadrias, Clientes, Usuários)
 **Fase:** MVP | F2 | F3
-**Requisitos:** (ex.: RF01, RN02, RNF03; preencher quando existir a pasta `requisitos/`)
+**Requisitos:** (opcional; ex.: RF01, RN02, RNF03, quando existir a pasta `requisitos/`)
 
 ## Critérios de aceite
 1. **Dado** (situação inicial), **quando** (ação), **então** (resultado esperado).
