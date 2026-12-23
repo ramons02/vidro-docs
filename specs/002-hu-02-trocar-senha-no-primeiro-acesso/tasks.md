@@ -6,31 +6,31 @@
 
 ## Fase 1: Base da API
 
-- [ ] T001 Criar `vidro-api/src/main/resources/db/migration/V2_1__senha_provisoria_validade.sql` (data-model.md, FR-008)
-- [ ] T002 Acrescentar `senhaProvisoriaExpiraEm` em `vidro-api/src/main/java/br/com/artevidros/business/usuarios/UsuarioModel.java` e no `UsuarioRepository` (FR-008)
+- [x] T001 Criar `vidro-api/src/main/resources/db/migration/V2_1__senha_provisoria_validade.sql` (data-model.md, FR-008)
+- [x] T002 Acrescentar `senhaProvisoriaExpiraEm` em `vidro-api/src/main/java/br/com/artevidros/business/usuarios/UsuarioModel.java` e no `UsuarioRepository` (FR-008)
 
 ## Fase 2: API da troca (Cenários 1, 2 e 3)
 
 ### Testes primeiro
 
-- [ ] T003 [P] [C2] Teste unitário de `SenhaPolitica` (8 a 128 caracteres, letra e número, igual à atual, confirmação), FR-002, CA-2, em `vidro-api/src/test/java/br/com/artevidros/usuarios/SenhaPoliticaTest.java`
-- [ ] T004 [P] [C1] Teste de troca com sucesso (hash novo, `senha_provisoria = false`, validade nula, `LoginDTO`, cookie, "Senha alterada com sucesso."), FR-004, CA-4, em `.../auth/TrocarSenhaSucessoTest.java`
-- [ ] T005 [P] [C2] Teste de regras violadas (400 com `erros` por campo e mensagem literal), FR-002 e FR-012, CA-2 e SC-002, em `.../auth/TrocarSenhaValidacaoTest.java`
-- [ ] T006 [P] [C1] Teste de que a provisória é recusada após a troca e de que as sessões anteriores foram revogadas, FR-005, CA-5 e SC-002, em `.../auth/TrocarSenhaProvisoriaRecusadaTest.java`
-- [ ] T007 [P] [C1] Teste de escopo: sessão restrita só alcança troca e sair (403 nas demais), sessão completa recebe 403 na troca, sem token recebe 401, FR-009 e SC-005, em `.../auth/TrocarSenhaEscopoTest.java`
-- [ ] T008 [P] [C1] Teste de provisória vencida: login 403 com senha correta e 401 genérico com senha errada, FR-008, em `.../auth/ProvisoriaVencidaTest.java`
-- [ ] T009 [P] [C3] Teste de cancelar e sair: `sair` com token restrito revoga a sessão e mantém `senha_hash` e a provisória, FR-006, CA-6, em `.../auth/CancelarTrocaTest.java`
-- [ ] T010 [P] [C1] Teste de que nenhuma senha aparece nos registros e de que a resposta envia `Cache-Control: no-store`, FR-010 e SC-004, em `.../auth/TrocarSenhaSemSegredoEmLogTest.java`
+- [x] T003 [P] [C2] Teste unitário de `SenhaPolitica` (8 a 128 caracteres, letra e número, igual à atual, confirmação), FR-002, CA-2, em `vidro-api/src/test/java/br/com/artevidros/usuarios/SenhaPoliticaTest.java`
+- [x] T004 [P] [C1] Teste de troca com sucesso (hash novo, `senha_provisoria = false`, validade nula, `LoginDTO`, cookie, "Senha alterada com sucesso."), FR-004, CA-4, em `.../auth/TrocarSenhaSucessoTest.java`
+- [x] T005 [P] [C2] Teste de regras violadas (400 com `erros` por campo e mensagem literal), FR-002 e FR-012, CA-2 e SC-002, em `.../auth/TrocarSenhaValidacaoTest.java`
+- [x] T006 [P] [C1] Teste de que a provisória é recusada após a troca e de que as sessões anteriores foram revogadas, FR-005, CA-5 e SC-002, em `.../auth/TrocarSenhaProvisoriaRecusadaTest.java`
+- [x] T007 [P] [C1] Teste de escopo: sessão restrita só alcança troca e sair (403 nas demais), sessão completa recebe 403 na troca, sem token recebe 401, FR-009 e SC-005, em `.../auth/TrocarSenhaEscopoTest.java`
+- [x] T008 [P] [C1] Teste de provisória vencida: login 403 com senha correta e 401 genérico com senha errada, FR-008, em `.../auth/ProvisoriaVencidaTest.java`
+- [x] T009 [P] [C3] Teste de cancelar e sair: `sair` com token restrito revoga a sessão e mantém `senha_hash` e a provisória, FR-006, CA-6, em `.../auth/CancelarTrocaTest.java`
+- [x] T010 [P] [C1] Teste de que nenhuma senha aparece nos registros e de que a resposta envia `Cache-Control: no-store`, FR-010 e SC-004, em `.../auth/TrocarSenhaSemSegredoEmLogTest.java`
 
 ### Implementação
 
-- [ ] T011 `SenhaPolitica` (regras de tamanho, composição e diferença) em `vidro-api/src/main/java/br/com/artevidros/business/usuarios/SenhaPolitica.java` (FR-002)
-- [ ] T012 `JwtService` e filtro JWT: escopo `TROCA_SENHA` recebe só `ROLE_TROCA_SENHA` em `vidro-api/src/main/java/br/com/artevidros/business/auth/JwtService.java` e `config/SecurityConfig.java` (FR-009)
-- [ ] T013 `UsuarioService.trocarSenha` (hash Argon2id, zera provisória e validade, revoga sessões da conta) em `business/usuarios/UsuarioService.java` (FR-004, FR-005)
-- [ ] T014 `AuthService.trocarSenha` e verificação de vencimento da provisória no `login` em `business/auth/AuthService.java` (FR-008)
-- [ ] T015 `TrocarSenhaRequest` e `POST /api/auth/trocar-senha` com `@PreAuthorize("hasRole('TROCA_SENHA')")`, `Cache-Control: no-store` e erros por campo, em `business/auth/AuthController.java` (FR-004, FR-010, FR-012)
+- [x] T011 `SenhaPolitica` (regras de tamanho, composição e diferença) em `vidro-api/src/main/java/br/com/artevidros/business/usuarios/SenhaPolitica.java` (FR-002)
+- [x] T012 `JwtService` e filtro JWT: escopo `TROCA_SENHA` recebe só `ROLE_TROCA_SENHA` em `vidro-api/src/main/java/br/com/artevidros/business/auth/JwtService.java` e `config/SecurityConfig.java` (FR-009)
+- [x] T013 `UsuarioService.trocarSenha` (hash Argon2id, zera provisória e validade, revoga sessões da conta) em `business/usuarios/UsuarioService.java` (FR-004, FR-005)
+- [x] T014 `AuthService.trocarSenha` e verificação de vencimento da provisória no `login` em `business/auth/AuthService.java` (FR-008)
+- [x] T015 `TrocarSenhaRequest` e `POST /api/auth/trocar-senha` com `@PreAuthorize("hasRole('TROCA_SENHA')")`, `Cache-Control: no-store` e erros por campo, em `business/auth/AuthController.java` (FR-004, FR-010, FR-012)
 - [ ] T016 Atualizar `vidro-infra/scripts/criar-administradores.sh` para gravar a validade de 7 dias da provisória (FR-008)
-- [ ] T017 Regressão da HU-01: rodar `LoginSucessoTest`, `SessaoRestritaTest` e `ControllersProtegidosTest` e ajustar o que o vencimento e a autoridade nova alterarem (FR-009)
+- [x] T017 Regressão da HU-01: rodar `LoginSucessoTest`, `SessaoRestritaTest` e `ControllersProtegidosTest` e ajustar o que o vencimento e a autoridade nova alterarem (FR-009)
 
 **Ponto de verificação**: `mvn test` verde; troca funciona por `curl` com o token restrito.
 
