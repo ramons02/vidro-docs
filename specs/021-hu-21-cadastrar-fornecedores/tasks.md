@@ -42,25 +42,25 @@
 
 ### Testes primeiro
 
-- [ ] T022 [P] [C1] Teste da lista (itens, estado vazio, ordenação, filtro de inativos e link `wa.me` do ícone de WhatsApp), FR-001, FR-014, CA-1, em `vidro-app/src/tests/FornecedorLista.test.tsx`
-- [ ] T023 [P] [C2] Teste do formulário: validações no aparelho, máscara de telefone, botão desabilitado durante o envio, FR-002, FR-011, CA-2, em `vidro-app/src/tests/FornecedorForm.test.tsx`
-- [ ] T024 [P] [C3] Teste da escolha de fornecedor no cadastro de material (só ativos, "Sem fornecedor", marca "(inativo)"), FR-005, FR-009, CA-3, em `vidro-app/src/tests/FornecedorSelect.test.tsx`
-- [ ] T025 [P] [C4] Teste do diálogo de remoção: em uso oferece "Inativar"; sem uso confirma, FR-006, FR-007, CA-4, em `vidro-app/src/tests/FornecedorRemocao.test.tsx`
-- [ ] T026 [P] [C2] Teste de sem conexão: "Esta ação precisa de conexão." e dados mantidos, em `vidro-app/src/tests/FornecedorOffline.test.tsx`
-- [ ] T027 [P] Teste e2e do fluxo completo (cadastrar, editar, vincular, remover em uso, inativar, reativar), CA-1 a CA-4, em `vidro-app/e2e/fornecedores.spec.ts`
+- [x] T022 [P] [C1] Teste da lista (itens, estado vazio, ordenação, filtro de inativos e link `wa.me` do ícone de WhatsApp), FR-001, FR-014, CA-1, em `vidro-app/src/tests/FornecedorLista.test.tsx`
+- [x] T023 [P] [C2] Teste do formulário: validações no aparelho, máscara de telefone, botão desabilitado durante o envio, FR-002, FR-011, CA-2, em `vidro-app/src/tests/FornecedorForm.test.tsx`
+- [x] T024 [P] [C3] Teste da escolha de fornecedor no cadastro de material (só ativos, "Sem fornecedor", marca "(inativo)"), FR-005, FR-009, CA-3, em `vidro-app/src/tests/FornecedorSelect.test.tsx`
+- [x] T025 [P] [C4] Teste do diálogo de remoção: em uso oferece "Inativar"; sem uso confirma, FR-006, FR-007, CA-4, em `vidro-app/src/tests/FornecedorRemocao.test.tsx`
+- [x] T026 [P] [C2] Teste de sem conexão: "Esta ação precisa de conexão." e dados mantidos, em `vidro-app/src/tests/FornecedorOffline.test.tsx`
+- [x] T027 [P] Teste e2e do fluxo completo (cadastrar, editar, vincular, remover em uso, inativar, reativar), CA-1 a CA-4, em `vidro-app/e2e/fornecedores.spec.ts`
 
 ### Implementação
 
-- [ ] T028 Cliente da API e formatação de telefone e link `wa.me` em `vidro-app/src/lib/fornecedores/api.ts` e `formatar.ts` (FR-012, FR-014)
-- [ ] T029 `FornecedorLista` com ícone de WhatsApp, filtro "Mostrar inativos" e "Reativar" em `vidro-app/src/components/fornecedores/FornecedorLista.tsx` (FR-001, FR-008, FR-014)
-- [ ] T030 `FornecedorForm` (nome, telefone, WhatsApp, categorias, descrição, prazo) em `vidro-app/src/components/fornecedores/FornecedorForm.tsx` (FR-002, FR-003, FR-011)
-- [ ] T031 Diálogo de remoção e inativação em `vidro-app/src/components/fornecedores/FornecedorRemocao.tsx` (FR-006, FR-007)
-- [ ] T032 `FornecedorSelect` no cadastro de material em `vidro-app/src/components/fornecedores/FornecedorSelect.tsx` e uso em `vidro-app/src/app/sistema/materiais/` (FR-005, FR-009)
-- [ ] T033 Integrar a seção Fornecedores à tela Materiais, com aviso de conexão ao salvar offline, em `vidro-app/src/app/sistema/materiais/page.tsx`
+- [x] T028 Cliente da API e formatação de telefone e link `wa.me` em `vidro-app/src/lib/fornecedores/api.ts` e `formatar.ts` (FR-012, FR-014)
+- [x] T029 `FornecedorLista` com ícone de WhatsApp, filtro "Mostrar inativos" e "Reativar" em `vidro-app/src/components/fornecedores/FornecedorLista.tsx` (FR-001, FR-008, FR-014)
+- [x] T030 `FornecedorForm` (nome, telefone, WhatsApp, categorias, descrição, prazo) em `vidro-app/src/components/fornecedores/FornecedorForm.tsx` (FR-002, FR-003, FR-011)
+- [x] T031 Diálogo de remoção e inativação em `vidro-app/src/components/fornecedores/FornecedorRemocao.tsx` (FR-006, FR-007)
+- [x] T032 `FornecedorSelect` no cadastro de material em `vidro-app/src/components/fornecedores/FornecedorSelect.tsx` e uso em `vidro-app/src/app/sistema/materiais/` (FR-005, FR-009)
+- [x] T033 Integrar a seção Fornecedores à tela Materiais, com aviso de conexão ao salvar offline, em `vidro-app/src/app/sistema/materiais/page.tsx`
 
 ## Fase 4: Verificação e acabamento
 
-- [ ] T034 [P] Conferir a seção em 320, 390 e 820 px e desktop, sem rolagem horizontal e com alvos de toque de ao menos 44 px (FR-013, SC-003)
+- [x] T034 [P] Conferir a seção em 320, 390 e 820 px e desktop, sem rolagem horizontal e com alvos de toque de ao menos 44 px (FR-013, SC-003)
 - [ ] T035 Executar o roteiro de `quickstart.md`, medir o cadastro (SC-001, até 1 min) e a lista (SC-005) e registrar no pull request
 - [ ] T036 Rodar `tsc --noEmit`, build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji, sem menção a IA)
 
