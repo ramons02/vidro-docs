@@ -11,7 +11,7 @@
 
 ### Controle da nota no orçamento
 1. **Dado** um orçamento novo sem cliente, **quando** criado, **então** o campo "Solicitar nota fiscal" (solicitar_nf) vem desmarcado.
-2. **Dado** um cliente com CNPJ (14 caracteres), **quando** o administrador o escolher no orçamento, **então** o campo é marcado automaticamente e a tela mostra o alerta discreto "Para clientes PJ (CNPJ), a emissão de nota fiscal é obrigatória para MEI."
+2. **Dado** um cliente com CNPJ (14 caracteres), **quando** o administrador o escolher no orçamento, **então** o campo é marcado automaticamente, não pode ser desmarcado e a tela mostra o alerta discreto "Para clientes PJ (CNPJ), a emissão de nota fiscal é obrigatória para MEI."
 3. **Dado** um cliente com CPF ou sem documento, **quando** o administrador o escolher no orçamento, **então** o campo é marcado automaticamente.
 4. **Dado** um cliente com CPF ou sem documento, **quando** o administrador desmarcar o campo, **então** a tela avisa "Confirme com a contadora se esta venda pode ficar sem nota individual." e aceita a escolha.
 
@@ -43,7 +43,7 @@
 - Se o código 07.06.02 vale quando o material é fornecido pela vidraçaria: a descrição oficial do item 7.06 fala em material fornecido pelo tomador.
 - O que entra como serviço: sugestão de usar o valor da instalação do orçamento, e como materiais os itens.
 - Como o desconto é dividido entre materiais e serviços para a emissão das notas.
-- Se a marcação de cliente PJ pode ser desfeita.
+- Se existe caso em que a venda a cliente PJ fica sem nota (o sistema não permite desmarcar).
 - Se a vidraçaria emitirá nota em cada venda a pessoa física ou usará a declaração anual (DASN-SIMEI) no lugar dela, e se isso já foi regulamentado.
 - Qual documento será usado para os materiais (NF-e ou Nota Fiscal Fácil).
 
