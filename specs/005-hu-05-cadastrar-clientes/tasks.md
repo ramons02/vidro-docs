@@ -6,31 +6,31 @@
 
 ## Fase 1: Base da API
 
-- [ ] T001 Criar `vidro-api/src/main/resources/db/migration/V5_1__criar_clientes.sql` (data-model.md)
-- [ ] T002 [P] Gerar o módulo `clientes` com a skill `java-arquitetura` em `vidro-api/src/main/java/br/com/artevidros/business/clientes/` (Model, DTO, Request, Mapper, Repository, Service, Validation, Controller) com os campos do data-model.md
-- [ ] T003 [P] Criar as interfaces `VinculoClienteVerificador` e `HistoricoClienteFonte` e `HistoricoItemDTO` em `business/clientes/` (FR-007, FR-008)
+- [x] T001 Criar `vidro-api/src/main/resources/db/migration/V5_1__criar_clientes.sql` (data-model.md)
+- [x] T002 [P] Gerar o módulo `clientes` com a skill `java-arquitetura` em `vidro-api/src/main/java/br/com/artevidros/business/clientes/` (Model, DTO, Request, Mapper, Repository, Service, Validation, Controller) com os campos do data-model.md
+- [x] T003 [P] Criar as interfaces `VinculoClienteVerificador` e `HistoricoClienteFonte` e `HistoricoItemDTO` em `business/clientes/` (FR-007, FR-008)
 
 ## Fase 2: API de clientes (Cenários 1, 2, 4 e 5)
 
 ### Testes primeiro
 
-- [ ] T004 [P] [C1] Teste unitário de normalização (nome sem acento e em minúsculas, telefone só dígitos, e-mail em minúsculas, vazio vira nulo) com casos compartilhados com o app, FR-002 e FR-004, CA-2, em `vidro-api/src/test/java/br/com/artevidros/clientes/NormalizacaoClienteTest.java`
-- [ ] T005 [P] [C1] Teste de listagem e busca (nome com e sem acento, parte do telefone, só ativos, ordem, lista vazia), FR-001 e FR-002, CA-1 e CA-2, em `.../clientes/ListarBuscarClientesTest.java`
-- [ ] T006 [P] [C2] Teste de cadastro com sucesso (completo e só com nome), FR-003 e FR-004, CA-3, em `.../clientes/CadastrarClienteTest.java`
-- [ ] T007 [P] [C2] Teste de validações (nome vazio, tamanhos, telefone fora de 10 ou 11 dígitos, e-mail inválido) sem eco do valor digitado, FR-004 e FR-014, CA-3, em `.../clientes/CadastrarClienteValidacaoTest.java`
-- [ ] T008 [P] [C2] Teste de cadastro idempotente por `idLocal` (201 e depois 200 sem duplicar), FR-012 e SC-005, em `.../clientes/CadastroIdempotenteTest.java`
-- [ ] T009 [P] [C2] Teste de edição (mesmas validações, 404) e de desativar e reativar (some da lista padrão, aparece com `incluirDesativados`), FR-008 e FR-010, em `.../clientes/EditarDesativarClienteTest.java`
-- [ ] T010 [P] [C5] Teste de remoção: sem vínculo apaga de fato; com vínculo (verificador simulado) responde 409 com a mensagem e `podeDesativar`, FR-008 e FR-009, CA-6, em `.../clientes/RemoverClienteTest.java`
-- [ ] T011 [P] [C4] Teste do histórico: junta as fontes simuladas, ordena por data decrescente, lista vazia sem fontes, 404, FR-006 e FR-007, CA-5, em `.../clientes/HistoricoClienteTest.java`
-- [ ] T012 [P] [C1] Teste de que nenhum dado pessoal aparece nos registros nem nas mensagens de erro e de que as respostas enviam `Cache-Control: no-store`, FR-014, FR-015 e SC-004, em `.../clientes/ClientesSemDadoPessoalEmLogTest.java`
-- [ ] T013 [P] Teste de que o controlador exige Administrador (401 sem token, 403 com token `TROCA_SENHA`) e entra em `ControllersProtegidosTest`, FR-015, em `.../ControllersProtegidosTest.java`
+- [x] T004 [P] [C1] Teste unitário de normalização (nome sem acento e em minúsculas, telefone só dígitos, e-mail em minúsculas, vazio vira nulo) com casos compartilhados com o app, FR-002 e FR-004, CA-2, em `vidro-api/src/test/java/br/com/artevidros/clientes/NormalizacaoClienteTest.java`
+- [x] T005 [P] [C1] Teste de listagem e busca (nome com e sem acento, parte do telefone, só ativos, ordem, lista vazia), FR-001 e FR-002, CA-1 e CA-2, em `.../clientes/ListarBuscarClientesTest.java`
+- [x] T006 [P] [C2] Teste de cadastro com sucesso (completo e só com nome), FR-003 e FR-004, CA-3, em `.../clientes/CadastrarClienteTest.java`
+- [x] T007 [P] [C2] Teste de validações (nome vazio, tamanhos, telefone fora de 10 ou 11 dígitos, e-mail inválido) sem eco do valor digitado, FR-004 e FR-014, CA-3, em `.../clientes/CadastrarClienteValidacaoTest.java`
+- [x] T008 [P] [C2] Teste de cadastro idempotente por `idLocal` (201 e depois 200 sem duplicar), FR-012 e SC-005, em `.../clientes/CadastroIdempotenteTest.java`
+- [x] T009 [P] [C2] Teste de edição (mesmas validações, 404) e de desativar e reativar (some da lista padrão, aparece com `incluirDesativados`), FR-008 e FR-010, em `.../clientes/EditarDesativarClienteTest.java`
+- [x] T010 [P] [C5] Teste de remoção: sem vínculo apaga de fato; com vínculo (verificador simulado) responde 409 com a mensagem e `podeDesativar`, FR-008 e FR-009, CA-6, em `.../clientes/RemoverClienteTest.java`
+- [x] T011 [P] [C4] Teste do histórico: junta as fontes simuladas, ordena por data decrescente, lista vazia sem fontes, 404, FR-006 e FR-007, CA-5, em `.../clientes/HistoricoClienteTest.java`
+- [x] T012 [P] [C1] Teste de que nenhum dado pessoal aparece nos registros nem nas mensagens de erro e de que as respostas enviam `Cache-Control: no-store`, FR-014, FR-015 e SC-004, em `.../clientes/ClientesSemDadoPessoalEmLogTest.java`
+- [x] T013 [P] Teste de que o controlador exige Administrador (401 sem token, 403 com token `TROCA_SENHA`) e entra em `ControllersProtegidosTest`, FR-015, em `.../ControllersProtegidosTest.java`
 
 ### Implementação
 
-- [ ] T014 `ClienteValidation` e normalização (`nome`, `nome_busca` com `java.text.Normalizer`, telefone, e-mail) em `business/clientes/ClienteValidation.java` e `ClienteMapper.java` (FR-002, FR-004)
-- [ ] T015 `ClienteRepository` (JdbcTemplate: lista, busca, por id, por `id_local`, inserir, atualizar, alternar situação, apagar) em `business/clientes/ClienteRepository.java` (FR-001, FR-002, FR-012)
-- [ ] T016 `ClienteService`: cadastro idempotente, edição, desativar, reativar, remover com consulta a `List<VinculoClienteVerificador>` (e violação de chave estrangeira tratada como vínculo, 409) e histórico a partir de `List<HistoricoClienteFonte>`, em `business/clientes/ClienteService.java` (FR-003, FR-007 a FR-010, FR-012)
-- [ ] T017 `ClienteController` com `@PreAuthorize("hasRole('ADMIN')")` na classe, rotas do contrato, 409 de vínculo e `Cache-Control: no-store`, em `business/clientes/ClienteController.java` (FR-015)
+- [x] T014 `ClienteValidation` e normalização (`nome`, `nome_busca` com `java.text.Normalizer`, telefone, e-mail) em `business/clientes/ClienteValidation.java` e `ClienteMapper.java` (FR-002, FR-004)
+- [x] T015 `ClienteRepository` (JdbcTemplate: lista, busca, por id, por `id_local`, inserir, atualizar, alternar situação, apagar) em `business/clientes/ClienteRepository.java` (FR-001, FR-002, FR-012)
+- [x] T016 `ClienteService`: cadastro idempotente, edição, desativar, reativar, remover com consulta a `List<VinculoClienteVerificador>` (e violação de chave estrangeira tratada como vínculo, 409) e histórico a partir de `List<HistoricoClienteFonte>`, em `business/clientes/ClienteService.java` (FR-003, FR-007 a FR-010, FR-012)
+- [x] T017 `ClienteController` com `@PreAuthorize("hasRole('ADMIN')")` na classe, rotas do contrato, 409 de vínculo e `Cache-Control: no-store`, em `business/clientes/ClienteController.java` (FR-015)
 
 **Ponto de verificação**: `mvn test` verde; cadastro, busca, remoção e histórico funcionam por `curl`.
 
