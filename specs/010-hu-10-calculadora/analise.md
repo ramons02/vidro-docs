@@ -54,3 +54,7 @@ Conformidade: sem violação de princípio; a tabela de complexidade do plano n�
 ## Lacunas em aberto
 
 Nenhuma.
+
+## Alinhamento entre HUs (2026-12-23)
+
+A HU-11 estende `Arredondamento`, `CalculoVidro`, `calculo.ts` e `vetores-calculo.json` criados aqui. A lista de vidros vem da base local (HU-22) com os campos de material da HU-06 (`id`, `nome`, `categoria`, `unidade`, `preco`), filtrada por vidro e m².

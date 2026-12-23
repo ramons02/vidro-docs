@@ -64,3 +64,7 @@ Conformidade: sem violação de princípio; a única exceção à convenção (r
 ## Lacunas em aberto
 
 Nenhuma.
+
+## Alinhamento entre HUs (2026-12-23)
+
+A HU-16 acrescenta espessura e temperado em `materiais` (migração `V16_1`); a HU-11 e a HU-25 implementam `VinculoMaterialVerificador`; a HU-22 leva esses campos na base offline.

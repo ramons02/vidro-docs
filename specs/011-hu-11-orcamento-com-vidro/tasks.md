@@ -6,15 +6,15 @@
 
 ## Fase 1: Cálculo crítico (testes primeiro, Cenários 2 e 3)
 
-- [ ] T001 [P] [C2] Criar o arquivo de vetores `vidro-api/src/test/resources/calculo/vetores-calculo.json` com os casos de `research.md` D2 (área, valor do item, instalação, total, casos de HALF_UP) (FR-010, SC-002)
-- [ ] T002 [P] [C2] Teste de `Arredondamento` (4 casas na área, 2 casas HALF_UP, 1,545 vira 1,55) em `vidro-api/src/test/java/br/com/artevidros/orcamentos/calculo/ArredondamentoTest.java` (FR-010)
-- [ ] T003 [P] [C2] Teste de `CalculoVidro` com os vetores: área do item e valor do item, medidas com 1 casa decimal, em `.../calculo/CalculoVidroTest.java` (FR-002, FR-010, CA-2)
+- [ ] T001 [P] [C2] Estender (não recriar) o arquivo de vetores `vidro-api/src/test/resources/calculo/vetores-calculo.json` criado pela HU-10, acrescentando os casos de `research.md` D2 (área, valor do item, instalação, total, casos de HALF_UP) (FR-010, SC-002)
+- [ ] T002 [P] [C2] Estender o teste de `Arredondamento` da HU-10 com (4 casas na área, 2 casas HALF_UP, 1,545 vira 1,55) em `vidro-api/src/test/java/br/com/artevidros/orcamentos/calculo/ArredondamentoTest.java` (FR-010)
+- [ ] T003 [P] [C2] Estender o teste de `CalculoVidro` da HU-10 com os vetores: área do item e valor do item, medidas com 1 casa decimal, em `.../calculo/CalculoVidroTest.java` (FR-002, FR-010, CA-2)
 - [ ] T004 [P] [C3] Teste de `CalculoOrcamento`: área total, valor dos itens, instalação percentual e total, com 0%, 15% e 100% de instalação, em `.../calculo/CalculoOrcamentoTest.java` (FR-004, FR-007, FR-010, CA-4)
 - [ ] T005 [P] [C2] Teste que garante `BigDecimal` sem `double` ou `float` nas classes de cálculo (varredura de código por ArchUnit ou teste de reflexão) em `.../calculo/SemPontoFlutuanteTest.java` (FR-010)
-- [ ] T006 Implementar `Arredondamento`, `CalculoVidro` e `CalculoOrcamento` (classes puras, sem Spring) em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/calculo/` (FR-010)
-- [ ] T007 [P] [C2] Copiar `vetores-calculo.json` para `vidro-app/src/tests/fixtures/vetores-calculo.json` e criar o teste de igualdade dos dois arquivos em `vidro-app/src/tests/fixtures/vetores.test.ts` (SC-002)
+- [ ] T006 Reaproveitar `Arredondamento` e `CalculoVidro` criados pela HU-10 (sem recriar) e implementar `CalculoOrcamento` (classe pura, sem Spring) em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/calculo/` (FR-010)
+- [ ] T007 [P] [C2] Atualizar a cópia de `vetores-calculo.json` em `vidro-app/src/tests/fixtures/vetores-calculo.json` (criada pela HU-10) e manter o teste de igualdade dos dois arquivos em `vidro-app/src/tests/fixtures/vetores.test.ts` (SC-002)
 - [ ] T008 [P] [C2] Teste Vitest do cálculo no app com os mesmos vetores em `vidro-app/src/tests/calculo.test.ts` (FR-004, FR-010, SC-002)
-- [ ] T009 [C2] Implementar o cálculo com `decimal.js` em `vidro-app/src/lib/orcamentos/calculo.ts` (FR-010, FR-004)
+- [ ] T009 [C2] Estender com `decimal.js` o `calculo.ts` da HU-10 (sem recriar) em `vidro-app/src/lib/orcamentos/calculo.ts` (FR-010, FR-004)
 
 **Ponto de verificação**: testes de cálculo verdes na API e no app com resultado idêntico.
 
@@ -74,6 +74,14 @@
 - [ ] T043 [P] Conferir as telas em 320, 390 e 820 px e desktop, sem rolagem horizontal, alvos de toque confortáveis (SC-003)
 - [ ] T044 Executar o roteiro de `quickstart.md`, inclusive offline, e registrar o resultado no pull request (SC-001, SC-004, SC-005)
 - [ ] T045 Rodar `tsc --noEmit`, build do app, `mvn test` (testes de cálculo verdes) e abrir o pull request para a `dev` (sem emoji)
+
+## Fase: Contratos com outras HUs
+
+- [ ] T046 [P] Teste dos contratos `VinculoClienteVerificador`, `HistoricoClienteFonte` (HU-05) e `VinculoMaterialVerificador` (HU-06): cliente ou material com orçamento responde "em uso", e o histórico do cliente lista os orçamentos, em `vidro-api/src/test/java/br/com/artevidros/orcamentos/VinculosTest.java`
+- [ ] T047 Implementar os três contratos em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/vinculo/` consultando `orcamentos.cliente_id` e `orcamento_itens.material_id`, mantendo as chaves estrangeiras para `clientes` e `materiais` na `V11_1`
+- [ ] T048 [P] Ler no endereço de novo orçamento os parâmetros `tipologia` (HU-08/HU-09) e `largura`, `altura`, `quantidade` e `material` (HU-10), pré-preenchendo o item, e aceitar `clienteIdLocal` para cliente criado offline (HU-22, `CRIAR_CLIENTE`) em `vidro-app/src/app/sistema/orcamentos/novo/` e `vidro-app/src/lib/orcamentos/local.ts`
+
+---
 
 ## Dependências
 

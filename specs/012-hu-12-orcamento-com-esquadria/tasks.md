@@ -16,7 +16,7 @@
 - [ ] T008 Implementar `ParametrosEsquadria` e `CalculoEsquadria` (classes puras) em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/calculo/` (FR-002 a FR-009)
 - [ ] T009 [P] [C2] Copiar o arquivo para `vidro-app/src/tests/fixtures/vetores-esquadria.json` e criar o teste de igualdade dos dois arquivos em `vidro-app/src/tests/fixtures/vetores-esquadria.test.ts` (SC-001)
 - [ ] T010 [P] [C2] Teste Vitest de `calculoEsquadria` com os mesmos vetores em `vidro-app/src/tests/calculoEsquadria.test.ts` (FR-002 a FR-009, FR-016, SC-001)
-- [ ] T011 [C2] Implementar `vidro-app/src/lib/orcamentos/calculoEsquadria.ts` com `decimal.js` (FR-009)
+- [ ] T011 [C2] Implementar `vidro-app/src/lib/orcamentos/calculoEsquadria.ts` com `decimal.js`, reutilizando `listaDeCorte` da HU-09 (`vidro-app/src/lib/esquadria/listaCorte.ts`) em vez de reescrever as fórmulas das peças (FR-009)
 
 **Ponto de verificação**: vetores V1 a V8 verdes na API e no app, com resultado idêntico.
 

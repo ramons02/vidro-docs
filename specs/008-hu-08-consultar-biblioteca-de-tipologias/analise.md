@@ -54,3 +54,7 @@ Conformidade: sem violação de princípio; a tabela de complexidade do plano n�
 ## Lacunas em aberto
 
 Nenhuma. As medidas e os nomes das demais esquadrias (até a meta de 50) serão informados pelos donos e entram como novas cargas de dados.
+
+## Alinhamento entre HUs (2026-12-23)
+
+A HU-09 libera `DELETE` para as tipologias próprias e atualiza o teste `TipologiaSomenteLeituraTest` (HU-09, T010); `PUT` segue 405.

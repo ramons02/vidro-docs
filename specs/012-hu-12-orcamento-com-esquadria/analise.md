@@ -51,3 +51,7 @@ Coerência com HUs vizinhas: HU-11 (itens e `OrcamentoService`), HU-17 (consome 
 ## Lacunas em aberto
 
 Nenhuma.
+
+## Alinhamento entre HUs (2026-12-23)
+
+Reuso: a lista de peças no app vem de `listaDeCorte` (HU-09); os parâmetros da linha são copiados para `item_esquadria` (precoMetro, trespasse, desconto), o que cumpre o requisito da HU-07 de congelar a linha por item.

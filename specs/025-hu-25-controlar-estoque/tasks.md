@@ -65,6 +65,13 @@
 - [ ] T036 Executar o roteiro de `quickstart.md` completo
 - [ ] T037 Rodar `tsc --noEmit`, build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji, sem assinatura de ferramentas, FR-015)
 
+## Fase: Contratos com outras HUs
+
+- [ ] T038 [P] Teste de `VinculoMaterialVerificador` (HU-06): material com item de estoque responde "em uso", em `vidro-api/src/test/java/br/com/artevidros/estoque/VinculoMaterialTest.java`
+- [ ] T039 Implementar `VinculoMaterialVerificador` consultando `estoque_itens.material_id` em `vidro-api/src/main/java/br/com/artevidros/business/estoque/vinculo/`
+
+---
+
 ## Dependências
 
 - T001 antes de T002; T001 e T002 antes de T017; T003 antes de T016 a T020.

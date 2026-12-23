@@ -49,3 +49,7 @@ Conformidade: sem violação de princípio; a tabela de complexidade do plano n�
 ## Lacunas em aberto
 
 Nenhuma. Os valores acima podem ser ajustados pelos donos sem mudar a estrutura.
+
+## Alinhamento entre HUs (2026-12-23)
+
+Reconciliação com as HU-02 e HU-04: provisória vence em 7 dias (HU-02, coluna `senha_provisoria_expira_em` na migração `V2_1`); a claim `TROCA_SENHA` vira a autoridade `ROLE_TROCA_SENHA`; o filtro JWT consulta o usuário a cada requisição, então desativar vale na hora (HU-04), e não só na próxima renovação.

@@ -101,6 +101,15 @@
 - [ ] T064 Executar o roteiro de `quickstart.md` em celular e tablet reais (Chrome e Safari) e registrar o resultado
 - [ ] T065 Rodar `tsc --noEmit`, build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji, sem menção a IA)
 
+## Fase 6: Alinhamento com HU-05, HU-08 e HU-16
+
+- [ ] T066 [P] Teste de `CRIAR_CLIENTE`: idempotência por `idLocal`, `id` oficial devolvido e reapontamento de `clienteIdLocal` nos orçamentos da fila, FR-026, em `vidro-api/src/test/java/br/com/artevidros/sincronizacao/CriarClienteTest.java`
+- [ ] T067 Implementar `CRIAR_CLIENTE` no `OperacaoService` e acrescentar o tipo na migração `V22_1` (`vidro-api/src/main/resources/db/migration/V22_1__criar_sincronizacao_operacoes.sql`), FR-026
+- [ ] T068 [P] Armazém `clientes` com `pendente`, `idLocal` e `cidade`, e fila com `CRIAR_CLIENTE` ordenada antes do orçamento dependente em `vidro-app/src/lib/offline/clientes.ts` e `fila.ts`, FR-026
+- [ ] T069 [P] Base de sincronização com todos os campos do `TipologiaDTO`, espessura e temperado dos materiais e `removidos` por id, FR-027, em `vidro-api/src/main/java/br/com/artevidros/business/sincronizacao/BaseService.java` e `vidro-app/src/lib/offline/base.ts`
+
+---
+
 ## Dependências
 
 - T001 antes de T002 e de T017; T002 antes de T018; T017 a T021 antes de T022.

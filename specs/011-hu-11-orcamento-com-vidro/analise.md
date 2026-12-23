@@ -52,3 +52,7 @@ Coerência com HUs vizinhas: HU-12 usa `orcamento_itens` e `OrcamentoService`; H
 ## Lacunas em aberto
 
 Nenhuma.
+
+## Alinhamento entre HUs (2026-12-23)
+
+Reconciliação com as HUs 05, 06, 08, 09, 10 e 22: a HU-11 estende o módulo de cálculo e os vetores da HU-10 em vez de recriá-los (T001 a T003, T006 a T009); passa a implementar os verificadores de vínculo e o histórico do cliente (T046, T047); lê os parâmetros de entrada vindos da calculadora e da biblioteca de tipologias e aceita `clienteIdLocal` (T048).

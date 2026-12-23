@@ -51,3 +51,7 @@ Conformidade: sem violação de princípio; a tabela de complexidade do plano n�
 ## Lacunas em aberto
 
 Nenhuma.
+
+## Alinhamento entre HUs (2026-12-23)
+
+Implementa os contratos de vínculo exigidos pelas HU-05 e HU-06 (material), registrados nas tarefas T038 e T039.

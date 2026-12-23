@@ -18,7 +18,7 @@ CREATE TABLE sincronizacao_operacoes (
     editado_em         TIMESTAMPTZ NOT NULL,
     resposta           JSONB       NOT NULL,
     CONSTRAINT uk_sincronizacao_chave UNIQUE (chave),
-    CONSTRAINT ck_sincronizacao_tipo CHECK (tipo IN ('CRIAR_ORCAMENTO','EDITAR_ORCAMENTO')),
+    CONSTRAINT ck_sincronizacao_tipo CHECK (tipo IN ('CRIAR_ORCAMENTO','EDITAR_ORCAMENTO','CRIAR_CLIENTE')),
     CONSTRAINT ck_sincronizacao_resultado CHECK (resultado IN
         ('APLICADA','APLICADA_COM_AVISO','DESCARTADA_POR_CONFLITO','REJEITADA'))
 );
@@ -44,17 +44,17 @@ ALTER TABLE orcamentos
 | `OperacaoSincronizadaModel` | `chave`, `dispositivoId`, `tipo`, `orcamentoId`, `resultado`, `mensagem`, `editadoEm`, `resposta` |
 | `OrcamentoModel` (HU-11, estendido) | `editadoEm` (além de `versao` e `idLocal`, já existentes) |
 
-Enums: `TipoOperacao` (`CRIAR_ORCAMENTO`, `EDITAR_ORCAMENTO`) e `ResultadoOperacao` (`APLICADA`, `APLICADA_COM_AVISO`, `DESCARTADA_POR_CONFLITO`, `REJEITADA`).
+Enums: `TipoOperacao` (`CRIAR_ORCAMENTO`, `EDITAR_ORCAMENTO`, `CRIAR_CLIENTE`) e `ResultadoOperacao` (`APLICADA`, `APLICADA_COM_AVISO`, `DESCARTADA_POR_CONFLITO`, `REJEITADA`).
 
 ## Armazéns do aparelho (IndexedDB `vidro-offline`, versão 1)
 
 | Armazém | Chave | Conteúdo |
 |---|---|---|
 | `meta` | `chave` | `dispositivoId` (UUID gerado no primeiro uso), `ultimaSincronizacao`, `travaSincronizacao` |
-| `clientes` | `id` | nome, telefone, endereço (somente o necessário) |
-| `materiais` | `id` | nome, categoria, unidade, preço |
+| `clientes` | `id` (ou `idLocal` enquanto pendente) | nome, telefone, endereço, cidade (somente o necessário), `pendente` |
+| `materiais` | `id` | nome, categoria, unidade, preço, espessura e temperado (HU-16) |
 | `linhas` | `id` | parâmetros da linha de alumínio (preço, trespasse, desconto de altura) |
-| `tipologias` | `id` | nome, nº de folhas, parâmetros |
+| `tipologias` | `id` | todos os campos do `TipologiaDTO` (HU-08): nome, categoria, folhas, modelo, própria, linha, trespasse, desconto, meia esquadria |
 | `orcamentos` | `idLocal` | registro `OrcamentoLocal` da HU-11 (dados editáveis, `idServidor`, `versao`, `sincronizado`, `ultimaAlteracao`) mais `numero` e `editadoEm`; `sincronizado = false` significa pendente |
 | `fila` | `chave` | `tipo`, `idLocal`, `dados`, `editadoEm`, `versaoBase`, `tentativas`, `proximaTentativa`, `situacao` (`PENDENTE`, `ENVIANDO`, `COM_ERRO`) |
 | `descartadas` | `chave` | cópia do rascunho descartado, motivo, data, situação do aviso |

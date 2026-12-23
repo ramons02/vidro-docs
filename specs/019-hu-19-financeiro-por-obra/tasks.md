@@ -71,6 +71,13 @@
 - [ ] T044 Executar o `quickstart.md` completo e medir a abertura da tela com 2.000 lançamentos, SC-001, registrando no pull request
 - [ ] T045 Rodar a checagem de tipos (`tsc` sem emissão de arquivos), build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji, sem menção a ferramenta geradora)
 
+## Fase: Contratos com outras HUs
+
+- [ ] T046 [P] Teste de `VinculoClienteVerificador` e `HistoricoClienteFonte` (HU-05): cliente com obra ou lançamento responde "em uso" e o histórico lista as obras, em `vidro-api/src/test/java/br/com/artevidros/financeiro/VinculoClienteTest.java`
+- [ ] T047 Implementar `VinculoClienteVerificador` e `HistoricoClienteFonte` em `vidro-api/src/main/java/br/com/artevidros/business/financeiro/vinculo/`
+
+---
+
 ## Dependências
 
 - T001 antes de T019, T020 e T025; T002 antes de T016 e T026.
