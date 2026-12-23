@@ -6,34 +6,34 @@
 
 ## Fase 1: Base da API
 
-- [ ] T001 Criar `vidro-api/src/main/resources/db/migration/V6_1__criar_materiais.sql` (data-model.md)
-- [ ] T002 [P] Gerar o módulo `materiais` com a skill `java-arquitetura` em `vidro-api/src/main/java/br/com/artevidros/business/materiais/` (Model, DTO, Request, Mapper, Repository, Service, Validation, Controller) com os campos do data-model.md e criar `CategoriaMaterial`, `UnidadeMaterial` e `VinculoMaterialVerificador` (FR-002, FR-003, FR-007)
-- [ ] T003 [P] Acrescentar `archunit-junit5` (teste) em `vidro-api/pom.xml` (FR-006)
+- [x] T001 Criar `vidro-api/src/main/resources/db/migration/V6_1__criar_materiais.sql` (data-model.md)
+- [x] T002 [P] Gerar o módulo `materiais` com a skill `java-arquitetura` em `vidro-api/src/main/java/br/com/artevidros/business/materiais/` (Model, DTO, Request, Mapper, Repository, Service, Validation, Controller) com os campos do data-model.md e criar `CategoriaMaterial`, `UnidadeMaterial` e `VinculoMaterialVerificador` (FR-002, FR-003, FR-007)
+- [x] T003 [P] Acrescentar `archunit-junit5` (teste) em `vidro-api/pom.xml` (FR-006)
 
 ## Fase 2: API de materiais (Cenários 1 a 4)
 
 ### Testes primeiro
 
-- [ ] T004 [P] [C2] Teste unitário de `MaterialValidation`: preço de 1000 valores (com 0, 1 e 2 casas, limites 0,01 e 999.999,99), mais de 2 casas recusado sem arredondar, formato inválido, vazio, SC-002, FR-004, CA-6, em `vidro-api/src/test/java/br/com/artevidros/materiais/PrecoValidacaoTest.java`
-- [ ] T005 [P] [C1] Teste de listagem e busca (nome com e sem acento, só ativos, `incluirInativos`, filtro de categoria, ordem, lista vazia), FR-001 e FR-009, CA-1, em `.../materiais/ListarBuscarMateriaisTest.java`
-- [ ] T006 [P] [C2] Teste de cadastro com sucesso (cada categoria e unidade) com `preco` devolvido como texto decimal, FR-002 e FR-004, CA-2, em `.../materiais/CadastrarMaterialTest.java`
-- [ ] T007 [P] [C2] Teste de validações (nome vazio ou longo, categoria e unidade inválidas, pareamento vidro e m², nome repetido com outra caixa e sem acento, inclusive inativo), FR-003 e FR-010, CA-2, em `.../materiais/CadastrarMaterialValidacaoTest.java`
-- [ ] T008 [P] [C2] Teste de que o `CHECK` do banco recusa categoria e unidade incompatíveis e preço fora do limite mesmo sem a validação da API, FR-003 e FR-004, em `.../materiais/RestricoesBancoTest.java`
-- [ ] T009 [P] [C3] Teste de alteração de preço: grava o novo valor, atualiza `preco_atualizado_em` só se mudou, 404, FR-005 e FR-011, CA-3, em `.../materiais/AlterarPrecoTest.java`
-- [ ] T010 [P] [C3] Teste de edição de material em uso (só nome e preço), com verificador simulado, FR-011, em `.../materiais/EditarMaterialEmUsoTest.java`
-- [ ] T011 [P] [C4] Teste de inativar e reativar (some da lista padrão e da escolha, nada muda em orçamentos simulados), FR-009, em `.../materiais/InativarMaterialTest.java`
-- [ ] T012 [P] [C3] Teste de arquitetura (ArchUnit): `business.materiais` não depende de `business.orcamentos`, FR-006, SC-004, CA-4, em `.../materiais/IsolamentoDeOrcamentosTest.java`
-- [ ] T013 [P] [C3] Teste de que alterar o preço grava somente em `materiais` (nenhuma outra tabela) e de que um orçamento congelado simulado mantém nome e preço, FR-006, SC-004, CA-4, em `.../materiais/AlterarPrecoNaoAfetaOrcamentoTest.java`
-- [ ] T014 [P] [C4] Teste de remoção: sem uso apaga de fato; com uso (verificador simulado) e com violação de chave estrangeira responde 409 com `podeInativar`, FR-007, FR-008 e SC-005, CA-5, em `.../materiais/RemoverMaterialTest.java`
-- [ ] T015 [P] [C1] Teste de que nomes e preços não aparecem nos registros e de que as respostas enviam `Cache-Control: no-store`, FR-014, em `.../materiais/MateriaisSemDadoEmLogTest.java`
-- [ ] T016 [P] Teste de que o controlador exige Administrador (401 sem token, 403 com token `TROCA_SENHA`) e entra em `ControllersProtegidosTest`, FR-014, em `.../ControllersProtegidosTest.java`
+- [x] T004 [P] [C2] Teste unitário de `MaterialValidation`: preço de 1000 valores (com 0, 1 e 2 casas, limites 0,01 e 999.999,99), mais de 2 casas recusado sem arredondar, formato inválido, vazio, SC-002, FR-004, CA-6, em `vidro-api/src/test/java/br/com/artevidros/materiais/PrecoValidacaoTest.java`
+- [x] T005 [P] [C1] Teste de listagem e busca (nome com e sem acento, só ativos, `incluirInativos`, filtro de categoria, ordem, lista vazia), FR-001 e FR-009, CA-1, em `.../materiais/ListarBuscarMateriaisTest.java`
+- [x] T006 [P] [C2] Teste de cadastro com sucesso (cada categoria e unidade) com `preco` devolvido como texto decimal, FR-002 e FR-004, CA-2, em `.../materiais/CadastrarMaterialTest.java`
+- [x] T007 [P] [C2] Teste de validações (nome vazio ou longo, categoria e unidade inválidas, pareamento vidro e m², nome repetido com outra caixa e sem acento, inclusive inativo), FR-003 e FR-010, CA-2, em `.../materiais/CadastrarMaterialValidacaoTest.java`
+- [x] T008 [P] [C2] Teste de que o `CHECK` do banco recusa categoria e unidade incompatíveis e preço fora do limite mesmo sem a validação da API, FR-003 e FR-004, em `.../materiais/RestricoesBancoTest.java`
+- [x] T009 [P] [C3] Teste de alteração de preço: grava o novo valor, atualiza `preco_atualizado_em` só se mudou, 404, FR-005 e FR-011, CA-3, em `.../materiais/AlterarPrecoTest.java`
+- [x] T010 [P] [C3] Teste de edição de material em uso (só nome e preço), com verificador simulado, FR-011, em `.../materiais/EditarMaterialEmUsoTest.java`
+- [x] T011 [P] [C4] Teste de inativar e reativar (some da lista padrão e da escolha, nada muda em orçamentos simulados), FR-009, em `.../materiais/InativarMaterialTest.java`
+- [x] T012 [P] [C3] Teste de arquitetura (ArchUnit): `business.materiais` não depende de `business.orcamentos`, FR-006, SC-004, CA-4, em `.../materiais/IsolamentoDeOrcamentosTest.java`
+- [x] T013 [P] [C3] Teste de que alterar o preço grava somente em `materiais` (nenhuma outra tabela) e de que um orçamento congelado simulado mantém nome e preço, FR-006, SC-004, CA-4, em `.../materiais/AlterarPrecoNaoAfetaOrcamentoTest.java`
+- [x] T014 [P] [C4] Teste de remoção: sem uso apaga de fato; com uso (verificador simulado) e com violação de chave estrangeira responde 409 com `podeInativar`, FR-007, FR-008 e SC-005, CA-5, em `.../materiais/RemoverMaterialTest.java`
+- [x] T015 [P] [C1] Teste de que nomes e preços não aparecem nos registros e de que as respostas enviam `Cache-Control: no-store`, FR-014, em `.../materiais/MateriaisSemDadoEmLogTest.java`
+- [x] T016 [P] Teste de que o controlador exige Administrador (401 sem token, 403 com token `TROCA_SENHA`) e entra em `ControllersProtegidosTest`, FR-014, em `.../ControllersProtegidosTest.java`
 
 ### Implementação
 
-- [ ] T017 `MaterialValidation` (nome, categoria, unidade, pareamento, preço por padrão `^[0-9]{1,6}(\.[0-9]{1,2})?$` com `BigDecimal` e escala 2) e `MaterialMapper` com `nome_busca` por `java.text.Normalizer`, em `business/materiais/` (FR-002, FR-003, FR-004, FR-010)
-- [ ] T018 `MaterialRepository` (JdbcTemplate: lista, busca, por id, inserir, atualizar, alternar situação, apagar; `NUMERIC` lido como `BigDecimal`), em `business/materiais/MaterialRepository.java` (FR-001, FR-004, FR-005)
-- [ ] T019 `MaterialService`: cadastro, edição com data do preço, restrição em material em uso, inativar, reativar, remover com consulta a `List<VinculoMaterialVerificador>` e violação de chave estrangeira tratada como uso (409), em `business/materiais/MaterialService.java` (FR-005, FR-007 a FR-011)
-- [ ] T020 `MaterialController` com `@PreAuthorize("hasRole('ADMIN')")` na classe, rotas do contrato, 409 de uso e `Cache-Control: no-store`, em `business/materiais/MaterialController.java` (FR-014)
+- [x] T017 `MaterialValidation` (nome, categoria, unidade, pareamento, preço por padrão `^[0-9]{1,6}(\.[0-9]{1,2})?$` com `BigDecimal` e escala 2) e `MaterialMapper` com `nome_busca` por `java.text.Normalizer`, em `business/materiais/` (FR-002, FR-003, FR-004, FR-010)
+- [x] T018 `MaterialRepository` (JdbcTemplate: lista, busca, por id, inserir, atualizar, alternar situação, apagar; `NUMERIC` lido como `BigDecimal`), em `business/materiais/MaterialRepository.java` (FR-001, FR-004, FR-005)
+- [x] T019 `MaterialService`: cadastro, edição com data do preço, restrição em material em uso, inativar, reativar, remover com consulta a `List<VinculoMaterialVerificador>` e violação de chave estrangeira tratada como uso (409), em `business/materiais/MaterialService.java` (FR-005, FR-007 a FR-011)
+- [x] T020 `MaterialController` com `@PreAuthorize("hasRole('ADMIN')")` na classe, rotas do contrato, 409 de uso e `Cache-Control: no-store`, em `business/materiais/MaterialController.java` (FR-014)
 
 **Ponto de verificação**: `mvn test` verde; cadastro, alteração de preço, inativação e remoção funcionam por `curl`.
 
