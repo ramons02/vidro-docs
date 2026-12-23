@@ -20,10 +20,13 @@ especificação (YAGNI): sem recurso especulativo, sem complexidade de escala.
 Toda tela DEVE funcionar sem rolagem horizontal em 320 px, 390 px (celular), 820 px (tablet) e
 em desktop. Celular usa navegação inferior; tablet, menu lateral e duas colunas. Alvos de toque
 DEVEM ser confortáveis para uso em obra, com campos numéricos e teclado adequados às medidas.
-Uma tela só é considerada pronta depois de verificada nessas larguras. A calculadora e o
-rascunho de orçamento DEVERIAM continuar utilizáveis sem conexão e sincronizar depois
-(TODO(OFFLINE): escopo exato a definir na especificação do app).
-*Racional:* a medição acontece na casa do cliente e na obra, não na mesa do escritório.
+Uma tela só é considerada pronta depois de verificada nessas larguras. O app DEVE funcionar **offline** (PWA com
+cache e fila de sincronização): a visita técnica (calculadora, consulta de clientes e criação
+de rascunho de orçamento) DEVE continuar utilizável sem conexão, e o que foi feito sem rede
+DEVE sincronizar automaticamente quando a conexão voltar, sem perda de dados. Login, gestão de
+usuários e envio de proposta exigem conexão. O escopo detalhado e a resolução de conflitos de
+sincronização são definidos na especificação de cada funcionalidade.
+*Racional:* a medição acontece na casa do cliente e na obra, onde o sinal pode falhar.
 
 ### III. Identidade Arte Vidros e idioma pt-BR
 O nome oficial é **Arte Vidros** (singular) e o slogan é "Tudo em vidros em um só lugar". Toda
@@ -103,4 +106,4 @@ esclarecimentos e correções de redação. Toda revisão de pull request DEVE v
 conformidade com estes princípios, e complexidade extra DEVE ser justificada na especificação.
 O guia de uso diário é o `ESBOCO.md` em `vidro-docs`.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23
+**Version**: 1.2.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23

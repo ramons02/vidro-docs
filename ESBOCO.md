@@ -58,7 +58,7 @@ vidro-app  (PWA responsivo: celular + tablet + web)  ──HTTPS/JSON──►  
 vidro-infra: Docker Compose + Caddy (HTTPS), sem backups
 ```
 
-- **vidro-app**: PWA (instalável, funciona com cache/offline para medição em obra). **Next.js + TypeScript** (decidido). Layout adaptativo: celular = barra inferior; tablet = menu lateral + 2 colunas (como no protótipo).
+- **vidro-app**: PWA **offline** (decidido): instalável, com cache e fila de sincronização para a visita técnica (calculadora, clientes, rascunho de orçamento). **Next.js + TypeScript** (decidido). Layout adaptativo: celular = barra inferior; tablet = menu lateral + 2 colunas (como no protótipo).
 - **vidro-api**: REST + JWT, **empresa única** (sem multiempresa). **Java 25 + Spring Boot + PostgreSQL** (decidido).
 - **vidro-infra**: Docker Compose (api, app, postgres, caddy), `.env` por ambiente. **Sem rotina de backup** (decisão dos donos).
 
