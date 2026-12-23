@@ -6,11 +6,11 @@
 
 ## Fase 1: Base da API (testes primeiro)
 
-- [ ] T001 [P] [C3] Teste do `ImagemAssinaturaValidador`: PNG válido, não PNG, acima de 200 KB, acima de 1200 x 440, imagem transparente e com menos de 50 pixels, em `vidro-api/src/test/java/br/com/artevidros/assinatura/ImagemAssinaturaValidadorTest.java` (FR-008)
-- [ ] T002 [P] [C3] Teste do `CodigoVerificacao`: formato em 4 grupos de 4, determinismo e mudança com qualquer entrada, em `.../assinatura/CodigoVerificacaoTest.java` (FR-004)
-- [ ] T003 [P] [C3] Teste do gatilho: `UPDATE` e `DELETE` em `assinaturas_proposta` falham (Testcontainers), em `.../assinatura/ImutabilidadeAssinaturaTest.java` (FR-010, SC-004)
-- [ ] T004 Criar `vidro-api/src/main/resources/db/migration/V14_1__criar_assinaturas_proposta.sql` e `V14_2__bloquear_alteracao_assinaturas.sql` (data-model.md)
-- [ ] T005 [P] Implementar `ImagemAssinaturaValidador` e `CodigoVerificacao` em `vidro-api/src/main/java/br/com/artevidros/business/propostas/assinatura/` (FR-004, FR-008)
+- [x] T001 [P] [C3] Teste do `ImagemAssinaturaValidador`: PNG válido, não PNG, acima de 200 KB, acima de 1200 x 440, imagem transparente e com menos de 50 pixels, em `vidro-api/src/test/java/br/com/artevidros/assinatura/ImagemAssinaturaValidadorTest.java` (FR-008)
+- [x] T002 [P] [C3] Teste do `CodigoVerificacao`: formato em 4 grupos de 4, determinismo e mudança com qualquer entrada, em `.../assinatura/CodigoVerificacaoTest.java` (FR-004)
+- [x] T003 [P] [C3] Teste do gatilho: `UPDATE` e `DELETE` em `assinaturas_proposta` falham (Testcontainers), em `.../assinatura/ImutabilidadeAssinaturaTest.java` (FR-010, SC-004)
+- [x] T004 Criar `vidro-api/src/main/resources/db/migration/V14_1__criar_assinaturas_proposta.sql` e `V14_2__bloquear_alteracao_assinaturas.sql` (data-model.md)
+- [x] T005 [P] Implementar `ImagemAssinaturaValidador` e `CodigoVerificacao` em `vidro-api/src/main/java/br/com/artevidros/business/propostas/assinatura/` (FR-004, FR-008)
 
 **Ponto de verificação**: testes de validador, código e imutabilidade verdes.
 
@@ -18,22 +18,22 @@
 
 ### Testes primeiro
 
-- [ ] T006 [P] [C3] Teste do POST: 201 com `AssinaturaDTO`, registro com data e hora do servidor, nome do cliente, IP, aparelho, hash e código, em `vidro-api/src/test/java/br/com/artevidros/assinatura/AssinarPropostaTest.java` (FR-004, SC-003, CA-4)
-- [ ] T007 [P] [C3] Teste de estados: Rascunho e Recusado respondem 409; Enviado e Aprovado aceitam; segunda assinatura responde 409 "Proposta já assinada.", em `.../assinatura/EstadosAssinaturaTest.java` (FR-005)
-- [ ] T008 [P] [C4] Teste do PDF assinado: nova versão com `assinada = true`, texto "Assinado eletronicamente em", nome, código e imagem presentes; o link público serve a versão assinada, em `.../assinatura/PdfAssinadoTest.java` (FR-006, SC-005, CA-5)
-- [ ] T009 [P] [C5] Teste de que a assinatura não muda o status do orçamento, e de que `AssinaturaService.existePara(orcamentoId)` responde verdadeiro depois de assinar, para a HU-15 bloquear Recusado, em `.../assinatura/StatusInalteradoTest.java` (FR-007, FR-012)
-- [ ] T010 [P] [C3] Teste de atomicidade: falha na geração do PDF não grava a assinatura, em `.../assinatura/AssinaturaAtomicaTest.java` (FR-006)
-- [ ] T011 [P] [C3] Teste do GET: devolve o DTO sem IP, aparelho nem hash; 404 quando não assinada, e do campo `assinatura` em `/proposta`, em `.../assinatura/ConsultarAssinaturaTest.java` (FR-004)
-- [ ] T012 [P] Teste de segurança e log: Administrador obrigatório (inclui `ControllersProtegidosTest`) e nenhuma imagem, IP ou aparelho em log, em `.../assinatura/SegurancaAssinaturaTest.java` (FR-011, SC-006)
-- [ ] T013 [P] [C3] Teste de duplo envio simultâneo: apenas um registro é criado, em `.../assinatura/DuploEnvioTest.java` (FR-005)
+- [x] T006 [P] [C3] Teste do POST: 201 com `AssinaturaDTO`, registro com data e hora do servidor, nome do cliente, IP, aparelho, hash e código, em `vidro-api/src/test/java/br/com/artevidros/assinatura/AssinarPropostaTest.java` (FR-004, SC-003, CA-4)
+- [x] T007 [P] [C3] Teste de estados: Rascunho e Recusado respondem 409; Enviado e Aprovado aceitam; segunda assinatura responde 409 "Proposta já assinada.", em `.../assinatura/EstadosAssinaturaTest.java` (FR-005)
+- [x] T008 [P] [C4] Teste do PDF assinado: nova versão com `assinada = true`, texto "Assinado eletronicamente em", nome, código e imagem presentes; o link público serve a versão assinada, em `.../assinatura/PdfAssinadoTest.java` (FR-006, SC-005, CA-5)
+- [x] T009 [P] [C5] Teste de que a assinatura não muda o status do orçamento, e de que `AssinaturaService.existePara(orcamentoId)` responde verdadeiro depois de assinar, para a HU-15 bloquear Recusado, em `.../assinatura/StatusInalteradoTest.java` (FR-007, FR-012)
+- [x] T010 [P] [C3] Teste de atomicidade: falha na geração do PDF não grava a assinatura, em `.../assinatura/AssinaturaAtomicaTest.java` (FR-006)
+- [x] T011 [P] [C3] Teste do GET: devolve o DTO sem IP, aparelho nem hash; 404 quando não assinada, e do campo `assinatura` em `/proposta`, em `.../assinatura/ConsultarAssinaturaTest.java` (FR-004)
+- [x] T012 [P] Teste de segurança e log: Administrador obrigatório (inclui `ControllersProtegidosTest`) e nenhuma imagem, IP ou aparelho em log, em `.../assinatura/SegurancaAssinaturaTest.java` (FR-011, SC-006)
+- [x] T013 [P] [C3] Teste de duplo envio simultâneo: apenas um registro é criado, em `.../assinatura/DuploEnvioTest.java` (FR-005)
 
 ### Implementação
 
-- [ ] T014 [P] `AssinaturaModel`, `AssinaturaRepository` (JdbcTemplate), `AssinaturaDTO` e `AssinaturaRequest`, com o método `existePara(orcamentoId)` usado pela HU-15, em `vidro-api/src/main/java/br/com/artevidros/business/propostas/assinatura/` (FR-004, FR-012)
-- [ ] T015 Estender `PropostaPdfGerador` (HU-13) com o bloco de assinatura (imagem, "Assinado eletronicamente em dd/mm/aaaa HH:mm", nome e código) em `vidro-api/src/main/java/br/com/artevidros/business/propostas/PropostaPdfGerador.java` (FR-006, FR-014)
-- [ ] T016 `AssinaturaService`: validar estado e imagem, calcular hash do documento, gravar, gerar a versão assinada do PDF, tudo em uma transação, em `.../assinatura/AssinaturaService.java` (FR-004, FR-005, FR-006, FR-008)
-- [ ] T017 `AssinaturaController` com `@PreAuthorize("hasRole('ADMIN')")`, captura de IP e `User-Agent`, e tratamento 400, 409 e 500 no `GlobalExceptionHandler`, em `.../assinatura/AssinaturaController.java` (FR-011)
-- [ ] T018 Preencher o campo `assinatura` no `PropostaDTO` da HU-13 e configurar `server.forward-headers-strategy=framework` em `vidro-api/src/main/resources/application.properties` (FR-004, D9)
+- [x] T014 [P] `AssinaturaModel`, `AssinaturaRepository` (JdbcTemplate), `AssinaturaDTO` e `AssinaturaRequest`, com o método `existePara(orcamentoId)` usado pela HU-15, em `vidro-api/src/main/java/br/com/artevidros/business/propostas/assinatura/` (FR-004, FR-012)
+- [x] T015 Estender `PropostaPdfGerador` (HU-13) com o bloco de assinatura (imagem, "Assinado eletronicamente em dd/mm/aaaa HH:mm", nome e código) em `vidro-api/src/main/java/br/com/artevidros/business/propostas/PropostaPdfGerador.java` (FR-006, FR-014)
+- [x] T016 `AssinaturaService`: validar estado e imagem, calcular hash do documento, gravar, gerar a versão assinada do PDF, tudo em uma transação, em `.../assinatura/AssinaturaService.java` (FR-004, FR-005, FR-006, FR-008)
+- [x] T017 `AssinaturaController` com `@PreAuthorize("hasRole('ADMIN')")`, captura de IP e `User-Agent`, e tratamento 400, 409 e 500 no `GlobalExceptionHandler`, em `.../assinatura/AssinaturaController.java` (FR-011)
+- [x] T018 Preencher o campo `assinatura` no `PropostaDTO` da HU-13 e obter o IP do primeiro valor de `X-Forwarded-For` no `AssinaturaController` (a propriedade `server.forward-headers-strategy=framework` não resolve o IP do cliente) (FR-004, D9)
 
 **Ponto de verificação**: `mvn test` verde; assinar por `curl` gera a versão 2 do PDF.
 
