@@ -12,9 +12,9 @@
 - [x] T004 [P] [C3] Teste de `CalculoOrcamento`: área total, valor dos itens, instalação percentual e total, com 0%, 15% e 100% de instalação, em `.../calculo/CalculoOrcamentoTest.java` (FR-004, FR-007, FR-010, CA-4)
 - [x] T005 [P] [C2] Teste que garante `BigDecimal` sem `double` ou `float` nas classes de cálculo (varredura de código por ArchUnit ou teste de reflexão) em `.../calculo/SemPontoFlutuanteTest.java` (FR-010)
 - [x] T006 Reaproveitar `Arredondamento` e `CalculoVidro` criados pela HU-10 (sem recriar) e implementar `CalculoOrcamento` (classe pura, sem Spring) em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/calculo/` (FR-010)
-- [ ] T007 [P] [C2] Atualizar a cópia de `vetores-calculo.json` em `vidro-app/src/tests/fixtures/vetores-calculo.json` (criada pela HU-10) e manter o teste de igualdade dos dois arquivos em `vidro-app/src/tests/fixtures/vetores.test.ts` (SC-002)
-- [ ] T008 [P] [C2] Teste Vitest do cálculo no app com os mesmos vetores em `vidro-app/src/tests/calculo.test.ts` (FR-004, FR-010, SC-002)
-- [ ] T009 [C2] Estender com `decimal.js` o `calculo.ts` da HU-10 (sem recriar) em `vidro-app/src/lib/orcamentos/calculo.ts` (FR-010, FR-004)
+- [x] T007 [P] [C2] Atualizar a cópia de `vetores-calculo.json` em `vidro-app/src/tests/fixtures/vetores-calculo.json` (criada pela HU-10) e manter o teste de igualdade dos dois arquivos em `vidro-app/src/tests/fixtures/vetores.test.ts` (SC-002)
+- [x] T008 [P] [C2] Teste Vitest do cálculo no app com os mesmos vetores em `vidro-app/src/tests/calculo.test.ts` (FR-004, FR-010, SC-002)
+- [x] T009 [C2] Estender com `decimal.js` o `calculo.ts` da HU-10 (sem recriar) em `vidro-app/src/lib/orcamentos/calculo.ts` (FR-010, FR-004)
 
 **Ponto de verificação**: testes de cálculo verdes na API e no app com resultado idêntico.
 
@@ -49,29 +49,29 @@
 
 ### Testes primeiro
 
-- [ ] T027 [P] [C1] Teste do formulário inicial: cliente e descrição obrigatórios e status Rascunho, em `vidro-app/src/tests/orcamento/NovoOrcamento.test.tsx` (FR-001, CA-1)
-- [ ] T028 [P] [C2] Teste do item: desenho proporcional, valor do item, adicionar e remover, sem remover o último, em `.../orcamento/ItemVidro.test.tsx` (FR-002, FR-003, CA-2, CA-3)
-- [ ] T029 [P] [C3] Teste do resumo: atualiza a cada mudança e usa o percentual de instalação, em `.../orcamento/Resumo.test.tsx` (FR-004, FR-007, CA-4, SC-001)
-- [ ] T030 [P] [C4] Teste do rascunho local: salva ao sair e a cada pausa, marca "Aguardando sincronização", reenvia sem duplicar, em `.../orcamento/RascunhoLocal.test.tsx` (FR-005, FR-006, CA-5, CA-6, SC-004)
-- [ ] T031 [P] [C4] Teste e2e offline: criar e editar sem rede, religar e ver número, em `vidro-app/e2e/orcamento-offline.spec.ts` (FR-006, FR-009, CA-6, SC-004)
-- [ ] T032 [P] [C3] Teste e2e de cobertura em 320, 390 e 820 px, sem rolagem horizontal, em `vidro-app/e2e/orcamento-layout.spec.ts` (SC-003)
+- [x] T027 [P] [C1] Teste do formulário inicial: cliente e descrição obrigatórios e status Rascunho, em `vidro-app/src/tests/orcamento/NovoOrcamento.test.tsx` (FR-001, CA-1)
+- [x] T028 [P] [C2] Teste do item: desenho proporcional, valor do item, adicionar e remover, sem remover o último, em `.../orcamento/ItemVidro.test.tsx` (FR-002, FR-003, CA-2, CA-3)
+- [x] T029 [P] [C3] Teste do resumo: atualiza a cada mudança e usa o percentual de instalação, em `.../orcamento/Resumo.test.tsx` (FR-004, FR-007, CA-4, SC-001)
+- [x] T030 [P] [C4] Teste do rascunho local: salva ao sair e a cada pausa, marca "Aguardando sincronização", reenvia sem duplicar, em `.../orcamento/RascunhoLocal.test.tsx` (FR-005, FR-006, CA-5, CA-6, SC-004)
+- [x] T031 [P] [C4] Teste e2e offline: criar e editar sem rede, religar e ver número, em `vidro-app/e2e/orcamento-offline.spec.ts` (FR-006, FR-009, CA-6, SC-004)
+- [x] T032 [P] [C3] Teste e2e de cobertura em 320, 390 e 820 px, sem rolagem horizontal, em `vidro-app/e2e/orcamento-layout.spec.ts` (SC-003)
 
 ### Implementação
 
-- [ ] T033 [P] [C1] Cliente da API de orçamentos em `vidro-app/src/lib/orcamentos/api.ts` (contrato em `contracts/orcamentos.md`)
+- [x] T033 [P] [C1] Cliente da API de orçamentos em `vidro-app/src/lib/orcamentos/api.ts` (contrato em `contracts/orcamentos.md`)
 - [ ] T034 [P] [C4] Armazenamento local do rascunho e fila de envio idempotente em `vidro-app/src/lib/orcamentos/local.ts`, integrado ao módulo de sincronização da HU-22 (FR-005, FR-006)
-- [ ] T035 [C1] Tela "Novo orçamento" (cliente ativo, descrição, percentual de instalação e validade) em `vidro-app/src/app/sistema/orcamentos/novo/page.tsx`, portando `Screens.tsx` do protótipo (FR-001, FR-007, FR-008, CA-1)
-- [ ] T036 [P] [C2] Componentes `ItemVidro` e `DesenhoPeca` (seletor de vidro ativo, largura, altura e quantidade com teclado numérico, vírgula decimal) em `vidro-app/src/components/orcamento/` (FR-002, FR-012, FR-013, CA-2)
-- [ ] T037 [C2] Adicionar e remover itens com a regra do último item em `vidro-app/src/app/sistema/orcamentos/[ref]/page.tsx` (FR-003, CA-3)
-- [ ] T038 [C3] `ResumoOrcamento` (área total, itens, instalação, total) calculado no aparelho em `vidro-app/src/components/orcamento/ResumoOrcamento.tsx` (FR-004, CA-4, SC-001)
-- [ ] T039 [C4] Salvar automático ao sair e a cada pausa, tratamento de 409 com aviso e reenvio sobre a versão atual, e exibição dos valores do servidor após sincronizar em `.../[ref]/page.tsx` (FR-005, FR-015, FR-016, CA-5)
-- [ ] T040 [C5] Mostrar "Sem número" e a marca "Aguardando sincronização" até o servidor numerar; formatar `#0001` (FR-009, CA-6)
-- [ ] T041 [C4] Somente leitura para orçamento fora de Rascunho e aviso de cliente ou material inativo (FR-011, FR-013)
-- [ ] T042 [C3] Ligar o botão "Usar no orçamento" da calculadora (HU-10) ao novo orçamento com o item preenchido em `vidro-app/src/app/sistema/calculadora/` (CA-2)
+- [x] T035 [C1] Tela "Novo orçamento" (cliente ativo, descrição, percentual de instalação e validade) em `vidro-app/src/app/sistema/orcamentos/novo/page.tsx`, portando `Screens.tsx` do protótipo (FR-001, FR-007, FR-008, CA-1)
+- [x] T036 [P] [C2] Componentes `ItemVidro` e `DesenhoPeca` (seletor de vidro ativo, largura, altura e quantidade com teclado numérico, vírgula decimal) em `vidro-app/src/components/orcamento/` (FR-002, FR-012, FR-013, CA-2)
+- [x] T037 [C2] Adicionar e remover itens com a regra do último item em `vidro-app/src/app/sistema/orcamentos/[ref]/page.tsx` (FR-003, CA-3)
+- [x] T038 [C3] `ResumoOrcamento` (área total, itens, instalação, total) calculado no aparelho em `vidro-app/src/components/orcamento/ResumoOrcamento.tsx` (FR-004, CA-4, SC-001)
+- [x] T039 [C4] Salvar automático ao sair e a cada pausa, tratamento de 409 com aviso e reenvio sobre a versão atual, e exibição dos valores do servidor após sincronizar em `.../[ref]/page.tsx` (FR-005, FR-015, FR-016, CA-5)
+- [x] T040 [C5] Mostrar "Sem número" e a marca "Aguardando sincronização" até o servidor numerar; formatar `#0001` (FR-009, CA-6)
+- [x] T041 [C4] Somente leitura para orçamento fora de Rascunho e aviso de cliente ou material inativo (FR-011, FR-013)
+- [x] T042 [C3] Ligar o botão "Usar no orçamento" da calculadora (HU-10) ao novo orçamento com o item preenchido em `vidro-app/src/app/sistema/calculadora/` (CA-2)
 
 ## Fase 4: Acabamento
 
-- [ ] T043 [P] Conferir as telas em 320, 390 e 820 px e desktop, sem rolagem horizontal, alvos de toque confortáveis (SC-003)
+- [x] T043 [P] Conferir as telas em 320, 390 e 820 px e desktop, sem rolagem horizontal, alvos de toque confortáveis (SC-003)
 - [ ] T044 Executar o roteiro de `quickstart.md`, inclusive offline, e registrar o resultado no pull request (SC-001, SC-004, SC-005)
 - [ ] T045 Rodar `tsc --noEmit`, build do app, `mvn test` (testes de cálculo verdes) e abrir o pull request para a `dev` (sem emoji)
 
