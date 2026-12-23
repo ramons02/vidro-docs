@@ -33,7 +33,9 @@ O nome oficial é **Arte Vidros** (singular) e o slogan é "Tudo em vidros em um
 interface, mensagem, documento gerado (proposta, contrato, recibo) e documentação DEVE estar em
 português do Brasil: moeda em R$ com vírgula decimal, medidas em cm, áreas em m², datas
 dd/mm/aaaa. A identidade visual DEVE usar a logo oficial e as cores índigo `#100072` e ciano de
-vidro `#27B4D8`. Textos NÃO DEVEM sugerir que o sistema é um produto para outras empresas.
+vidro `#27B4D8`. Textos NÃO DEVEM sugerir que o sistema é um produto para outras empresas. É PROIBIDO usar
+emoji na interface, nos documentos gerados e na documentação; símbolos tipográficos comuns
+(setas, ponto médio, grau, sinal de visto) são permitidos.
 *Racional:* consistência de marca e clareza para quem usa e para os clientes.
 
 ### IV. Cálculos corretos e testados (NON-NEGOTIABLE)
@@ -88,6 +90,7 @@ ser perguntada aos donos, com recomendação, em vez de assumida.
   request da `dev` para a `main` (produção) é aberto e mesclado somente pelo dono Ramon.
 - É PROIBIDA qualquer assinatura ou menção a ferramentas de IA em commits, pull requests e
   arquivos versionados (por exemplo, `Co-Authored-By` de IA ou textos "gerado por").
+- É PROIBIDO usar emoji em commits, pull requests, código, comentários e arquivos versionados.
 - Mensagens de commit em português, objetivas, no imperativo ou descrevendo a mudança.
 - Antes de abrir o pull request: `tsc --noEmit` e o build do projeto DEVEM passar, os testes
   das regras de cálculo (Princípio IV) DEVEM passar e as telas alteradas DEVEM ser verificadas
@@ -106,4 +109,4 @@ esclarecimentos e correções de redação. Toda revisão de pull request DEVE v
 conformidade com estes princípios, e complexidade extra DEVE ser justificada na especificação.
 O guia de uso diário é o `ESBOCO.md` em `vidro-docs`.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23
+**Version**: 1.3.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23

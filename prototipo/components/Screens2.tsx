@@ -302,7 +302,7 @@ export function Estoque() {
   return (
     <>
       <Head t="Controle de estoque" s="Entrada e saída de perfis, vidros e acessórios" />
-      {baixos > 0 && <div className="card" style={{ background: "#fdf0d0" }}><b style={{ fontSize: 13 }}>⚠ {baixos} {baixos > 1 ? "itens abaixo" : "item abaixo"} do estoque mínimo</b></div>}
+      {baixos > 0 && <div className="card" style={{ background: "#fdf0d0" }}><b style={{ fontSize: 13 }}>Atenção: {baixos} {baixos > 1 ? "itens abaixo" : "item abaixo"} do estoque mínimo</b></div>}
       <div className="card">
         {itens.map((x, k) => (
           <div className="row" key={x.n}>
