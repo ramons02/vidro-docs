@@ -6,44 +6,44 @@
 
 ## Fase 1: Base da API
 
-- [ ] T001 Criar `vidro-api/src/main/resources/db/migration/V27_1__criar_modelos_contrato.sql` com o modelo de exemplo (data-model.md, FR-012)
-- [ ] T002 Criar `vidro-api/src/main/resources/db/migration/V27_2__criar_contratos.sql` (data-model.md, FR-004)
-- [ ] T003 Criar `vidro-api/src/main/resources/db/migration/V27_3__criar_recibos.sql` (data-model.md, FR-005)
-- [ ] T004 [P] Gerar os esqueletos dos módulos com a skill `java-arquitetura` em `BR/business/contratos/` e `BR/business/recibos/`
-- [ ] T005 Verificar o gerador de PDF e a logo da HU-13; se não houver componente genérico de documento, extrair o mínimo (cabeçalho com logo, título, parágrafos, rodapé) para `BR/core/pdf/`; adicionar `pdfbox` em escopo de teste em `vidro-api/pom.xml` (FR-008)
-- [ ] T006 [P] Criar a interface de consulta `OrcamentoDocumentoConsulta` (número, situação, valor total, descrição dos itens, nome e telefone do cliente) e seu adaptador sobre os serviços de orçamentos e clientes, em `BR/business/contratos/fonte/`, também usada por `recibos` (FR-001, FR-002, FR-009)
-- [ ] T007 [P] Propriedades `empresa.nome=Arte Vidros` e `empresa.documento` (vazia por padrão) em `vidro-api/src/main/resources/application.properties` (FR-013)
+- [x] T001 Criar `vidro-api/src/main/resources/db/migration/V27_1__criar_modelos_contrato.sql` com o modelo de exemplo (data-model.md, FR-012)
+- [x] T002 Criar `vidro-api/src/main/resources/db/migration/V27_2__criar_contratos.sql` (data-model.md, FR-004)
+- [x] T003 Criar `vidro-api/src/main/resources/db/migration/V27_3__criar_recibos.sql` (data-model.md, FR-005)
+- [x] T004 [P] Gerar os esqueletos dos módulos com a skill `java-arquitetura` em `BR/business/contratos/` e `BR/business/recibos/`
+- [x] T005 Verificar o gerador de PDF e a logo da HU-13; se não houver componente genérico de documento, extrair o mínimo (cabeçalho com logo, título, parágrafos, rodapé) para `BR/core/pdf/`; adicionar `pdfbox` em escopo de teste em `vidro-api/pom.xml` (FR-008)
+- [x] T006 [P] Criar a interface de consulta `OrcamentoDocumentoConsulta` (número, situação, valor total, descrição dos itens, nome e telefone do cliente) e seu adaptador sobre os serviços de orçamentos e clientes, em `BR/business/contratos/fonte/`, também usada por `recibos` (FR-001, FR-002, FR-009)
+- [x] T007 [P] Propriedades `empresa.nome=Arte Vidros` e `empresa.documento` (vazia por padrão) em `vidro-api/src/main/resources/application.properties` (FR-013)
 
 ## Fase 2: Regras e documentos na API (Cenários 1 a 5)
 
 ### Testes primeiro
 
-- [ ] T008 [P] [C5] Teste de `ContratoRenderizador`: substitui os campos da lista, formata R$ e datas, não deixa `{{` no texto, FR-011, FR-014 e SC-004, em `TS/contratos/ContratoRenderizadorTest.java`
-- [ ] T009 [P] [C5] Teste de validação do modelo (campo desconhecido, texto vazio ou acima de 20.000, faixas de entrada, prazo e garantia), FR-003 e FR-011, em `TS/contratos/ModeloValidacaoTest.java`
-- [ ] T010 [P] [C5] Teste de versionamento: salvar cria nova versão e inativa a anterior, sempre uma vigente, `exemplo` passa a falso, FR-010, FR-012 e CA-5, em `TS/contratos/ModeloVersaoTest.java`
-- [ ] T011 [P] [C1] Teste de gerar contrato com contratada, contratante, objeto, valor, prazo e garantia preenchidos, com complemento opcional, FR-001, FR-013 e CA-1, em `TS/contratos/GerarContratoTest.java`
-- [ ] T012 [P] [C1] Teste de parâmetros: padrões do modelo quando omitidos e faixas recusadas, FR-003, em `TS/contratos/ContratoParametrosTest.java`
-- [ ] T013 [P] [C1] Teste de situação do orçamento: só Aprovado gera contrato, demais 422, inexistente 404, FR-002, em `TS/contratos/ContratoStatusTest.java`
-- [ ] T014 [P] [C1] Teste de substituição: gerar de novo inativa o contrato anterior e mantém um vigente, FR-004, em `TS/contratos/ContratoSubstituirTest.java`
-- [ ] T015 [P] [C1] Teste de entrada e restante: arredondamento meio para cima, restante por subtração, soma exata em vários percentuais, FR-014 e SC-002, em `TS/contratos/EntradaRestanteTest.java`
-- [ ] T016 [P] [C5] Teste de cópia do texto: editar o modelo depois não altera contratos já gerados, FR-010 e SC-005, em `TS/contratos/ContratoSnapshotTest.java`
-- [ ] T017 [P] [C2] Teste de gerar recibo com número sequencial, cliente, valor, data e referência, FR-005 e CA-2, em `TS/recibos/GerarReciboTest.java`
-- [ ] T018 [P] [C2] Teste do limite da soma dos recibos e de duas gravações simultâneas que estourariam o valor, FR-006, em `TS/recibos/ReciboSomaTest.java`
-- [ ] T019 [P] [C2] Teste do valor sugerido (entrada do contrato ou 50% sem contrato; depois, saldo sem recibo), FR-006, em `TS/recibos/ReciboValorSugeridoTest.java`
-- [ ] T020 [P] [C2] Teste de cancelar e reativar recibo (sai da soma, número não reaproveitado, reativar respeita o limite, sem edição), FR-007, em `TS/recibos/ReciboCancelarTest.java`
-- [ ] T021 [P] [C3] Teste dos PDFs: começa com `%PDF`, texto extraído traz nome Arte Vidros, valores e referência, sem `{{`, sem emoji, com imagem da logo, linhas de assinatura no contrato, FR-008, FR-017, CA-3, SC-004 e SC-006, em `TS/contratos/PdfDocumentosTest.java`
-- [ ] T022 [P] [C4] Teste de `whatsappCliente`: só dígitos, nulo sem telefone, e telefone não gravado em nenhuma tabela, FR-009 e FR-018, em `TS/contratos/WhatsappClienteTest.java`
-- [ ] T023 [P] Teste de que nome, telefone, complemento e texto dos documentos não aparecem nos registros, FR-018, em `TS/contratos/SemDadosPessoaisEmLogTest.java`
-- [ ] T024 [P] Atualizar `TS/ControllersProtegidosTest.java` para incluir `ModeloContratoController`, `ContratoController` e `ReciboController` e as rotas herdadas, FR-016
+- [x] T008 [P] [C5] Teste de `ContratoRenderizador`: substitui os campos da lista, formata R$ e datas, não deixa `{{` no texto, FR-011, FR-014 e SC-004, em `TS/contratos/ContratoRenderizadorTest.java`
+- [x] T009 [P] [C5] Teste de validação do modelo (campo desconhecido, texto vazio ou acima de 20.000, faixas de entrada, prazo e garantia), FR-003 e FR-011, em `TS/contratos/ModeloValidacaoTest.java`
+- [x] T010 [P] [C5] Teste de versionamento: salvar cria nova versão e inativa a anterior, sempre uma vigente, `exemplo` passa a falso, FR-010, FR-012 e CA-5, em `TS/contratos/ModeloVersaoTest.java`
+- [x] T011 [P] [C1] Teste de gerar contrato com contratada, contratante, objeto, valor, prazo e garantia preenchidos, com complemento opcional, FR-001, FR-013 e CA-1, em `TS/contratos/GerarContratoTest.java`
+- [x] T012 [P] [C1] Teste de parâmetros: padrões do modelo quando omitidos e faixas recusadas, FR-003, em `TS/contratos/ContratoParametrosTest.java`
+- [x] T013 [P] [C1] Teste de situação do orçamento: só Aprovado gera contrato, demais 422, inexistente 404, FR-002, em `TS/contratos/ContratoStatusTest.java`
+- [x] T014 [P] [C1] Teste de substituição: gerar de novo inativa o contrato anterior e mantém um vigente, FR-004, em `TS/contratos/ContratoSubstituirTest.java`
+- [x] T015 [P] [C1] Teste de entrada e restante: arredondamento meio para cima, restante por subtração, soma exata em vários percentuais, FR-014 e SC-002, em `TS/contratos/EntradaRestanteTest.java`
+- [x] T016 [P] [C5] Teste de cópia do texto: editar o modelo depois não altera contratos já gerados, FR-010 e SC-005, em `TS/contratos/ContratoSnapshotTest.java`
+- [x] T017 [P] [C2] Teste de gerar recibo com número sequencial, cliente, valor, data e referência, FR-005 e CA-2, em `TS/recibos/GerarReciboTest.java`
+- [x] T018 [P] [C2] Teste do limite da soma dos recibos e de duas gravações simultâneas que estourariam o valor, FR-006, em `TS/recibos/ReciboSomaTest.java`
+- [x] T019 [P] [C2] Teste do valor sugerido (entrada do contrato ou 50% sem contrato; depois, saldo sem recibo), FR-006, em `TS/recibos/ReciboValorSugeridoTest.java`
+- [x] T020 [P] [C2] Teste de cancelar e reativar recibo (sai da soma, número não reaproveitado, reativar respeita o limite, sem edição), FR-007, em `TS/recibos/ReciboCancelarTest.java`
+- [x] T021 [P] [C3] Teste dos PDFs: começa com `%PDF`, texto extraído traz nome Arte Vidros, valores e referência, sem `{{`, sem emoji, com imagem da logo, linhas de assinatura no contrato, FR-008, FR-017, CA-3, SC-004 e SC-006, em `TS/contratos/PdfDocumentosTest.java`
+- [x] T022 [P] [C4] Teste de `whatsappCliente`: só dígitos, nulo sem telefone, e telefone não gravado em nenhuma tabela, FR-009 e FR-018, em `TS/contratos/WhatsappClienteTest.java`
+- [x] T023 [P] Teste de que nome, telefone, complemento e texto dos documentos não aparecem nos registros, FR-018, em `TS/contratos/SemDadosPessoaisEmLogTest.java`
+- [x] T024 [P] Atualizar `TS/ControllersProtegidosTest.java` para incluir `ModeloContratoController`, `ContratoController` e `ReciboController` e as rotas herdadas, FR-016
 
 ### Implementação
 
-- [ ] T025 `ModeloContratoModel`, repositório, serviço (nova versão em transação), validação e `ModeloContratoController` com `@PreAuthorize("hasRole('ADMIN')")`, em `BR/business/contratos/` (FR-003, FR-010, FR-011, FR-012, FR-016)
-- [ ] T026 `ContratoRenderizador` (função pura, lista fechada de campos, formatação pt-BR) em `BR/business/contratos/ContratoRenderizador.java` (FR-011, FR-014)
-- [ ] T027 `ContratoModel`, repositório, `ContratoService` (validar Aprovado, calcular entrada e restante, gravar texto preenchido, substituir o vigente) e `ContratoController`, em `BR/business/contratos/` (FR-001, FR-002, FR-003, FR-004, FR-013, FR-014, FR-016)
-- [ ] T028 `ReciboModel`, repositório, `ReciboService` (trava `pg_advisory_xact_lock`, limite da soma, valor sugerido, cancelar) e `ReciboController`, em `BR/business/recibos/` (FR-005, FR-006, FR-007, FR-016)
-- [ ] T029 `ContratoPdfService` e `ReciboPdfService` sobre o gerador de PDF, com logo, texto e linhas de assinatura, respostas binárias com `Cache-Control: no-store`, em `BR/business/contratos/` e `BR/business/recibos/` (FR-008, FR-017)
-- [ ] T030 Mapear 404 e 422 de documentos no `GlobalExceptionHandler` com as mensagens do contrato, em `BR/core/exception/GlobalExceptionHandler.java` (FR-002, FR-006)
+- [x] T025 `ModeloContratoModel`, repositório, serviço (nova versão em transação), validação e `ModeloContratoController` com `@PreAuthorize("hasRole('ADMIN')")`, em `BR/business/contratos/` (FR-003, FR-010, FR-011, FR-012, FR-016)
+- [x] T026 `ContratoRenderizador` (função pura, lista fechada de campos, formatação pt-BR) em `BR/business/contratos/ContratoRenderizador.java` (FR-011, FR-014)
+- [x] T027 `ContratoModel`, repositório, `ContratoService` (validar Aprovado, calcular entrada e restante, gravar texto preenchido, substituir o vigente) e `ContratoController`, em `BR/business/contratos/` (FR-001, FR-002, FR-003, FR-004, FR-013, FR-014, FR-016)
+- [x] T028 `ReciboModel`, repositório, `ReciboService` (trava `pg_advisory_xact_lock`, limite da soma, valor sugerido, cancelar) e `ReciboController`, em `BR/business/recibos/` (FR-005, FR-006, FR-007, FR-016)
+- [x] T029 `ContratoPdfService` e `ReciboPdfService` sobre o gerador de PDF, com logo, texto e linhas de assinatura, respostas binárias com `Cache-Control: no-store`, em `BR/business/contratos/` e `BR/business/recibos/` (FR-008, FR-017)
+- [x] T030 Mapear 404 e 422 de documentos no `GlobalExceptionHandler` com as mensagens do contrato, em `BR/core/exception/GlobalExceptionHandler.java` (FR-002, FR-006)
 
 **Ponto de verificação**: `mvn test` verde; contrato, recibo e PDFs saem por `curl`.
 
