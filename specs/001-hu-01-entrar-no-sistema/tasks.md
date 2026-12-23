@@ -46,25 +46,25 @@
 
 ### Testes primeiro
 
-- [ ] T025 [P] [C1] Teste do formulário: e-mail inválido mostra mensagem e não chama a API, FR-003, em `vidro-app/src/tests/Login.test.tsx`
-- [ ] T026 [P] [C2] Teste de Mostrar e Ocultar a senha, FR-006, em `vidro-app/src/tests/Login.test.tsx`
-- [ ] T027 [P] [C1] Teste do botão desabilitado durante o envio (duplo toque) e do aviso "Sem conexão. Conecte-se para entrar.", FR-015, em `vidro-app/src/tests/Login.test.tsx`
-- [ ] T028 [P] [C1] Teste e2e: login, credencial inválida, desativado, provisória, sair e Voltar do navegador, CA-1 a CA-7, em `vidro-app/e2e/login.spec.ts`
+- [x] T025 [P] [C1] Teste do formulário: e-mail inválido mostra mensagem e não chama a API, FR-003, em `vidro-app/src/tests/Login.test.tsx`
+- [x] T026 [P] [C2] Teste de Mostrar e Ocultar a senha, FR-006, em `vidro-app/src/tests/Login.test.tsx`
+- [x] T027 [P] [C1] Teste do botão desabilitado durante o envio (duplo toque) e do aviso "Sem conexão. Conecte-se para entrar.", FR-015, em `vidro-app/src/tests/Login.test.tsx`
+- [x] T028 [P] [C1] Teste e2e: login, credencial inválida, desativado, provisória, sair e Voltar do navegador, CA-1 a CA-7, em `vidro-app/e2e/login.spec.ts`
 
 ### Implementação
 
 - [ ] T029 Criar o projeto Next.js (App Router, TypeScript estrito, PWA) em `vidro-app/`
-- [ ] T030 Portar `Login.tsx` do protótipo (`vidro-docs/prototipo/components/Login.tsx`) com Mostrar/Ocultar, "Manter conectado", "Esqueci minha senha" e "Voltar ao site" (FR-006, FR-008) para `vidro-app/src/components/Login.tsx` (CA-3, CA-6, CA-8)
-- [ ] T031 [P] Cliente da API e tratamento das respostas e mensagens em `vidro-app/src/lib/auth/api.ts`
-- [ ] T032 [P] Armazenamento da sessão (perfil no armazenamento local, token de acesso em memória) e renovação em segundo plano em `vidro-app/src/lib/auth/sessao.ts` (FR-010, FR-015)
-- [ ] T033 Guarda de rota em `/sistema` e redirecionamento para a troca de senha quando `senhaProvisoria` (FR-005) em `vidro-app/src/app/sistema/layout.tsx`
-- [ ] T034 Menu da conta com "Sair" que chama `/api/auth/sair`, limpa o armazenamento e volta ao login; offline, avisa e adia a revogação para quando a conexão voltar, e alerta se houver rascunhos ainda não sincronizados (FR-007) em `vidro-app/src/components/AppShell.tsx`
+- [x] T030 Portar `Login.tsx` do protótipo (`vidro-docs/prototipo/components/Login.tsx`) com Mostrar/Ocultar, "Manter conectado", "Esqueci minha senha" e "Voltar ao site" (FR-006, FR-008) para `vidro-app/src/components/Login.tsx` (CA-3, CA-6, CA-8)
+- [x] T031 [P] Cliente da API e tratamento das respostas e mensagens em `vidro-app/src/lib/auth/api.ts`
+- [x] T032 [P] Armazenamento da sessão (perfil no armazenamento local, token de acesso em memória) e renovação em segundo plano em `vidro-app/src/lib/auth/sessao.ts` (FR-010, FR-015)
+- [x] T033 Guarda de rota em `/sistema` e redirecionamento para a troca de senha quando `senhaProvisoria` (FR-005) em `vidro-app/src/app/sistema/layout.tsx`
+- [x] T034 Menu da conta com "Sair" que chama `/api/auth/sair`, limpa o armazenamento e volta ao login; offline, avisa e adia a revogação para quando a conexão voltar, e alerta se houver rascunhos ainda não sincronizados (FR-007) em `vidro-app/src/components/AppShell.tsx`
 - [ ] T035 Estado offline: indicador local de sessão (perfil guardado) que mantém o app aberto após recarregar sem rede, service worker sem cache das respostas de `/api/auth`, aviso no login, e manter o app já autenticado utilizável com a sessão guardada, em `vidro-app/src/lib/auth/sessao.ts` e `vidro-app/src/components/Login.tsx`
 
 ## Fase 4: Infra e acabamento
 
 - [ ] T036 [P] Proxy HTTPS com `/api` para a API e `/` para o app, mesma origem, em `vidro-infra/proxy/` e variáveis JWT em `vidro-infra/.env.exemplo` (sem valores reais) (FR-013)
-- [ ] T037 [P] Conferir a tela de login em 320, 390 e 820 px e desktop, sem rolagem horizontal (SC-003)
+- [x] T037 [P] Conferir a tela de login em 320, 390 e 820 px e desktop, sem rolagem horizontal (SC-003)
 - [ ] T038 Executar o roteiro de `quickstart.md` completo, medir o tempo do login em rede 4G (SC-001, até 3 s) e registrar o resultado no pull request
 - [ ] T039 Rodar `tsc --noEmit`, build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji, sem menção a IA)
 
