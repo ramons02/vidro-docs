@@ -8,24 +8,24 @@
 
 ### Testes primeiro
 
-- [ ] T001 [P] [C1] Teste de "Aprovado no mês" com `BigDecimal`: só Aprovados do mês corrente, incluindo 23h30 do último dia do mês no fuso America/Sao_Paulo e virada de mês, FR-003, FR-004, CA-1, SC-002, em `vidro-api/src/test/java/br/com/artevidros/inicio/AprovadoNoMesTest.java`
-- [ ] T002 [P] [C1] Teste de "Orçamentos abertos" (Rascunho e Enviado contam; Aprovado, Recusado e inativos não), FR-003, CA-1, SC-002, em `.../inicio/OrcamentosAbertosTest.java`
-- [ ] T003 [P] [C1] Teste de "A receber" via `FinanceiroResumoService` (dublê de teste) e de "Obras em andamento" (Aprovado sem `entregas_obra` conta; com entrega assinada, Rascunho, Enviado e Recusado não), FR-003, CA-1, SC-002, em `.../inicio/FinanceiroIndicadoresTest.java` e `.../inicio/ObrasEmAndamentoTest.java`
-- [ ] T004 [P] [C3] Teste dos últimos orçamentos: no máximo 4, ordem por última alteração e número, campos exibidos, FR-006, FR-017, CA-3, em `.../inicio/UltimosOrcamentosTest.java`
-- [ ] T005 [P] [C4] Teste dos próximos compromissos: no máximo 3, futuros, em ordem, sem cancelados nem passados, FR-007, CA-4, em `.../inicio/ProximosCompromissosTest.java`
-- [ ] T006 [P] [C1] Teste de banco sem dados (indicadores `0.00` e `0`, listas vazias), FR-010, CA-1, em `.../inicio/ResumoVazioTest.java`
-- [ ] T007 [P] [C1] Teste do `GET /api/inicio` completo com MockMvc: envelope, campos do `InicioDTO`, nome do usuário, FR-001, FR-002, em `.../inicio/InicioControllerTest.java`
-- [ ] T008 [P] Teste de segurança: 401 sem token, 403 com escopo `TROCA_SENHA`, e `InicioController` coberto por `ControllersProtegidosTest`, FR-013, em `vidro-api/src/test/java/br/com/artevidros/ControllersProtegidosTest.java`
-- [ ] T009 [P] Teste de que nomes de clientes, descrições e valores não aparecem nos registros e de que a resposta não traz telefone nem endereço, FR-014, SC-007, em `.../inicio/InicioSemDadoEmLogTest.java`
-- [ ] T010 [P] Teste de desempenho do resumo com 200 orçamentos, SC-001, em `.../inicio/InicioDesempenhoTest.java`
-- [ ] T011 [P] Teste de falha de uma fonte (500 com mensagem padrão e sem detalhe de pilha), FR-011, em `.../inicio/InicioFalhaFonteTest.java`
+- [x] T001 [P] [C1] Teste de "Aprovado no mês" com `BigDecimal`: só Aprovados do mês corrente, incluindo 23h30 do último dia do mês no fuso America/Sao_Paulo e virada de mês, FR-003, FR-004, CA-1, SC-002, em `vidro-api/src/test/java/br/com/artevidros/inicio/AprovadoNoMesTest.java`
+- [x] T002 [P] [C1] Teste de "Orçamentos abertos" (Rascunho e Enviado contam; Aprovado, Recusado e inativos não), FR-003, CA-1, SC-002, em `.../inicio/OrcamentosAbertosTest.java`
+- [x] T003 [P] [C1] Teste de "A receber" via `FinanceiroResumoService` (dublê de teste) e de "Obras em andamento" (Aprovado sem `entregas_obra` conta; com entrega assinada, Rascunho, Enviado e Recusado não), FR-003, CA-1, SC-002, em `.../inicio/FinanceiroIndicadoresTest.java` e `.../inicio/ObrasEmAndamentoTest.java`
+- [x] T004 [P] [C3] Teste dos últimos orçamentos: no máximo 4, ordem por última alteração e número, campos exibidos, FR-006, FR-017, CA-3, em `.../inicio/UltimosOrcamentosTest.java`
+- [x] T005 [P] [C4] Teste dos próximos compromissos: no máximo 3, futuros, em ordem, sem cancelados nem passados, FR-007, CA-4, em `.../inicio/ProximosCompromissosTest.java`
+- [x] T006 [P] [C1] Teste de banco sem dados (indicadores `0.00` e `0`, listas vazias), FR-010, CA-1, em `.../inicio/ResumoVazioTest.java`
+- [x] T007 [P] [C1] Teste do `GET /api/inicio` completo com MockMvc: envelope, campos do `InicioDTO`, nome do usuário, FR-001, FR-002, em `.../inicio/InicioControllerTest.java`
+- [x] T008 [P] Teste de segurança: 401 sem token, 403 com escopo `TROCA_SENHA`, e `InicioController` coberto por `ControllersProtegidosTest`, FR-013, em `vidro-api/src/test/java/br/com/artevidros/ControllersProtegidosTest.java`
+- [x] T009 [P] Teste de que nomes de clientes, descrições e valores não aparecem nos registros e de que a resposta não traz telefone nem endereço, FR-014, SC-007, em `.../inicio/InicioSemDadoEmLogTest.java`
+- [x] T010 [P] Teste de desempenho do resumo com 200 orçamentos, SC-001, em `.../inicio/InicioDesempenhoTest.java`
+- [x] T011 [P] Teste de falha de uma fonte (500 com mensagem padrão e sem detalhe de pilha), FR-011, em `.../inicio/InicioFalhaFonteTest.java`
 
 ### Implementação
 
-- [ ] T012 DTOs `InicioDTO`, `IndicadoresDTO`, `OrcamentoResumoDTO` e `CompromissoResumoDTO` em `vidro-api/src/main/java/br/com/artevidros/business/inicio/` (contrato)
-- [ ] T013 `ResumoOrcamentosQuery` com `JdbcTemplate` (aprovado no mês, abertos, obras em andamento, últimos), com limites do mês calculados em `America/Sao_Paulo`, em `.../business/inicio/ResumoOrcamentosQuery.java` (FR-003, FR-006, FR-017)
-- [ ] T014 `InicioService` agregando a consulta de orçamentos, `FinanceiroResumoService.totalAReceber()` (HU-19) e `AgendaService` (HU-20), em `.../business/inicio/InicioService.java` (FR-001 a FR-004, FR-007)
-- [ ] T015 `InicioController` em `/api/inicio` com `@PreAuthorize("hasRole('ADMIN')")` na classe e `ApiResponse` em `.../business/inicio/InicioController.java` (FR-013)
+- [x] T012 DTOs `InicioDTO`, `IndicadoresDTO`, `OrcamentoResumoDTO` e `CompromissoResumoDTO` em `vidro-api/src/main/java/br/com/artevidros/business/inicio/` (contrato)
+- [x] T013 `ResumoOrcamentosQuery` com `JdbcTemplate` (aprovado no mês, abertos, obras em andamento, últimos), com limites do mês calculados em `America/Sao_Paulo`, em `.../business/inicio/ResumoOrcamentosQuery.java` (FR-003, FR-006, FR-017)
+- [x] T014 `InicioService` agregando a consulta de orçamentos, `FinanceiroResumoService.totalAReceber()` (HU-19) e `AgendaService` (HU-20), em `.../business/inicio/InicioService.java` (FR-001 a FR-004, FR-007)
+- [x] T015 `InicioController` em `/api/inicio` com `@PreAuthorize("hasRole('ADMIN')")` na classe e `ApiResponse` em `.../business/inicio/InicioController.java` (FR-013)
 
 **Ponto de verificação**: `mvn test` verde; `curl` em `/api/inicio` devolve o resumo.
 
