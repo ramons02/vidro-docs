@@ -1,67 +1,50 @@
-# Modelo de dados: HU-28 Mostrar o projeto em 3D por QR Code
+# Modelo de dados: HU-28
 
-Banco PostgreSQL, acesso por `JdbcTemplate`, schema por Flyway. Padrão das tabelas: `id BIGINT GENERATED ALWAYS AS IDENTITY`, `data_hora_criacao TIMESTAMPTZ DEFAULT now()`, `ativo BOOLEAN DEFAULT true` (herdados do `BaseModel`).
+Versões indicativas (research.md, D8).
 
-Dependências de schema: `orcamentos` (HU-11, `V11_*`) e `usuarios` (HU-01, `V1`). Os itens do orçamento são lidos por interface de consulta, não por chave estrangeira. Nenhuma chave estrangeira aponta para tabela de HU de número maior.
-
-## Migração `V28_1__criar_projeto_3d_links.sql`
+## `V33_1__criar_projeto_3d_links.sql`
 
 ```sql
 CREATE TABLE projeto_3d_links (
-    id                 BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    data_hora_criacao  TIMESTAMPTZ NOT NULL DEFAULT now(),
-    ativo              BOOLEAN     NOT NULL DEFAULT true,
-    orcamento_id       BIGINT      NOT NULL REFERENCES orcamentos (id),
-    token              VARCHAR(64) NOT NULL,
-    usuario_id         BIGINT      NOT NULL REFERENCES usuarios (id),
-    revogado_em        TIMESTAMPTZ,
+    id                BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    data_hora_criacao TIMESTAMPTZ NOT NULL DEFAULT now(),
+    ativo             BOOLEAN     NOT NULL DEFAULT true,
+    orcamento_id      BIGINT      NOT NULL REFERENCES orcamentos (id),
+    token             CHAR(43)    NOT NULL,
+    revogado_em       TIMESTAMPTZ,
     CONSTRAINT uk_projeto_3d_token UNIQUE (token),
-    CONSTRAINT ck_projeto_3d_token_tamanho CHECK (char_length(token) = 43),
-    CONSTRAINT ck_projeto_3d_revogado CHECK ((ativo AND revogado_em IS NULL) OR (NOT ativo AND revogado_em IS NOT NULL))
+    CONSTRAINT ck_projeto_3d_revogado CHECK (ativo = (revogado_em IS NULL))
 );
 CREATE UNIQUE INDEX ux_projeto_3d_vigente ON projeto_3d_links (orcamento_id) WHERE ativo;
 ```
 
-## Entidades (`BaseModel`)
+## `V33_2__criar_projeto_3d_ambientes.sql`
 
-| Classe | Campos além de `id`, `dataHoraCriacao`, `ativo` |
-|---|---|
-| `Projeto3dLinkModel` | `orcamentoId`, `token`, `usuarioId`, `revogadoEm` |
+```sql
+CREATE TABLE projeto_3d_ambientes (
+    id                BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    data_hora_criacao TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    ativo             BOOLEAN      NOT NULL DEFAULT true,
+    orcamento_id      BIGINT       NOT NULL REFERENCES orcamentos (id),
+    caminho           VARCHAR(200) NOT NULL,
+    largura_px        INTEGER      NOT NULL,
+    altura_px         INTEGER      NOT NULL,
+    item_id           BIGINT       REFERENCES orcamento_itens (id),
+    pos_x             NUMERIC(6,5),
+    pos_y             NUMERIC(6,5),
+    largura_rel       NUMERIC(6,5),
+    rotacao_graus     NUMERIC(5,1),
+    giro_graus        NUMERIC(5,1),
+    CONSTRAINT uk_projeto_3d_ambiente UNIQUE (orcamento_id),
+    CONSTRAINT ck_projeto_3d_posicao CHECK (
+        (item_id IS NULL AND pos_x IS NULL AND pos_y IS NULL AND largura_rel IS NULL AND rotacao_graus IS NULL AND giro_graus IS NULL)
+        OR (item_id IS NOT NULL AND pos_x BETWEEN 0 AND 1 AND pos_y BETWEEN 0 AND 1 AND largura_rel > 0 AND largura_rel <= 1
+            AND rotacao_graus BETWEEN -45 AND 45 AND giro_graus BETWEEN -60 AND 60))
+);
+```
 
-## Modelo de leitura (sem tabela)
+Excluir a foto apaga a linha e o arquivo. Item posicionado que for inativado limpa a posição.
 
-`ItemProjeto3d`, obtido pela interface `OrcamentoProjeto3dConsulta` a partir dos itens do orçamento (HU-11 e HU-12) e das tipologias (HU-08 e HU-09):
+## Geometria (no app)
 
-| Campo | Tipo | Observação |
-|---|---|---|
-| `tipo` | `ESQUADRIA` ou `VIDRO` | |
-| `rotulo` | texto | Nome da tipologia (por exemplo "Janela de correr 2 folhas") ou do tipo de vidro |
-| `folhas` | inteiro opcional | Nulo para vidro |
-| `corPerfil` | texto opcional | Nulo para vidro |
-| `vidro` | texto | Tipo de vidro (por exemplo "Temperado incolor 8 mm") |
-| `larguraCm`, `alturaCm` | decimal | Em cm, maiores que zero |
-| `quantidade` | inteiro | Maior que zero |
-
-O DTO público (`Projeto3dPublicoDTO`) tem só `empresa` ("Arte Vidros") e a lista de itens acima. Nada de cliente, valores, número do orçamento ou observações.
-
-## Regras de estado
-
-- Obter ou criar: se existe link vigente para o orçamento, devolve-o; se o orçamento nunca teve link, cria um com token novo; se só existem links desativados, recusa (422) e exige "Gerar novo link". Assim, desativar não é desfeito por abrir a proposta.
-- Desativar: `ativo = false` e `revogado_em = now()`. O índice único parcial permite criar outro link vigente depois.
-- Gerar novo: desativa o vigente (se houver) e cria outro, na mesma transação.
-- Consulta pública por token: só links com `ativo = true`; qualquer outro caso é "não encontrado" (404 único).
-- Estado do orçamento: `NAO_CRIADO` (nenhum registro), `VIGENTE` (um registro ativo) ou `DESATIVADO` (só registros inativos).
-- Um orçamento tem no máximo um link vigente e pode ter vários desativados (histórico).
-
-## Geometria do modelo (calculada no app, sem persistência)
-
-Unidades em cm. Espessura do perfil 5, divisão entre folhas 2, espessura do vidro 1 (ilustrativas).
-
-- Esquadria com `n` folhas: marco com 4 barras (topo, base, esquerda, direita) de espessura 5; área interna de largura `larguraCm - 10` e altura `alturaCm - 10`; `n - 1` divisões verticais de 2; `n` placas de vidro com largura `(larguraCm - 10 - 2 * (n - 1)) / n` e altura `alturaCm - 10`.
-- Vidro: uma placa `larguraCm` por `alturaCm`.
-- A extensão total do modelo é sempre `larguraCm` por `alturaCm` (SC-007).
-- Se `larguraCm` ou `alturaCm` for menor ou igual a 10 em esquadria, o item cai para placa de vidro sem folhas.
-
-## Carga inicial
-
-Nenhuma.
+Perfil 5 cm, divisão 2 cm, vidro 1 cm (ilustrativos). Extensão total igual a largura por altura; item de esquadria com lado de 10 cm ou menos vira placa. `pos_x` e `pos_y` são o centro da peça e `largura_rel` a largura dela, como frações da foto.
