@@ -35,22 +35,22 @@
 
 ### Testes primeiro
 
-- [ ] T018 [P] [C2] Teste de `geradorSenha.ts` (10 caracteres, alfabeto, letra e número, usa `crypto.getRandomValues`), FR-004, CA-4, em `vidro-app/src/tests/geradorSenha.test.ts`
-- [ ] T019 [P] [C1] Teste de `Usuarios.tsx`: lista, "(você)", situações e "Provisória vencida", FR-001 e FR-013, CA-1, em `vidro-app/src/tests/Usuarios.test.tsx`
-- [ ] T020 [P] [C2] Teste do formulário: perfil travado, mensagens de erro, "Gerar", duplo toque em "Criar", FR-002, FR-003 e FR-009, CA-2 a CA-4, em `vidro-app/src/tests/Usuarios.test.tsx`
-- [ ] T021 [P] [C2] Teste de que a senha provisória aparece uma vez, some em "Entendi" e na navegação e não vai para `localStorage`, `sessionStorage` nem cache, FR-005 e SC-004, CA-5, em `vidro-app/src/tests/Usuarios.test.tsx`
-- [ ] T022 [P] [C4] Teste de que o próprio usuário não tem "Desativar" nem "Redefinir senha" e de que os demais têm, FR-008, CA-8 e SC-002, em `vidro-app/src/tests/Usuarios.test.tsx`
-- [ ] T023 [P] [C1] Teste do aviso "Sem conexão. A gestão de usuários exige conexão." sem dados em cache, FR-014, em `vidro-app/src/tests/Usuarios.test.tsx`
-- [ ] T024 [P] [C2] Teste e2e: criar, entrar com a provisória, redefinir, desativar (com outro aparelho logado), reativar, CA-1 a CA-8, em `vidro-app/e2e/usuarios.spec.ts`
+- [x] T018 [P] [C2] Teste de `geradorSenha.ts` (10 caracteres, alfabeto, letra e número, usa `crypto.getRandomValues`), FR-004, CA-4, em `vidro-app/src/tests/geradorSenha.test.ts`
+- [x] T019 [P] [C1] Teste de `Usuarios.tsx`: lista, "(você)", situações e "Provisória vencida", FR-001 e FR-013, CA-1, em `vidro-app/src/tests/Usuarios.test.tsx`
+- [x] T020 [P] [C2] Teste do formulário: perfil travado, mensagens de erro, "Gerar", duplo toque em "Criar", FR-002, FR-003 e FR-009, CA-2 a CA-4, em `vidro-app/src/tests/Usuarios.test.tsx`
+- [x] T021 [P] [C2] Teste de que a senha provisória aparece uma vez, some em "Entendi" e na navegação e não vai para `localStorage`, `sessionStorage` nem cache, FR-005 e SC-004, CA-5, em `vidro-app/src/tests/Usuarios.test.tsx`
+- [x] T022 [P] [C4] Teste de que o próprio usuário não tem "Desativar" nem "Redefinir senha" e de que os demais têm, FR-008, CA-8 e SC-002, em `vidro-app/src/tests/Usuarios.test.tsx`
+- [x] T023 [P] [C1] Teste do aviso "Sem conexão. A gestão de usuários exige conexão." sem dados em cache, FR-014, em `vidro-app/src/tests/Usuarios.test.tsx`
+- [x] T024 [P] [C2] Teste e2e: criar, entrar com a provisória, redefinir, desativar (com outro aparelho logado), reativar, CA-1 a CA-8, em `vidro-app/e2e/usuarios.spec.ts`
 
 ### Implementação
 
-- [ ] T025 [P] `vidro-app/src/lib/usuarios/geradorSenha.ts` com `crypto.getRandomValues` e o mesmo alfabeto da API (FR-004)
-- [ ] T026 [P] `vidro-app/src/lib/usuarios/api.ts` (listar, criar, redefinir, desativar, reativar) com tratamento das mensagens (FR-003, FR-006, FR-007)
-- [ ] T027 Portar `Usuarios` de `vidro-docs/prototipo/components/Screens2.tsx` para `vidro-app/src/components/Usuarios.tsx` com lista, etiquetas de situação, formulário e ações por usuário (FR-001, FR-002, FR-003, FR-007, FR-008, FR-009, FR-013, CA-1 a CA-3, CA-7, CA-8)
-- [ ] T028 Aviso da senha provisória mostrada uma vez, só em estado do componente, com o texto do aviso da troca e botão "Entendi", em `vidro-app/src/components/Usuarios.tsx` (FR-005, FR-006, CA-5, CA-6)
-- [ ] T029 Rota `vidro-app/src/app/sistema/usuarios/page.tsx` e atalho "Usuários" no menu "Mais" em `vidro-app/src/components/AppShell.tsx` (FR-001)
-- [ ] T030 Estado sem conexão e service worker sem cache de `/api/usuarios`, FR-014, em `vidro-app/src/components/Usuarios.tsx` e `vidro-app/src/lib/auth/sessao.ts`
+- [x] T025 [P] `vidro-app/src/lib/usuarios/geradorSenha.ts` com `crypto.getRandomValues` e o mesmo alfabeto da API (FR-004)
+- [x] T026 [P] `vidro-app/src/lib/usuarios/api.ts` (listar, criar, redefinir, desativar, reativar) com tratamento das mensagens (FR-003, FR-006, FR-007)
+- [x] T027 Portar `Usuarios` de `vidro-docs/prototipo/components/Screens2.tsx` para `vidro-app/src/components/Usuarios.tsx` com lista, etiquetas de situação, formulário e ações por usuário (FR-001, FR-002, FR-003, FR-007, FR-008, FR-009, FR-013, CA-1 a CA-3, CA-7, CA-8)
+- [x] T028 Aviso da senha provisória mostrada uma vez, só em estado do componente, com o texto do aviso da troca e botão "Entendi", em `vidro-app/src/components/Usuarios.tsx` (FR-005, FR-006, CA-5, CA-6)
+- [x] T029 Rota `vidro-app/src/app/sistema/usuarios/page.tsx` e atalho "Usuários" no menu "Mais" em `vidro-app/src/components/AppShell.tsx` (FR-001)
+- [x] T030 Estado sem conexão e service worker sem cache de `/api/usuarios`, FR-014, em `vidro-app/src/components/Usuarios.tsx` e `vidro-app/src/lib/auth/sessao.ts`
 
 ## Fase 3: Acabamento
 
