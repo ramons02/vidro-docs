@@ -19,9 +19,9 @@
 5. **Dado** os dados já salvos, **quando** o administrador os alterar, **então** os próximos documentos usam os novos valores.
 
 ### Orçamento
-6. **Dado** um orçamento em Rascunho ou Enviado, **quando** o administrador informar um desconto em reais, **então** o total é recalculado e a proposta mostra o desconto.
+6. **Dado** um orçamento em Rascunho, **quando** o administrador informar um desconto em reais, **então** o total é recalculado e a proposta mostra o desconto.
 7. **Dado** um desconto negativo ou maior que o total, **quando** o administrador salvar, **então** o sistema não aceita.
-8. **Dado** um orçamento, **quando** o administrador escolher a forma de pagamento (Pix, dinheiro, cartão de débito, cartão de crédito, boleto ou transferência), **então** ela fica registrada e aparece na proposta.
+8. **Dado** um orçamento em Rascunho, **quando** o administrador escolher a forma de pagamento (Pix, dinheiro, cartão de débito, cartão de crédito, boleto ou transferência), **então** ela fica registrada e aparece na proposta.
 9. **Dado** um orçamento Aprovado, **quando** o administrador informar a data de conclusão da obra, **então** ela fica registrada sem alterar os valores aprovados.
 10. **Dado** um orçamento que não está Aprovado, **quando** o administrador o abrir, **então** o campo de data de conclusão não aparece.
 
@@ -31,6 +31,7 @@
 - CPF, CNPJ e endereço são dados pessoais: coletar só o necessário e não registrar em log (LGPD, constituição).
 - Os campos novos do cliente e do orçamento também funcionam offline (HU-22).
 - Desconto e forma de pagamento estavam fora do escopo da HU-11 e passam a ser tratados aqui.
+- Depois do envio, o orçamento fica congelado (HU-11 e HU-13): desconto e forma de pagamento não mudam.
 
 ## Fora do escopo
 - Busca de endereço pelo CEP e de empresa pelo CNPJ.
