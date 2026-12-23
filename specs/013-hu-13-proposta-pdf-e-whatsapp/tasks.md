@@ -47,26 +47,26 @@
 
 ### Testes primeiro
 
-- [ ] T025 [P] [C1] Teste da `PropostaFolha`: logo, número, validade, cliente, itens, instalação e total, em `vidro-app/src/tests/proposta/PropostaFolha.test.tsx` (FR-001, CA-1)
-- [ ] T026 [P] [C2] Teste do botão "Gerar PDF": busca o PDF autenticado e abre o arquivo, em `.../proposta/GerarPdf.test.tsx` (FR-002, CA-2)
-- [ ] T027 [P] [C3] Teste do botão "Enviar por WhatsApp": chama `/enviar`, abre `urlWhatsapp`, mostra "Abrir WhatsApp" se o pop-up falhar e desabilita no duplo toque, em `.../proposta/EnviarWhatsapp.test.tsx` (FR-003, CA-3, CA-4)
-- [ ] T028 [P] [C4] Teste sem conexão: mostra o aviso e não chama a API, status segue Rascunho, em `.../proposta/EnviarOffline.test.tsx` (FR-005, SC-003, CA-5)
-- [ ] T029 [P] [C5] Teste do "Reenviar por WhatsApp" para Enviado e Aprovado e da ausência do envio em Recusado, em `.../proposta/Reenviar.test.tsx` (FR-010, FR-006)
-- [ ] T030 [P] [C1] Teste e2e de cobertura em 320, 390 e 820 px, sem rolagem horizontal, em `vidro-app/e2e/proposta-layout.spec.ts` (SC-002)
+- [x] T025 [P] [C1] Teste da `PropostaFolha`: logo, número, validade, cliente, itens, instalação e total, em `vidro-app/src/tests/proposta/PropostaFolha.test.tsx` (FR-001, CA-1)
+- [x] T026 [P] [C2] Teste do botão "Gerar PDF": busca o PDF autenticado e abre o arquivo, em `.../proposta/GerarPdf.test.tsx` (FR-002, CA-2)
+- [x] T027 [P] [C3] Teste do botão "Enviar por WhatsApp": chama `/enviar`, abre `urlWhatsapp`, mostra "Abrir WhatsApp" se o pop-up falhar e desabilita no duplo toque, em `.../proposta/EnviarWhatsapp.test.tsx` (FR-003, CA-3, CA-4)
+- [x] T028 [P] [C4] Teste sem conexão: mostra o aviso e não chama a API, status segue Rascunho, em `.../proposta/EnviarOffline.test.tsx` (FR-005, SC-003, CA-5)
+- [x] T029 [P] [C5] Teste do "Reenviar por WhatsApp" para Enviado e Aprovado e da ausência do envio em Recusado, em `.../proposta/Reenviar.test.tsx` (FR-010, FR-006)
+- [x] T030 [P] [C1] Teste e2e de cobertura em 320, 390 e 820 px, sem rolagem horizontal, em `vidro-app/e2e/proposta-layout.spec.ts` (SC-002)
 
 ### Implementação
 
-- [ ] T031 [P] [C1] Cliente da API de propostas em `vidro-app/src/lib/propostas/api.ts` (contrato em `contracts/propostas.md`)
-- [ ] T032 [C1] `PropostaFolha` com a logo oficial e as cores da marca, portando `Screens2.tsx` do protótipo, em `vidro-app/src/components/proposta/PropostaFolha.tsx` (FR-001, FR-012, CA-1)
-- [ ] T033 [C2] Tela da proposta e botão "Gerar PDF" em `vidro-app/src/app/sistema/orcamentos/[ref]/proposta/page.tsx` (FR-002, CA-2)
-- [ ] T034 [C3] Botão "Enviar por WhatsApp" (e "Reenviar por WhatsApp"): chama `/enviar`, abre a URL, mostra as mensagens de erro do contrato, em `.../proposta/page.tsx` (FR-003, FR-006, FR-010, CA-3, CA-4)
-- [ ] T035 [C4] Detecção de falta de conexão e aviso "O envio exige conexão. O orçamento continua como Rascunho.", e bloqueio "Sincronize o orçamento antes de enviar." para rascunho pendente (HU-22), em `.../proposta/page.tsx` (FR-005, FR-006, CA-5)
+- [x] T031 [P] [C1] Cliente da API de propostas em `vidro-app/src/lib/propostas/api.ts` (contrato em `contracts/propostas.md`)
+- [x] T032 [C1] `PropostaFolha` com a logo oficial e as cores da marca, portando `Screens2.tsx` do protótipo, em `vidro-app/src/components/proposta/PropostaFolha.tsx` (FR-001, FR-012, CA-1)
+- [x] T033 [C2] Tela da proposta e botão "Gerar PDF" em `vidro-app/src/app/sistema/orcamentos/[ref]/proposta/page.tsx` (FR-002, CA-2)
+- [x] T034 [C3] Botão "Enviar por WhatsApp" (e "Reenviar por WhatsApp"): chama `/enviar`, abre a URL, mostra as mensagens de erro do contrato, em `.../proposta/page.tsx` (FR-003, FR-006, FR-010, CA-3, CA-4)
+- [x] T035 [C4] Detecção de falta de conexão e aviso "O envio exige conexão. O orçamento continua como Rascunho.", e bloqueio "Sincronize o orçamento antes de enviar." para rascunho pendente (HU-22), em `.../proposta/page.tsx` (FR-005, FR-006, CA-5)
 
 ## Fase 4: Infra e acabamento
 
 - [ ] T036 [P] Volume `arquivos`, variáveis `ARTE_VIDROS_ARQUIVOS` e `ARTE_VIDROS_URL_PUBLICA` em `vidro-infra/` (`docker-compose.yml` e `.env.exemplo` sem valores reais) (FR-009)
 - [ ] T037 [P] Configurar o log do proxy para não registrar a URI das rotas `/api/publico/*` em `vidro-infra/proxy/` (FR-008, SC-006)
-- [ ] T038 [P] Conferir a tela da proposta em 320, 390 e 820 px e desktop, sem rolagem horizontal (SC-002)
+- [x] T038 [P] Conferir a tela da proposta em 320, 390 e 820 px e desktop, sem rolagem horizontal (SC-002)
 - [ ] T039 Executar o roteiro de `quickstart.md`, medir o tempo do envio em rede 4G (SC-001) e registrar o resultado no pull request
 - [ ] T040 Rodar `tsc --noEmit`, build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji)
 
