@@ -57,7 +57,7 @@
 
 ### Implementação
 
-- [ ] T032 [P] [C1] Guardar e ler linhas, tipologias de alumínio, cores e vidros para uso offline em `vidro-app/src/lib/orcamentos/parametros.ts`, integrado ao cache da HU-22 (FR-014)
+- [x] T032 [P] [C1] Guardar e ler linhas, tipologias de alumínio, cores e vidros para uso offline em `vidro-app/src/lib/orcamentos/parametros.ts`, integrado ao cache da HU-22 (FR-014)
 - [x] T033 [C1] `ItemEsquadria` (tipologia, linha, cor, vidro, medidas, mensagens de erro) em `vidro-app/src/components/orcamento/ItemEsquadria.tsx`, portando `Screens.tsx` do protótipo (FR-001, FR-011, FR-012, CA-1)
 - [x] T034 [C2] `TabelaCorte` com pílulas azul para 45° e verde para 90°, legível em 320 px, em `vidro-app/src/components/orcamento/TabelaCorte.tsx` (FR-002, FR-003, CA-2, CA-3)
 - [x] T035 [C3] Rodapé do item com "Perfil total", linha, cor e valor do item; resumo do orçamento somando vidro e perfil, em `ItemEsquadria.tsx` e `ResumoOrcamento.tsx` (FR-005, FR-006, SC-002, CA-4, CA-5)

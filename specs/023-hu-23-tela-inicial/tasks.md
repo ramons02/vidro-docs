@@ -53,7 +53,7 @@
 - [ ] T030 Página `vidro-app/src/app/sistema/page.tsx` com carregamento, falha, reconsulta ao voltar o foco e uso do resumo local offline (FR-011, FR-012, FR-015)
 - [ ] T031 Layout responsivo da tela (uma coluna abaixo de 768 px, duas acima, indicadores em grade 2 por 2, alvos de 44 px) em `vidro-app/src/app/sistema/inicio.css` ou módulo de estilo equivalente (FR-008, FR-016)
 - [ ] T032 `BotaoNovoOrcamento` ("+" flutuante) integrado ao `AppShell`, oculto em `/sistema/orcamentos/novo`, em `vidro-app/src/components/AppShell.tsx` e `vidro-app/src/components/inicio/BotaoNovoOrcamento.tsx` (FR-009)
-- [ ] T033 Limpar o armazém `resumoInicio` ao sair, integrando ao "Sair" de HU-01 e HU-22, em `vidro-app/src/lib/offline/db.ts` (FR-014)
+- [x] T033 Limpar o armazém `resumoInicio` ao sair, integrando ao "Sair" de HU-01 e HU-22, em `vidro-app/src/lib/offline/db.ts` (FR-014)
 
 ## Fase 3: Verificação e acabamento
 

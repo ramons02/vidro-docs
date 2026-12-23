@@ -43,55 +43,55 @@
 
 ### Testes primeiro
 
-- [ ] T023 [P] [C1] Teste do manifesto (nome, cores, ícones, `start_url` `/sistema`), FR-001, em `vidro-app/src/tests/manifest.test.ts`
-- [ ] T024 [P] [C1] Teste de que o service worker não guarda `/api/auth`, usuários nem financeiro, FR-017, SC-005, em `vidro-app/src/tests/sw-cache.test.ts`
-- [ ] T025 [P] [C2] Teste do banco local (criação dos armazéns, gravação e leitura da base, `dispositivoId` estável) com `fake-indexeddb`, FR-003, em `vidro-app/src/tests/offline-db.test.ts`
-- [ ] T026 [P] [C2] Teste de que a calculadora offline dá o mesmo resultado do online com a base local, FR-004, SC-007, em `vidro-app/src/tests/calculadora-offline.test.ts`
-- [ ] T027 [P] [C2] Teste da consulta de clientes offline, só leitura, FR-005, CA-2, em `vidro-app/src/tests/clientes-offline.test.tsx`
-- [ ] T028 [P] [C2] Teste de criar e editar rascunho offline (salva local, marca pendente, funde operações do mesmo rascunho), FR-006, FR-008, CA-2, em `vidro-app/src/tests/rascunho-offline.test.ts`
-- [ ] T029 [P] [C1] Teste de abertura sem conexão com perfil guardado e sem perfil ("Conecte-se para entrar pela primeira vez."), FR-002, CA-1, em `vidro-app/src/tests/abrir-offline.test.tsx`
+- [x] T023 [P] [C1] Teste do manifesto (nome, cores, ícones, `start_url` `/sistema`), FR-001, em `vidro-app/src/tests/manifest.test.ts`
+- [x] T024 [P] [C1] Teste de que o service worker não guarda `/api/auth`, usuários nem financeiro, FR-017, SC-005, em `vidro-app/src/tests/sw-cache.test.ts`
+- [x] T025 [P] [C2] Teste do banco local (criação dos armazéns, gravação e leitura da base, `dispositivoId` estável) com `fake-indexeddb`, FR-003, em `vidro-app/src/tests/offline-db.test.ts`
+- [x] T026 [P] [C2] Teste de que a calculadora offline dá o mesmo resultado do online com a base local, FR-004, SC-007, em `vidro-app/src/tests/calculadora-offline.test.ts`
+- [x] T027 [P] [C2] Teste da consulta de clientes offline, só leitura, FR-005, CA-2, em `vidro-app/src/tests/clientes-offline.test.tsx`
+- [x] T028 [P] [C2] Teste de criar e editar rascunho offline (salva local, marca pendente, funde operações do mesmo rascunho), FR-006, FR-008, CA-2, em `vidro-app/src/tests/rascunho-offline.test.ts`
+- [x] T029 [P] [C1] Teste de abertura sem conexão com perfil guardado e sem perfil ("Conecte-se para entrar pela primeira vez."), FR-002, CA-1, em `vidro-app/src/tests/abrir-offline.test.tsx`
 
 ### Implementação
 
-- [ ] T030 `vidro-app/src/app/manifest.ts` e ícones de 192, 512 e maskable a partir da logo oficial em `vidro-app/public/icons/` (FR-001)
-- [ ] T031 Instalar e configurar Serwist em `vidro-app/next.config.mjs` e criar `vidro-app/src/app/sw.ts`: precache do shell e de `/sistema`, `NetworkOnly` para `/api`, sem cache de `/api/auth`, usuários e financeiro (FR-001, FR-017)
-- [ ] T032 `vidro-app/src/lib/offline/db.ts`: abre `vidro-offline` com os armazéns do data-model.md, gera `dispositivoId` e pede `navigator.storage.persist()` (FR-003)
-- [ ] T033 `vidro-app/src/lib/offline/base.ts`: baixa a base completa após o login e incremental a cada abertura online, aplica `removidos`, mostra "Preparando dados offline" enquanto incompleta (FR-003, FR-022)
-- [ ] T034 Repositórios locais de clientes, materiais, linhas, tipologias e rascunhos em `vidro-app/src/lib/offline/repositorios.ts`, usados pela calculadora, por Clientes e por Orçamentos (FR-004 a FR-006)
-- [ ] T035 Integrar a calculadora (HU-10) e a consulta de clientes (HU-05) ao armazenamento local quando offline em `vidro-app/src/app/sistema/` e `vidro-app/src/lib/calculo/` (FR-004, FR-005)
-- [ ] T036 Criar e editar rascunho de orçamento (HU-11) com gravação local, "Sem número" e `idLocal` em `vidro-app/src/app/sistema/orcamentos/` (FR-006, FR-020)
-- [ ] T037 Ajustar a guarda de rota para abrir com o perfil guardado e mostrar "Conecte-se para entrar pela primeira vez." sem perfil, em `vidro-app/src/app/sistema/layout.tsx` (FR-002; liga com HU-01 T033 e T035)
-- [ ] T038 Tratar espaço insuficiente (`QuotaExceededError`): "Sem espaço no aparelho. Libere espaço para continuar offline." sem apagar dados, em `vidro-app/src/lib/offline/db.ts`
+- [x] T030 `vidro-app/src/app/manifest.ts` e ícones de 192, 512 e maskable a partir da logo oficial em `vidro-app/public/icons/` (FR-001)
+- [x] T031 Instalar e configurar Serwist em `vidro-app/next.config.mjs` e criar `vidro-app/src/app/sw.ts`: precache do shell e de `/sistema`, `NetworkOnly` para `/api`, sem cache de `/api/auth`, usuários e financeiro (FR-001, FR-017)
+- [x] T032 `vidro-app/src/lib/offline/db.ts`: abre `vidro-offline` com os armazéns do data-model.md, gera `dispositivoId` e pede `navigator.storage.persist()` (FR-003)
+- [x] T033 `vidro-app/src/lib/offline/base.ts`: baixa a base completa após o login e incremental a cada abertura online, aplica `removidos`, mostra "Preparando dados offline" enquanto incompleta (FR-003, FR-022)
+- [x] T034 Repositórios locais de clientes, materiais, linhas, tipologias e rascunhos em `vidro-app/src/lib/offline/repositorios.ts`, usados pela calculadora, por Clientes e por Orçamentos (FR-004 a FR-006)
+- [x] T035 Integrar a calculadora (HU-10) e a consulta de clientes (HU-05) ao armazenamento local quando offline em `vidro-app/src/app/sistema/` e `vidro-app/src/lib/calculo/` (FR-004, FR-005)
+- [x] T036 Criar e editar rascunho de orçamento (HU-11) com gravação local, "Sem número" e `idLocal` em `vidro-app/src/app/sistema/orcamentos/` (FR-006, FR-020)
+- [x] T037 Ajustar a guarda de rota para abrir com o perfil guardado e mostrar "Conecte-se para entrar pela primeira vez." sem perfil, em `vidro-app/src/app/sistema/layout.tsx` (FR-002; liga com HU-01 T033 e T035)
+- [x] T038 Tratar espaço insuficiente (`QuotaExceededError`): "Sem espaço no aparelho. Libere espaço para continuar offline." sem apagar dados, em `vidro-app/src/lib/offline/db.ts`
 
 ## Fase 4: Fila, sincronização e avisos (Cenários 3, 4, 5 e 6)
 
 ### Testes primeiro
 
-- [ ] T039 [P] [C3] Teste de `AvisoConexao`: "Sem conexão" ao ficar offline, some ao voltar, sem rolagem horizontal, FR-007, CA-3, em `vidro-app/src/tests/AvisoConexao.test.tsx`
-- [ ] T040 [P] [C3] Teste de `MarcaPendente` na lista e na tela do orçamento, FR-011, CA-6, em `vidro-app/src/tests/MarcaPendente.test.tsx`
-- [ ] T041 [P] [C4] Teste da fila: ordem, envio em lote, remoção após `APLICADA`, repetição com espera crescente, `COM_ERRO` em 4xx, FR-008, FR-009, FR-016, CA-4, em `vidro-app/src/tests/fila.test.ts`
-- [ ] T042 [P] [C4] Teste de sincronização interrompida (rede cai no meio) sem perda e sem duplicidade, e de trava com várias abas, FR-009, FR-023, SC-002, em `vidro-app/src/tests/sincronizacao.test.ts`
-- [ ] T043 [P] [C4] Teste de "Sincronizando..." e "Tudo sincronizado." e de recálculo ("O valor foi recalculado com os preços atuais."), FR-009, FR-019, em `vidro-app/src/tests/sincronizacao-avisos.test.tsx`
-- [ ] T044 [P] [C6] Teste de conflito: cópia descartada em `descartadas`, "Ver minha versão" e "Dispensar", FR-013, FR-014, FR-015, SC-003, em `vidro-app/src/tests/conflitos.test.tsx`
-- [ ] T045 [P] [C6] Teste de que o 409 do salvamento online é reenviado pela fila e resolvido pela mesma regra de conflito, FR-025, em `vidro-app/src/tests/conflito-online.test.ts`
-- [ ] T046 [P] [C5] Teste de `ExigeConexao`: login, usuários, envio de proposta, financeiro e fornecedores avisam e mantêm o que foi preenchido, FR-012, CA-5, em `vidro-app/src/tests/ExigeConexao.test.tsx`
-- [ ] T047 [P] [C4] Teste de sair com pendências (confirmação) e com fila vazia (limpa a base), FR-017, em `vidro-app/src/tests/sair-offline.test.tsx`
-- [ ] T048 [P] [C1] Teste e2e offline com Playwright: entrar, ficar offline, abrir, usar calculadora, consultar cliente, criar rascunho, voltar online e ver a sincronização, CA-1 a CA-6, em `vidro-app/e2e/offline.spec.ts`
-- [ ] T049 [P] [C6] Teste e2e de conflito com dois contextos do navegador, FR-013, FR-014, em `vidro-app/e2e/conflito.spec.ts`
+- [x] T039 [P] [C3] Teste de `AvisoConexao`: "Sem conexão" ao ficar offline, some ao voltar, sem rolagem horizontal, FR-007, CA-3, em `vidro-app/src/tests/AvisoConexao.test.tsx`
+- [x] T040 [P] [C3] Teste de `MarcaPendente` na lista e na tela do orçamento, FR-011, CA-6, em `vidro-app/src/tests/MarcaPendente.test.tsx`
+- [x] T041 [P] [C4] Teste da fila: ordem, envio em lote, remoção após `APLICADA`, repetição com espera crescente, `COM_ERRO` em 4xx, FR-008, FR-009, FR-016, CA-4, em `vidro-app/src/tests/fila.test.ts`
+- [x] T042 [P] [C4] Teste de sincronização interrompida (rede cai no meio) sem perda e sem duplicidade, e de trava com várias abas, FR-009, FR-023, SC-002, em `vidro-app/src/tests/sincronizacao.test.ts`
+- [x] T043 [P] [C4] Teste de "Sincronizando..." e "Tudo sincronizado." e de recálculo ("O valor foi recalculado com os preços atuais."), FR-009, FR-019, em `vidro-app/src/tests/sincronizacao-avisos.test.tsx`
+- [x] T044 [P] [C6] Teste de conflito: cópia descartada em `descartadas`, "Ver minha versão" e "Dispensar", FR-013, FR-014, FR-015, SC-003, em `vidro-app/src/tests/conflitos.test.tsx`
+- [x] T045 [P] [C6] Teste de que o 409 do salvamento online é reenviado pela fila e resolvido pela mesma regra de conflito, FR-025, em `vidro-app/src/tests/conflito-online.test.ts`
+- [x] T046 [P] [C5] Teste de `ExigeConexao`: login, usuários, envio de proposta, financeiro e fornecedores avisam e mantêm o que foi preenchido, FR-012, CA-5, em `vidro-app/src/tests/ExigeConexao.test.tsx`
+- [x] T047 [P] [C4] Teste de sair com pendências (confirmação) e com fila vazia (limpa a base), FR-017, em `vidro-app/src/tests/sair-offline.test.tsx`
+- [x] T048 [P] [C1] Teste e2e offline com Playwright: entrar, ficar offline, abrir, usar calculadora, consultar cliente, criar rascunho, voltar online e ver a sincronização, CA-1 a CA-6, em `vidro-app/e2e/offline.spec.ts`
+- [x] T049 [P] [C6] Teste e2e de conflito com dois contextos do navegador, FR-013, FR-014, em `vidro-app/e2e/conflito.spec.ts`
 
 ### Implementação
 
-- [ ] T050 `vidro-app/src/lib/offline/conectividade.ts`: estado de rede por eventos `online` e `offline` e verificação real por requisição curta com tempo limite de 15 s (FR-007, FR-009)
-- [ ] T051 `vidro-app/src/lib/offline/fila.ts`: operações duráveis, fusão de edições do mesmo rascunho, espera crescente de 30 s a 5 min (FR-008, FR-016)
-- [ ] T052 `vidro-app/src/lib/offline/sincronizacao.ts`: gatilhos (evento, abertura, visibilidade, temporizador de 30 s), trava por Web Locks, envio em lotes de até 50, aplicação dos resultados e nova baixada da base (FR-009, FR-010, FR-022, FR-023)
-- [ ] T053 `vidro-app/src/lib/offline/conflitos.ts` e `vidro-app/src/components/offline/AvisoConflito.tsx`: guardar descartadas, "Ver minha versão" e "Dispensar" (FR-013 a FR-015)
-- [ ] T054 `vidro-app/src/components/offline/AvisoConexao.tsx` (faixa "Sem conexão", "Sincronizando...", "Tudo sincronizado.") integrado ao `AppShell` em celular e tablet (FR-007, FR-009)
-- [ ] T055 `vidro-app/src/components/offline/MarcaPendente.tsx` na lista e na tela do orçamento (FR-011)
-- [ ] T056 `vidro-app/src/components/offline/ExigeConexao.tsx` aplicado a login, usuários, envio de proposta, financeiro e fornecedores, com mensagem "Esta ação precisa de conexão." (FR-012)
-- [ ] T057 Ajustar "Sair" (HU-01 T034) para sincronizar antes ou pedir confirmação com pendências e limpar o `vidro-offline` (FR-017)
-- [ ] T058 Fluxo de nova versão do service worker ativada na próxima abertura, preservando fila e rascunhos, em `vidro-app/src/app/sw.ts` e `vidro-app/src/lib/offline/db.ts` (FR-021)
-- [ ] T059 Reenviar pela fila a edição online que receber 409 do `PUT /api/orcamentos/{id}` (HU-11), usando a mesma regra de conflito, em `vidro-app/src/lib/offline/sincronizacao.ts` e `vidro-app/src/app/sistema/orcamentos/` (FR-025)
-- [ ] T060 Revisar o armazenamento para guardar só nome, telefone e endereço de clientes e nenhum registro de dados pessoais em log do app (FR-018)
+- [x] T050 `vidro-app/src/lib/offline/conectividade.ts`: estado de rede por eventos `online` e `offline` e verificação real por requisição curta com tempo limite de 15 s (FR-007, FR-009)
+- [x] T051 `vidro-app/src/lib/offline/fila.ts`: operações duráveis, fusão de edições do mesmo rascunho, espera crescente de 30 s a 5 min (FR-008, FR-016)
+- [x] T052 `vidro-app/src/lib/offline/sincronizacao.ts`: gatilhos (evento, abertura, visibilidade, temporizador de 30 s), trava por Web Locks, envio em lotes de até 50, aplicação dos resultados e nova baixada da base (FR-009, FR-010, FR-022, FR-023)
+- [x] T053 `vidro-app/src/lib/offline/conflitos.ts` e `vidro-app/src/components/offline/AvisoConflito.tsx`: guardar descartadas, "Ver minha versão" e "Dispensar" (FR-013 a FR-015)
+- [x] T054 `vidro-app/src/components/offline/AvisoConexao.tsx` (faixa "Sem conexão", "Sincronizando...", "Tudo sincronizado.") integrado ao `AppShell` em celular e tablet (FR-007, FR-009)
+- [x] T055 `vidro-app/src/components/offline/MarcaPendente.tsx` na lista e na tela do orçamento (FR-011)
+- [x] T056 `vidro-app/src/components/offline/ExigeConexao.tsx` aplicado a login, usuários, envio de proposta, financeiro e fornecedores, com mensagem "Esta ação precisa de conexão." (FR-012)
+- [x] T057 Ajustar "Sair" (HU-01 T034) para sincronizar antes ou pedir confirmação com pendências e limpar o `vidro-offline` (FR-017)
+- [x] T058 Fluxo de nova versão do service worker ativada na próxima abertura, preservando fila e rascunhos, em `vidro-app/src/app/sw.ts` e `vidro-app/src/lib/offline/db.ts` (FR-021)
+- [x] T059 Reenviar pela fila a edição online que receber 409 do `PUT /api/orcamentos/{id}` (HU-11), usando a mesma regra de conflito, em `vidro-app/src/lib/offline/sincronizacao.ts` e `vidro-app/src/app/sistema/orcamentos/` (FR-025)
+- [x] T060 Revisar o armazenamento para guardar só nome, telefone e endereço de clientes e nenhum registro de dados pessoais em log do app (FR-018)
 
 ## Fase 5: Infra e acabamento
 
@@ -105,8 +105,8 @@
 
 - [x] T066 [P] Teste de `CRIAR_CLIENTE`: idempotência por `idLocal`, `id` oficial devolvido e reapontamento de `clienteIdLocal` nos orçamentos da fila, FR-026, em `vidro-api/src/test/java/br/com/artevidros/sincronizacao/CriarClienteTest.java`
 - [x] T067 Implementar `CRIAR_CLIENTE` no `OperacaoService` e acrescentar o tipo na migração `V22_1` (`vidro-api/src/main/resources/db/migration/V22_1__criar_sincronizacao_operacoes.sql`), FR-026 (nota: implementado em `OperacaoService`; a migração segue o nome `V22_1__criar_operacoes_sincronizadas.sql`)
-- [ ] T068 [P] Armazém `clientes` com `pendente`, `idLocal` e `cidade`, e fila com `CRIAR_CLIENTE` ordenada antes do orçamento dependente em `vidro-app/src/lib/offline/clientes.ts` e `fila.ts`, FR-026
-- [ ] T069 [P] Base de sincronização com todos os campos do `TipologiaDTO`, espessura e temperado dos materiais e `removidos` por id, FR-027, em `vidro-api/src/main/java/br/com/artevidros/business/sincronizacao/BaseService.java` e `vidro-app/src/lib/offline/base.ts`
+- [x] T068 [P] Armazém `clientes` com `pendente`, `idLocal` e `cidade`, e fila com `CRIAR_CLIENTE` ordenada antes do orçamento dependente em `vidro-app/src/lib/offline/clientes.ts` e `fila.ts`, FR-026
+- [x] T069 [P] Base de sincronização com todos os campos do `TipologiaDTO`, espessura e temperado dos materiais e `removidos` por id, FR-027, em `vidro-api/src/main/java/br/com/artevidros/business/sincronizacao/BaseService.java` e `vidro-app/src/lib/offline/base.ts`
 
 ---
 
