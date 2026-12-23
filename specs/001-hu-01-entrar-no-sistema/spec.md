@@ -92,7 +92,7 @@ O Administrador abre a área da equipe, informa e-mail e senha e chega à tela I
 ## Premissas
 
 - Limite de tentativas, duração da sessão e do "Manter conectado" usam os valores de FR-009 e FR-010, adotados como decisão recomendada (ver `analise.md`, Decisões tomadas); podem ser alterados depois sem mudar a estrutura.
-- A conta dos dois donos é criada na implantação por um comando de instalação ou script de carga inicial; a tela de usuários vem na HU-04.
+- A implantação cria um único administrador padrão, `admin@artevidros.com`, com senha provisória vinda de variável de ambiente (`ADMIN_INICIAL_SENHA`, fora do git); os dois donos criam os seus próprios logins pela tela de usuários (HU-04). Recomendação de segurança: depois que os donos criarem os seus logins, desativem o `admin@artevidros.com` na tela de usuários, porque o e-mail é previsível.
 - Recuperação de senha por e-mail (HU-03) e troca no primeiro acesso (HU-02) são outras entregas; aqui só existe o encaminhamento para elas.
 - O protótipo `vidro-docs/prototipo` já traz a tela e o comportamento de referência (`components/Login.tsx`).
 - Não há backup: um banco perdido exige recriar as contas (decisão dos donos, constituição).

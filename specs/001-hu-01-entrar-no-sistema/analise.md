@@ -44,7 +44,7 @@ Conformidade: sem violação de princípio; a tabela de complexidade do plano n�
 2. **Duração da sessão** (FR-010): token de acesso de 15 minutos; renovação de 12 horas sem "Manter conectado" e de 30 dias com ele.
 3. **Pacote e `groupId` da API**: `br.com.artevidros`.
 4. **HTTPS e domínio**: proxy HTTPS único na `vidro-infra`, com app e API na mesma origem (`/api`); o domínio será definido na especificação da infra.
-5. **Administradores iniciais**: criados por script de implantação (`vidro-infra/scripts/criar-administradores.sh`) com senha provisória vinda de variáveis de ambiente fora do git; a HU-04 depois cria os demais pela tela.
+5. **Administrador inicial**: a carga inicial da API cria somente o administrador padrão `admin@artevidros.com` (e-mail configurável por `ADMIN_INICIAL_EMAIL`), com senha provisória vinda obrigatoriamente de `ADMIN_INICIAL_SENHA`, fora do git; a HU-02 força a troca no primeiro acesso. Os dois donos criam os seus logins pela tela da HU-04. Recomendação de segurança: depois que os donos criarem os seus logins, desativem o `admin@artevidros.com` na tela de usuários, porque o e-mail é previsível.
 
 ## Lacunas em aberto
 

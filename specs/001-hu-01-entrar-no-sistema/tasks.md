@@ -38,7 +38,7 @@
 - [ ] T021 `SessaoModel`, `SessaoRepository` e emissão e giro de token de renovação (SHA-256) em `business/auth/`
 - [ ] T022 `AuthService`: login, bloqueio por tentativas, renovar, sair, eu, em `business/auth/AuthService.java`
 - [ ] T023 `AuthController` com `@PreAuthorize` onde aplicável, cookie `HttpOnly; Secure; SameSite=Strict` e envelope `ApiResponse`, em `business/auth/AuthController.java`
-- [ ] T024 Script de carga inicial dos dois administradores a partir de variáveis de ambiente em `vidro-infra/scripts/criar-administradores.sh` (sem segredos no git)
+- [ ] T024 Carga inicial do administrador padrão `admin@artevidros.com` com senha provisória vinda de `ADMIN_INICIAL_SENHA` (o e-mail pode ser alterado por `ADMIN_INICIAL_EMAIL`), feita na inicialização da API em `vidro-api/src/main/java/br/com/artevidros/config/CargaInicialAdministradores.java`, sem segredos no git; os donos criam os seus logins pela HU-04
 
 **Ponto de verificação**: `mvn test` verde; login, renovação e saída funcionam por `curl`.
 
