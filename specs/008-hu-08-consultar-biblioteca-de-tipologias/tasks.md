@@ -6,26 +6,26 @@
 
 ## Fase 1: Base da API
 
-- [ ] T001 Criar `vidro-api/src/main/resources/db/migration/V8_1__criar_tipologias.sql` (data-model.md)
-- [ ] T002 Criar `vidro-api/src/main/resources/db/migration/V8_2__carga_biblioteca_inicial.sql` com as 12 tipologias de amostra (FR-007)
-- [ ] T003 [P] Criar com a skill `java-arquitetura` o módulo `vidro-api/src/main/java/br/com/artevidros/business/tipologias/` (Model, DTO, Mapper, Repository, Service, Controller) com os campos do data-model.md
+- [x] T001 Criar `vidro-api/src/main/resources/db/migration/V8_1__criar_tipologias.sql` (data-model.md)
+- [x] T002 Criar `vidro-api/src/main/resources/db/migration/V8_2__carga_biblioteca_inicial.sql` com as 12 tipologias de amostra (FR-007)
+- [x] T003 [P] Criar com a skill `java-arquitetura` o módulo `vidro-api/src/main/java/br/com/artevidros/business/tipologias/` (Model, DTO, Mapper, Repository, Service, Controller) com os campos do data-model.md
 
 ## Fase 2: Leitura na API (Cenário 1)
 
 ### Testes primeiro
 
-- [ ] T004 [P] [C1] Teste da migração com Testcontainers: 12 tipologias de amostra, as 3 categorias presentes, folhas entre 1 e 8, nomes únicos, restrições de alumínio e FK para `linhas_aluminio`, FR-007 e SC-004, em `.../TipologiaMigracaoTest.java`
-- [ ] T005 [P] [C1] Teste de listagem: só ativas, ordem (próprias primeiro, depois biblioteca por id), campos do DTO e `linhaAluminioNome`, FR-001, FR-013 e CA-1, em `.../TipologiaListagemTest.java`
-- [ ] T006 [P] [C1] Teste de busca por id: 200, 404 para inexistente ou inativa, em `.../TipologiaBuscaTest.java`
-- [ ] T007 [P] [C1] Teste de somente leitura: `PUT` responde 405 e `DELETE` responde 405 até a HU-09 liberá-lo só para as tipologias próprias e a biblioteca não é alterável, FR-008 e FR-010, em `.../TipologiaSomenteLeituraTest.java` (a HU-09 atualiza o caso de `DELETE`, tarefa T010 da spec 009)
-- [ ] T008 [P] Incluir `TipologiaController` em `vidro-api/src/test/java/br/com/artevidros/ControllersProtegidosTest.java` e testar 401 sem sessão e 403 com token restrito, FR-010
+- [x] T004 [P] [C1] Teste da migração com Testcontainers: 12 tipologias de amostra, as 3 categorias presentes, folhas entre 1 e 8, nomes únicos, restrições de alumínio e FK para `linhas_aluminio`, FR-007 e SC-004, em `.../TipologiaMigracaoTest.java`
+- [x] T005 [P] [C1] Teste de listagem: só ativas, ordem (próprias primeiro, depois biblioteca por id), campos do DTO e `linhaAluminioNome`, FR-001, FR-013 e CA-1, em `.../TipologiaListagemTest.java`
+- [x] T006 [P] [C1] Teste de busca por id: 200, 404 para inexistente ou inativa, em `.../TipologiaBuscaTest.java`
+- [x] T007 [P] [C1] Teste de somente leitura: `PUT` responde 405 e `DELETE` responde 405 até a HU-09 liberá-lo só para as tipologias próprias e a biblioteca não é alterável, FR-008 e FR-010, em `.../TipologiaSomenteLeituraTest.java` (a HU-09 atualiza o caso de `DELETE`, tarefa T010 da spec 009)
+- [x] T008 [P] Incluir `TipologiaController` em `vidro-api/src/test/java/br/com/artevidros/ControllersProtegidosTest.java` e testar 401 sem sessão e 403 com token restrito, FR-010
 
 ### Implementação
 
-- [ ] T009 `TipologiaModel`, `TipologiaDTO` e `TipologiaMapper` com enums de categoria e modelo em `vidro-api/src/main/java/br/com/artevidros/business/tipologias/`
-- [ ] T010 `TipologiaRepository` com `JdbcTemplate` (listar ativas com junção do nome da linha, buscar por id) em `business/tipologias/TipologiaRepository.java`
-- [ ] T011 `TipologiaService` de leitura em `business/tipologias/TipologiaService.java` (FR-001, FR-013)
-- [ ] T012 `TipologiaController` em `/api/tipologias` com `@PreAuthorize("hasRole('ADMIN')")` na classe, apenas `GET`, sem mapeamento de `PUT` e `DELETE`, em `business/tipologias/TipologiaController.java` (FR-008, FR-010)
+- [x] T009 `TipologiaModel`, `TipologiaDTO` e `TipologiaMapper` com enums de categoria e modelo em `vidro-api/src/main/java/br/com/artevidros/business/tipologias/`
+- [x] T010 `TipologiaRepository` com `JdbcTemplate` (listar ativas com junção do nome da linha, buscar por id) em `business/tipologias/TipologiaRepository.java`
+- [x] T011 `TipologiaService` de leitura em `business/tipologias/TipologiaService.java` (FR-001, FR-013)
+- [x] T012 `TipologiaController` em `/api/tipologias` com `@PreAuthorize("hasRole('ADMIN')")` na classe, apenas `GET`, sem mapeamento de `PUT` e `DELETE`, em `business/tipologias/TipologiaController.java` (FR-008, FR-010)
 
 **Ponto de verificação**: `mvn test` verde; `curl` lista as 12 tipologias.
 
