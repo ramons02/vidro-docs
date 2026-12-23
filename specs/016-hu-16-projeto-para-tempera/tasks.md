@@ -47,27 +47,27 @@
 
 ### Testes primeiro
 
-- [ ] T029 [P] [C2] Teste do formulário de lapidação (diâmetro obrigatório com furos), FR-006, em `vidro-app/src/tests/LapidacaoForm.test.tsx`
-- [ ] T030 [P] [C3] Teste do aviso "Sem conexão. Conecte-se para enviar.", do botão desabilitado durante o envio e do botão "Atualizar folgas da linha" desabilitado após envio, FR-011 e FR-015, em `vidro-app/src/tests/ProjetoTempera.test.tsx`
-- [ ] T031 [P] [C1] Teste e2e: abrir aba, editar furos, atualizar folgas, enviar por PDF e WhatsApp, CA-1 a CA-4, em `vidro-app/e2e/projeto-tempera.spec.ts`
+- [x] T029 [P] [C2] Teste do formulário de lapidação (diâmetro obrigatório com furos), FR-006, em `vidro-app/src/tests/LapidacaoForm.test.tsx`
+- [x] T030 [P] [C3] Teste do aviso "Sem conexão. Conecte-se para enviar.", do botão desabilitado durante o envio e do botão "Atualizar folgas da linha" desabilitado após envio, FR-011 e FR-015, em `vidro-app/src/tests/ProjetoTempera.test.tsx`
+- [x] T031 [P] [C1] Teste e2e: abrir aba, editar furos, atualizar folgas, enviar por PDF e WhatsApp, CA-1 a CA-4, em `vidro-app/e2e/projeto-tempera.spec.ts`
 
 ### Implementação
 
-- [ ] T032 [P] Cliente da API do projeto para têmpera em `vidro-app/src/lib/projetoTempera/api.ts`
-- [ ] T033 [C1] Aba "Projeto p/ têmpera" (porte de `prototipo/components/Screens2.tsx`, aba `tempera`) com tabela por fornecedor, avisos e área total, CA-1, CA-2 e FR-013 (cm com vírgula, m², dd/mm/aaaa), em `vidro-app/src/components/relatorio/ProjetoTempera.tsx`
-- [ ] T034 [C2] Formulário de lapidação e furos por item em `vidro-app/src/components/relatorio/LapidacaoForm.tsx`, FR-006
-- [ ] T035 [C3] Botão "Enviar para a têmpera": escolha do fornecedor e do canal, download ou compartilhamento do PDF, `wa.me` com mensagem pronta e registro do envio, FR-009, em `vidro-app/src/components/relatorio/ProjetoTempera.tsx`
-- [ ] T036 [P] [C3] Histórico de envios na aba, FR-014, em `vidro-app/src/components/relatorio/ProjetoTempera.tsx`
-- [ ] T037 [C4] Campos de folga de vidro (largura e altura) no formulário de linhas, FR-004, em `vidro-app/src/components/linhas/LinhaForm.tsx`
-- [ ] T038 [C4] Campos espessura (mm) e "Temperado" no formulário de materiais, visíveis só para a categoria Vidro, FR-007, em `vidro-app/src/components/materiais/MaterialForm.tsx`
-- [ ] T039 [C4] Exibir as folgas usadas por item e o botão "Atualizar folgas da linha", FR-015, em `vidro-app/src/components/relatorio/ProjetoTempera.tsx`
-- [ ] T040 [C1] Registrar a aba em `abasRelatorio` no lugar de "Disponível em breve." (HU-15), CA-1, em `vidro-app/src/lib/orcamentos/relatorio/abas.ts`
-- [ ] T041 [C3] Aviso de falta de conexão preservando o que foi digitado, FR-011, em `ProjetoTempera.tsx` e `LapidacaoForm.tsx`
+- [x] T032 [P] Cliente da API do projeto para têmpera em `vidro-app/src/lib/projetoTempera/api.ts`
+- [x] T033 [C1] Aba "Projeto p/ têmpera" (porte de `prototipo/components/Screens2.tsx`, aba `tempera`) com tabela por fornecedor, avisos e área total, CA-1, CA-2 e FR-013 (cm com vírgula, m², dd/mm/aaaa), em `vidro-app/src/components/relatorio/ProjetoTempera.tsx`
+- [x] T034 [C2] Formulário de lapidação e furos por item em `vidro-app/src/components/relatorio/LapidacaoForm.tsx`, FR-006
+- [x] T035 [C3] Botão "Enviar para a têmpera": escolha do fornecedor e do canal, download ou compartilhamento do PDF, `wa.me` com mensagem pronta e registro do envio, FR-009, em `vidro-app/src/components/relatorio/ProjetoTempera.tsx`
+- [x] T036 [P] [C3] Histórico de envios na aba, FR-014, em `vidro-app/src/components/relatorio/ProjetoTempera.tsx`
+- [x] T037 [C4] Campos de folga de vidro (largura e altura) no formulário de linhas, FR-004, em `vidro-app/src/components/linhas/LinhaForm.tsx`
+- [x] T038 [C4] Campos espessura (mm) e "Temperado" no formulário de materiais, visíveis só para a categoria Vidro, FR-007, em `vidro-app/src/components/materiais/MaterialForm.tsx`
+- [x] T039 [C4] Exibir as folgas usadas por item e o botão "Atualizar folgas da linha", FR-015, em `vidro-app/src/components/relatorio/ProjetoTempera.tsx`
+- [x] T040 [C1] Registrar a aba em `abasRelatorio` no lugar de "Disponível em breve." (HU-15), CA-1, em `vidro-app/src/lib/orcamentos/relatorio/abas.ts`
+- [x] T041 [C3] Aviso de falta de conexão preservando o que foi digitado, FR-011, em `ProjetoTempera.tsx` e `LapidacaoForm.tsx`
 
 ## Fase 5: Verificação e acabamento
 
-- [ ] T042 [P] Conferir aba e formulário em 320, 390 e 820 px e desktop, sem rolagem horizontal, SC-003
-- [ ] T043 Executar o `quickstart.md` completo e medir o tempo da aba com 20 itens, SC-001, registrando no pull request
+- [x] T042 [P] Conferir aba e formulário em 320, 390 e 820 px e desktop, sem rolagem horizontal, SC-003
+- [ ] T043 Executar o `quickstart.md` completo e medir o tempo da aba com 20 itens, SC-001, registrando no pull request (pendente: precisa da API implantada com dados reais; o fornecedor do material depende da HU-21 e o uso offline da HU-22)
 - [ ] T044 Rodar a checagem de tipos (`tsc` sem emissão de arquivos), build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji, sem menção a ferramenta geradora)
 
 ## Dependências
