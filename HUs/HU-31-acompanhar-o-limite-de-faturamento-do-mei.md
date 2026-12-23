@@ -11,10 +11,10 @@
 1. **Dado** a tela Início, **quando** o administrador abri-la, **então** vê o faturamento do ano, o limite do ano, o percentual usado e quanto falta.
 2. **Dado** o faturamento a partir de 80% do limite, **quando** a tela for exibida, **então** mostra um aviso de atenção.
 3. **Dado** o faturamento a partir de 100% do limite, **quando** a tela for exibida, **então** mostra um aviso de limite ultrapassado.
-4. **Dado** a configuração do limite, **quando** o administrador informar o valor de um ano, **então** o percentual e os avisos passam a usar esse valor.
-5. **Dado** uma venda feita fora do sistema, **quando** o administrador informar a data, o valor e uma descrição, **então** ela entra no faturamento do ano.
-6. **Dado** uma venda informada por fora, **quando** o administrador a editar ou excluir, **então** o total é recalculado.
-7. **Dado** obras aprovadas sem data de conclusão, **quando** a tela for exibida, **então** informa quantas são e o valor, fora do total.
+4. **Dado** obras aprovadas sem data de conclusão, **quando** a tela for exibida, **então** informa quantas são e o valor, fora do total.
+5. **Dado** a configuração do limite, **quando** o administrador informar o valor de um ano, **então** o percentual e os avisos passam a usar esse valor.
+6. **Dado** uma venda feita fora do sistema, **quando** o administrador informar a data, o valor e uma descrição, **então** ela entra no faturamento do ano.
+7. **Dado** uma venda informada por fora, **quando** o administrador a editar ou excluir, **então** o total é recalculado.
 
 ## Regras e observações
 - Limites anuais de referência: R$ 81.000,00 em 2026, R$ 110.000,00 em 2027 e R$ 140.000,00 a partir de 2028 (LC 238/2026). São valores configuráveis, nunca fixos no código.
