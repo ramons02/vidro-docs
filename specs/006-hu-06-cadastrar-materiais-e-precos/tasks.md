@@ -41,27 +41,27 @@
 
 ### Testes primeiro
 
-- [ ] T021 [P] [C2] Teste de `dinheiro.ts` (`parsePreco` e formatação) com 1000 valores, milhar, vírgula, ponto decimal recusado, mais de 2 casas recusado, limites, exibição R$ 1.234,56, SC-002, FR-004 e FR-012, CA-6, em `vidro-app/src/tests/dinheiro.test.ts`
-- [ ] T022 [P] [C1] Teste de `Materiais.tsx`: lista com nome, unidade e preço, busca sem acento, "Nenhum material encontrado.", "Mostrar inativos", FR-001, CA-1, em `vidro-app/src/tests/Materiais.test.tsx`
-- [ ] T023 [P] [C2] Teste de `MaterialForm.tsx`: campos, unidades conforme a categoria, teclado numérico, mensagens de erro, duplo toque, FR-002, FR-003 e FR-012, CA-2 e CA-6, em `vidro-app/src/tests/MaterialForm.test.tsx`
-- [ ] T024 [P] [C3] Teste da edição de preço (novo valor na lista) e do bloqueio de categoria e unidade em material em uso, FR-005 e FR-011, CA-3, em `vidro-app/src/tests/MaterialForm.test.tsx`
-- [ ] T025 [P] [C4] Teste de remoção recusada com a oferta de "Inativar", remoção sem uso e inativar e reativar, FR-007 a FR-009, CA-5, em `vidro-app/src/tests/Materiais.test.tsx`
+- [x] T021 [P] [C2] Teste de `dinheiro.ts` (`parsePreco` e formatação) com 1000 valores, milhar, vírgula, ponto decimal recusado, mais de 2 casas recusado, limites, exibição R$ 1.234,56, SC-002, FR-004 e FR-012, CA-6, em `vidro-app/src/tests/dinheiro.test.ts`
+- [x] T022 [P] [C1] Teste de `Materiais.tsx`: lista com nome, unidade e preço, busca sem acento, "Nenhum material encontrado.", "Mostrar inativos", FR-001, CA-1, em `vidro-app/src/tests/Materiais.test.tsx`
+- [x] T023 [P] [C2] Teste de `MaterialForm.tsx`: campos, unidades conforme a categoria, teclado numérico, mensagens de erro, duplo toque, FR-002, FR-003 e FR-012, CA-2 e CA-6, em `vidro-app/src/tests/MaterialForm.test.tsx`
+- [x] T024 [P] [C3] Teste da edição de preço (novo valor na lista) e do bloqueio de categoria e unidade em material em uso, FR-005 e FR-011, CA-3, em `vidro-app/src/tests/MaterialForm.test.tsx`
+- [x] T025 [P] [C4] Teste de remoção recusada com a oferta de "Inativar", remoção sem uso e inativar e reativar, FR-007 a FR-009, CA-5, em `vidro-app/src/tests/Materiais.test.tsx`
 
 ### Implementação
 
-- [ ] T026 [P] `vidro-app/src/lib/dinheiro.ts` (`parsePreco`, `formatarPreco`) sem usar `double` para a gravação (FR-004, FR-012)
-- [ ] T027 [P] `vidro-app/src/lib/materiais/api.ts` (listar, buscar, criar, editar, inativar, reativar, remover) com as mensagens do contrato (FR-002, FR-007)
-- [ ] T028 Portar `Materiais` de `vidro-docs/prototipo/components/Screens.tsx` para `vidro-app/src/components/Materiais.tsx` com busca, lista, filtro por categoria, "Mostrar inativos" e botão de novo material (FR-001, FR-009, FR-012, CA-1)
-- [ ] T029 `vidro-app/src/components/MaterialForm.tsx` com nome, categoria, unidade por categoria, preço com `inputMode="decimal"`, validação no aparelho e mensagens, usado para cadastrar e editar (FR-002, FR-003, FR-004, FR-011, FR-012, CA-2, CA-3, CA-6)
-- [ ] T030 Ações de inativar, reativar e remover com a oferta de "Inativar" quando em uso, em `Materiais.tsx` (FR-007, FR-008, FR-009, CA-5)
-- [ ] T031 Rota `vidro-app/src/app/sistema/materiais/page.tsx` e atalho no `vidro-app/src/components/AppShell.tsx` (FR-001)
+- [x] T026 [P] `vidro-app/src/lib/dinheiro.ts` (`parsePreco`, `formatarPreco`) sem usar `double` para a gravação (FR-004, FR-012)
+- [x] T027 [P] `vidro-app/src/lib/materiais/api.ts` (listar, buscar, criar, editar, inativar, reativar, remover) com as mensagens do contrato (FR-002, FR-007)
+- [x] T028 Portar `Materiais` de `vidro-docs/prototipo/components/Screens.tsx` para `vidro-app/src/components/Materiais.tsx` com busca, lista, filtro por categoria, "Mostrar inativos" e botão de novo material (FR-001, FR-009, FR-012, CA-1)
+- [x] T029 `vidro-app/src/components/MaterialForm.tsx` com nome, categoria, unidade por categoria, preço com `inputMode="decimal"`, validação no aparelho e mensagens, usado para cadastrar e editar (FR-002, FR-003, FR-004, FR-011, FR-012, CA-2, CA-3, CA-6)
+- [x] T030 Ações de inativar, reativar e remover com a oferta de "Inativar" quando em uso, em `Materiais.tsx` (FR-007, FR-008, FR-009, CA-5)
+- [x] T031 Rota `vidro-app/src/app/sistema/materiais/page.tsx` e atalho no `vidro-app/src/components/AppShell.tsx` (FR-001)
 
 ## Fase 4: Uso offline (Cenário 1)
 
 ### Testes primeiro
 
 - [ ] T032 [P] [C1] Teste de `repositorioMateriais.ts` offline: lista, busca e preços na base local somente leitura, FR-013, CA-1, em `vidro-app/src/tests/repositorioMateriais.test.ts`
-- [ ] T033 [P] [C1] Teste de que cadastrar, editar, inativar e remover offline avisam "Sem conexão. Conecte-se para alterar materiais." sem perder o que foi digitado, FR-013, em `vidro-app/src/tests/MaterialForm.test.tsx`
+- [x] T033 [P] [C1] Teste de que cadastrar, editar, inativar e remover offline avisam "Sem conexão. Conecte-se para alterar materiais." sem perder o que foi digitado, FR-013, em `vidro-app/src/tests/MaterialForm.test.tsx`
 - [ ] T034 [P] [C3] Teste e2e online e offline: buscar, cadastrar com vírgula, alterar preço, remover em uso, inativar, ficar offline e consultar, CA-1 a CA-6, em `vidro-app/e2e/materiais.spec.ts`
 
 ### Implementação
@@ -72,7 +72,7 @@
 ## Fase 5: Infra e acabamento
 
 - [ ] T037 [P] Script de exemplo `vidro-infra/scripts/exemplo-materiais.sql` com os tipos de vidro do protótipo e preços fictícios, só para desenvolvimento (premissas)
-- [ ] T038 [P] Conferir lista e formulário em 320, 390 e 820 px e desktop, sem rolagem horizontal (SC-003)
+- [x] T038 [P] Conferir lista e formulário em 320, 390 e 820 px e desktop, sem rolagem horizontal (SC-003)
 - [ ] T039 Executar o roteiro de `quickstart.md` completo, medir lista e busca e registrar o resultado no pull request (SC-001, SC-004 e SC-005)
 - [ ] T040 Rodar `tsc --noEmit`, build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji, sem preço real)
 
