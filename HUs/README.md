@@ -57,6 +57,7 @@ As fases seguem o `ESBOCO.md`: **MVP**, **F2** (segunda entrega) e **F3** (terce
 | [HU-28](HU-28-projeto-3d-por-qr-code.md) | Mostrar o projeto em 3D por link e QR Code | Orçamentos | F3 | Rascunho |
 | [HU-29](HU-29-resumo-de-execucao-para-nota-fiscal.md) | Gerar o resumo de execução de obra para a emissão fiscal | Financeiro | F2 | Rascunho |
 | [HU-30](HU-30-completar-dados-para-a-emissao-fiscal.md) | Completar os dados necessários para a emissão fiscal | Cadastro | F2 | Rascunho |
+| [HU-31](HU-31-acompanhar-o-limite-de-faturamento-do-mei.md) | Acompanhar o limite de faturamento do MEI | Financeiro | F2 | Rascunho |
 
 Situações possíveis: `Rascunho`, `Pronta`, `Especificada`, `Implementada`, `Descartada`.
 
