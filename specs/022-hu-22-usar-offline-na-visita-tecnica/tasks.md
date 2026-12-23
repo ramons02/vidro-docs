@@ -6,36 +6,36 @@
 
 ## Fase 1: Banco da API
 
-- [ ] T001 Criar `vidro-api/src/main/resources/db/migration/V22_1__criar_operacoes_sincronizadas.sql` (data-model.md)
-- [ ] T002 Criar `vidro-api/src/main/resources/db/migration/V22_2__preparar_orcamentos_para_sincronizacao.sql` com só a coluna `editado_em` (`versao` e `id_local` já existem na HU-11; data-model.md)
-- [ ] T003 [P] Teste de migração com Testcontainers (tabela, checks e coluna `editado_em`) em `vidro-api/src/test/java/br/com/artevidros/sincronizacao/MigracaoSincronizacaoTest.java`
+- [x] T001 Criar `vidro-api/src/main/resources/db/migration/V22_1__criar_operacoes_sincronizadas.sql` (data-model.md)
+- [x] T002 Criar `vidro-api/src/main/resources/db/migration/V22_2__preparar_orcamentos_para_sincronizacao.sql` com só a coluna `editado_em` (`versao` e `id_local` já existem na HU-11; data-model.md) (nota: a migração V22_3 acrescentou o registro de remoções físicas)
+- [x] T003 [P] Teste de migração com Testcontainers (tabela, checks e coluna `editado_em`) em `vidro-api/src/test/java/br/com/artevidros/sincronizacao/MigracaoSincronizacaoTest.java`
 
 ## Fase 2: API de sincronização (Cenários 4 e 6)
 
 ### Testes primeiro
 
-- [ ] T004 [P] [C4] Teste da base completa e incremental (`desde`), com `removidos` e `avisos`, FR-003, FR-022, em `vidro-api/src/test/java/br/com/artevidros/sincronizacao/BaseSincronizacaoTest.java`
-- [ ] T005 [P] [C4] Teste da base sem usuários, hash, token ou financeiro, FR-017, SC-005, em `.../sincronizacao/BaseSemDadoSensivelTest.java`
-- [ ] T006 [P] [C4] Teste de `CRIAR_ORCAMENTO`: número oficial, `versao = 1`, `id_local`, FR-008, FR-020, CA-4, em `.../sincronizacao/CriarOrcamentoTest.java`
-- [ ] T007 [P] [C4] Teste de idempotência por chave (reenvio devolve a mesma resposta, sem duplicar) e de 20 operações com repetição parcial, FR-010, SC-002, CA-4, em `.../sincronizacao/IdempotenciaTest.java`
-- [ ] T008 [P] [C4] Teste de `EDITAR_ORCAMENTO` sem conflito (versão-base igual), FR-008, CA-4, em `.../sincronizacao/EditarSemConflitoTest.java`
-- [ ] T009 [P] [C6] Teste de conflito em que a edição é mais recente (`APLICADA_COM_AVISO`), FR-013, em `.../sincronizacao/ConflitoMaisRecenteTest.java`
-- [ ] T010 [P] [C6] Teste de conflito em que o servidor é mais recente ou empata (`DESCARTADA_POR_CONFLITO`), FR-013, SC-003, em `.../sincronizacao/ConflitoServidorVenceTest.java`
-- [ ] T011 [P] [C6] Teste de edição de orçamento que não é mais rascunho (`REJEITADA`) e de cliente removido, FR-015, em `.../sincronizacao/RejeicaoTest.java`
-- [ ] T012 [P] [C4] Teste do limite do horário da edição (futuro limitado a agora mais 5 min), FR-013, em `.../sincronizacao/RelogioTest.java`
-- [ ] T013 [P] [C4] Teste do recálculo do total com `BigDecimal` e do aviso quando o total muda, FR-019, SC-007, em `.../sincronizacao/RecalculoTest.java`
-- [ ] T014 [P] [C4] Teste de lote com uma operação rejeitada sem desfazer as demais, e de limite de 50 operações (400), FR-009, em `.../sincronizacao/LoteParcialTest.java`
-- [ ] T015 [P] Teste `ControllersProtegidosTest` incluindo `SincronizacaoController` (401 sem token, 403 com escopo `TROCA_SENHA`), FR-024, em `vidro-api/src/test/java/br/com/artevidros/ControllersProtegidosTest.java`
-- [ ] T016 [P] Teste de que dados pessoais de clientes não aparecem nos registros durante a sincronização, FR-018, em `.../sincronizacao/SemDadoPessoalEmLogTest.java`
+- [x] T004 [P] [C4] Teste da base completa e incremental (`desde`), com `removidos` e `avisos`, FR-003, FR-022, em `vidro-api/src/test/java/br/com/artevidros/sincronizacao/BaseSincronizacaoTest.java`
+- [x] T005 [P] [C4] Teste da base sem usuários, hash, token ou financeiro, FR-017, SC-005, em `.../sincronizacao/BaseSemDadoSensivelTest.java`
+- [x] T006 [P] [C4] Teste de `CRIAR_ORCAMENTO`: número oficial, `versao = 1`, `id_local`, FR-008, FR-020, CA-4, em `.../sincronizacao/CriarOrcamentoTest.java`
+- [x] T007 [P] [C4] Teste de idempotência por chave (reenvio devolve a mesma resposta, sem duplicar) e de 20 operações com repetição parcial, FR-010, SC-002, CA-4, em `.../sincronizacao/IdempotenciaTest.java`
+- [x] T008 [P] [C4] Teste de `EDITAR_ORCAMENTO` sem conflito (versão-base igual), FR-008, CA-4, em `.../sincronizacao/EditarSemConflitoTest.java`
+- [x] T009 [P] [C6] Teste de conflito em que a edição é mais recente (`APLICADA_COM_AVISO`), FR-013, em `.../sincronizacao/ConflitoMaisRecenteTest.java`
+- [x] T010 [P] [C6] Teste de conflito em que o servidor é mais recente ou empata (`DESCARTADA_POR_CONFLITO`), FR-013, SC-003, em `.../sincronizacao/ConflitoServidorVenceTest.java`
+- [x] T011 [P] [C6] Teste de edição de orçamento que não é mais rascunho (`REJEITADA`) e de cliente removido, FR-015, em `.../sincronizacao/RejeicaoTest.java`
+- [x] T012 [P] [C4] Teste do limite do horário da edição (futuro limitado a agora mais 5 min), FR-013, em `.../sincronizacao/RelogioTest.java`
+- [x] T013 [P] [C4] Teste do recálculo do total com `BigDecimal` e do aviso quando o total muda, FR-019, SC-007, em `.../sincronizacao/RecalculoTest.java`
+- [x] T014 [P] [C4] Teste de lote com uma operação rejeitada sem desfazer as demais, e de limite de 50 operações (400), FR-009, em `.../sincronizacao/LoteParcialTest.java`
+- [x] T015 [P] Teste `ControllersProtegidosTest` incluindo `SincronizacaoController` (401 sem token, 403 com escopo `TROCA_SENHA`), FR-024, em `vidro-api/src/test/java/br/com/artevidros/ControllersProtegidosTest.java`
+- [x] T016 [P] Teste de que dados pessoais de clientes não aparecem nos registros durante a sincronização, FR-018, em `.../sincronizacao/SemDadoPessoalEmLogTest.java`
 
 ### Implementação
 
-- [ ] T017 `TipoOperacao`, `ResultadoOperacao`, `OperacaoSincronizadaModel`, `OperacaoSincronizadaRepository` (`JdbcTemplate`) e DTOs (`BaseDTO`, `OperacoesRequest`, `ResultadoOperacaoDTO`) em `vidro-api/src/main/java/br/com/artevidros/business/sincronizacao/`
-- [ ] T018 Estender `OrcamentoModel`, `OrcamentoRepository` e `OrcamentoService` (HU-11) com `editadoEm`, preenchido com `now()` nas gravações online e exposto para a sincronização gravar o horário da edição, em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/` (FR-013)
-- [ ] T019 `BaseService`: monta a base completa ou incremental, `removidos` e `avisos`, sem dados sensíveis (FR-003, FR-017, FR-022)
-- [ ] T020 `ConflitoResolver`: regras de versão-base, horário da edição limitado, empate e rascunho apenas (FR-013, FR-015)
-- [ ] T021 `SincronizacaoService`: transação por operação, idempotência por chave, recálculo com `BigDecimal` e resposta guardada (FR-008, FR-010, FR-019, FR-020)
-- [ ] T022 `SincronizacaoController` em `/api/sincronizacao` com `@PreAuthorize("hasRole('ADMIN')")` na classe e `ApiResponse` (FR-024; contrato)
+- [x] T017 `TipoOperacao`, `ResultadoOperacao`, `OperacaoSincronizadaModel`, `OperacaoSincronizadaRepository` (`JdbcTemplate`) e DTOs (`BaseDTO`, `OperacoesRequest`, `ResultadoOperacaoDTO`) em `vidro-api/src/main/java/br/com/artevidros/business/sincronizacao/`
+- [x] T018 Estender `OrcamentoModel`, `OrcamentoRepository` e `OrcamentoService` (HU-11) com `editadoEm`, preenchido com `now()` nas gravações online e exposto para a sincronização gravar o horário da edição, em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/` (FR-013)
+- [x] T019 `BaseService`: monta a base completa ou incremental, `removidos` e `avisos`, sem dados sensíveis (FR-003, FR-017, FR-022)
+- [x] T020 `ConflitoResolver`: regras de versão-base, horário da edição limitado, empate e rascunho apenas (FR-013, FR-015)
+- [x] T021 `SincronizacaoService`: transação por operação, idempotência por chave, recálculo com `BigDecimal` e resposta guardada (FR-008, FR-010, FR-019, FR-020)
+- [x] T022 `SincronizacaoController` em `/api/sincronizacao` com `@PreAuthorize("hasRole('ADMIN')")` na classe e `ApiResponse` (FR-024; contrato)
 
 **Ponto de verificação**: `mvn test` verde; base e operações funcionam por `curl`, inclusive o reenvio da mesma chave.
 
@@ -103,8 +103,8 @@
 
 ## Fase 6: Alinhamento com HU-05, HU-08 e HU-16
 
-- [ ] T066 [P] Teste de `CRIAR_CLIENTE`: idempotência por `idLocal`, `id` oficial devolvido e reapontamento de `clienteIdLocal` nos orçamentos da fila, FR-026, em `vidro-api/src/test/java/br/com/artevidros/sincronizacao/CriarClienteTest.java`
-- [ ] T067 Implementar `CRIAR_CLIENTE` no `OperacaoService` e acrescentar o tipo na migração `V22_1` (`vidro-api/src/main/resources/db/migration/V22_1__criar_sincronizacao_operacoes.sql`), FR-026
+- [x] T066 [P] Teste de `CRIAR_CLIENTE`: idempotência por `idLocal`, `id` oficial devolvido e reapontamento de `clienteIdLocal` nos orçamentos da fila, FR-026, em `vidro-api/src/test/java/br/com/artevidros/sincronizacao/CriarClienteTest.java`
+- [x] T067 Implementar `CRIAR_CLIENTE` no `OperacaoService` e acrescentar o tipo na migração `V22_1` (`vidro-api/src/main/resources/db/migration/V22_1__criar_sincronizacao_operacoes.sql`), FR-026 (nota: implementado em `OperacaoService`; a migração segue o nome `V22_1__criar_operacoes_sincronizadas.sql`)
 - [ ] T068 [P] Armazém `clientes` com `pendente`, `idLocal` e `cidade`, e fila com `CRIAR_CLIENTE` ordenada antes do orçamento dependente em `vidro-app/src/lib/offline/clientes.ts` e `fila.ts`, FR-026
 - [ ] T069 [P] Base de sincronização com todos os campos do `TipologiaDTO`, espessura e temperado dos materiais e `removidos` por id, FR-027, em `vidro-api/src/main/java/br/com/artevidros/business/sincronizacao/BaseService.java` e `vidro-app/src/lib/offline/base.ts`
 
