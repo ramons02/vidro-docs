@@ -67,3 +67,7 @@ Conformidade: sem violação de princípio.
 ## Lacunas em aberto
 
 Nenhuma.
+
+## Alinhamento entre HUs (2026-12-23)
+
+Implementa os contratos de vínculo exigidos pelas HU-05 e HU-06 (cliente e histórico), registrados nas tarefas T046 e T047.

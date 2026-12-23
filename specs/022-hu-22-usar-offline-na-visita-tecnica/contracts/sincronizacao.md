@@ -18,10 +18,10 @@ Query: `desde` (opcional, ISO 8601; ausente significa base completa).
 {
   "geradaEm": "2026-12-23T10:00:00-03:00",
   "completa": false,
-  "clientes": [ { "id": 1, "nome": "Maria Exemplo", "telefone": "31900000000", "endereco": "Rua Exemplo, 100" } ],
-  "materiais": [ { "id": 1, "nome": "Vidro temperado incolor 8mm", "categoria": "VIDRO", "unidade": "M2", "preco": "380.00" } ],
+  "clientes": [ { "id": 1, "nome": "Maria Exemplo", "telefone": "31900000000", "endereco": "Rua Exemplo, 100", "cidade": "Cidade Exemplo" } ],
+  "materiais": [ { "id": 1, "nome": "Vidro temperado incolor 8mm", "categoria": "VIDRO", "unidade": "M2", "preco": "380.00", "espessuraMm": 8, "temperado": true } ],
   "linhas": [ { "id": 1, "nome": "Linha Exemplo 25", "precoMetro": "38.00", "trespasseCm": "3.0", "descontoAlturaCm": "4.0" } ],
-  "tipologias": [ { "id": 1, "nome": "Janela 2 folhas", "folhas": 2 } ],
+  "tipologias": [ { "id": 9, "nome": "Janela 2 folhas", "categoria": "ALUMINIO", "folhas": 2, "modelo": "JANELA", "propria": false, "linhaAluminioId": null, "trespasseCm": null, "descontoAlturaCm": null, "meiaEsquadria": true } ],
   "orcamentos": [ { "orcamento": { }, "editadoEm": "2026-12-23T09:50:00-03:00" } ],
   "removidos": { "clientes": [], "materiais": [], "linhas": [], "tipologias": [], "orcamentos": [] },
   "avisos": [ { "orcamentoId": 10, "mensagem": "Este orçamento foi alterado em outro aparelho." } ]
@@ -83,6 +83,7 @@ Request `OperacoesRequest` (máximo 50 operações por chamada, enviadas em orde
 - Chave repetida: devolve o `ResultadoOperacaoDTO` guardado em `sincronizacao_operacoes`, sem reaplicar (idempotência).
 - Cada operação roda em transação própria; falha de uma NÃO desfaz as outras (resultado `REJEITADA` para ela).
 - `CRIAR_ORCAMENTO`: chama a criação da HU-11 (`POST /api/orcamentos`, idempotente por `idLocal`): cria o rascunho, atribui o número pela sequência e `versao = 1`; `idLocal` existente devolve o orçamento existente.
+- `CRIAR_CLIENTE`: chama o cadastro da HU-05 (`POST /api/clientes`, idempotente por `idLocal`) e devolve o `id` oficial; as operações seguintes da fila que citam `clienteIdLocal` são reapontadas para esse `id`. A ordem da fila é preservada (o cliente é criado antes do orçamento que o usa).
 - `EDITAR_ORCAMENTO`: localiza por `orcamentoId` ou por `idLocal`. Se `versaoBase` for igual à `versao` atual, aplica. Senão compara `editadoEm` (limitado a agora + 5 min) com `orcamentos.editado_em`: maior vence; empate vence o servidor. Ao aplicar, usa a gravação da HU-11 (`versao + 1`, recálculo completo) e `editado_em = editadoEm`.
 - Só rascunho aceita edição; outras situações respondem `REJEITADA`.
 - O total é recalculado no servidor com `BigDecimal` e os preços atuais pelo serviço da HU-11 (FR-019); `totalMudou` indica diferença para a prévia enviada no campo opcional `valorTotalPrevia` da operação.

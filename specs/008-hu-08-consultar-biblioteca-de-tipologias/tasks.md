@@ -17,7 +17,7 @@
 - [ ] T004 [P] [C1] Teste da migração com Testcontainers: 12 tipologias de amostra, as 3 categorias presentes, folhas entre 1 e 8, nomes únicos, restrições de alumínio e FK para `linhas_aluminio`, FR-007 e SC-004, em `.../TipologiaMigracaoTest.java`
 - [ ] T005 [P] [C1] Teste de listagem: só ativas, ordem (próprias primeiro, depois biblioteca por id), campos do DTO e `linhaAluminioNome`, FR-001, FR-013 e CA-1, em `.../TipologiaListagemTest.java`
 - [ ] T006 [P] [C1] Teste de busca por id: 200, 404 para inexistente ou inativa, em `.../TipologiaBuscaTest.java`
-- [ ] T007 [P] [C1] Teste de somente leitura: `PUT` e `DELETE` respondem 405 e a biblioteca não é alterável, FR-008 e FR-010, em `.../TipologiaSomenteLeituraTest.java` (a HU-09 atualiza o caso de `DELETE`, tarefa T010 da spec 009)
+- [ ] T007 [P] [C1] Teste de somente leitura: `PUT` responde 405 e `DELETE` responde 405 até a HU-09 liberá-lo só para as tipologias próprias e a biblioteca não é alterável, FR-008 e FR-010, em `.../TipologiaSomenteLeituraTest.java` (a HU-09 atualiza o caso de `DELETE`, tarefa T010 da spec 009)
 - [ ] T008 [P] Incluir `TipologiaController` em `vidro-api/src/test/java/br/com/artevidros/ControllersProtegidosTest.java` e testar 401 sem sessão e 403 com token restrito, FR-010
 
 ### Implementação

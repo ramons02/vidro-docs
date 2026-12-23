@@ -55,3 +55,7 @@ Conformidade: sem violação de princípio; a complexidade do plano é exigida p
 ## Lacunas em aberto
 
 Nenhuma.
+
+## Alinhamento entre HUs (2026-12-23)
+
+Reconciliação com as specs 005, 008, 011 e 016: criados o tipo `CRIAR_CLIENTE` (FR-026, T066 a T068), a base de tipologias e materiais completa (FR-027, T069) e a remoção por id. O cadastro offline de cliente deixou de ser fora do escopo, exceto para materiais e fornecedores.

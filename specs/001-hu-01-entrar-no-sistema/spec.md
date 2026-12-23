@@ -54,7 +54,7 @@ O Administrador abre a área da equipe, informa e-mail e senha e chega à tela I
 - Sessão já iniciada e aparelho offline: o app continua utilizável com a sessão guardada (regra de uso offline, HU-22); a renovação acontece quando a conexão voltar.
 - Sair sem conexão: limpar o aparelho e adiar a revogação no servidor para quando a rede voltar; antes, avisar se houver rascunhos ainda não sincronizados, para que nada se perca.
 - Duplo toque em "Entrar": enviar o pedido uma única vez (botão desabilitado durante o envio).
-- Usuário desativado depois de já estar logado: na próxima renovação da sessão o acesso é negado.
+- Usuário desativado depois de já estar logado: a próxima requisição à API é negada, porque o filtro consulta a situação do usuário a cada requisição (HU-04).
 
 ## Requisitos
 
@@ -64,7 +64,7 @@ O Administrador abre a área da equipe, informa e-mail e senha e chega à tela I
 - **FR-002**: O sistema DEVE responder "E-mail ou senha inválidos." para e-mail inexistente ou senha errada, com a mesma mensagem e sem pistas de qual dado falhou (CA-2).
 - **FR-003**: O formulário DEVE validar o formato do e-mail no aparelho e mostrar "Informe um e-mail válido." sem chamar o servidor; a API DEVE validar de novo (CA-3).
 - **FR-004**: O sistema DEVE negar o acesso de usuário desativado com a mensagem "Usuário desativado. Fale com um administrador.", mostrada somente quando a senha informada está correta (CA-4).
-- **FR-005**: Conta com senha provisória DEVE receber uma sessão restrita, que só permite a troca de senha (HU-02), e o app DEVE levar a pessoa à tela de troca antes de qualquer outra tela (CA-5).
+- **FR-005**: Conta com senha provisória DEVE receber uma sessão restrita, que só permite a troca de senha (HU-02), e o app DEVE levar a pessoa à tela de troca antes de qualquer outra tela (CA-5). A senha provisória vence em 7 dias (HU-02): vencida e correta, o login é recusado com a mensagem definida na HU-02.
 - **FR-006**: O campo de senha DEVE ter o controle Mostrar e Ocultar (CA-6).
 - **FR-007**: O sistema DEVE oferecer "Sair" no menu da conta; sair DEVE invalidar a sessão no servidor e apagar do aparelho os dados de sessão, voltando ao login (CA-7).
 - **FR-008**: A tela de login DEVE ter "Esqueci minha senha" (HU-03) e "Voltar ao site" (HU-24) (CA-8).

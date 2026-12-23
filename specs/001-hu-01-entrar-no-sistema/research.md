@@ -17,7 +17,7 @@
 - Controladores públicos de propósito: apenas `AuthController` (login e renovação), listado em `PUBLICOS` no `ControllersProtegidosTest`.
 
 ## D4. Sessão restrita para senha provisória
-- **Decisão**: quando `senha_provisoria = true`, o login emite um token com a claim `escopo = TROCA_SENHA`, aceito apenas pelo endpoint de troca de senha (HU-02) e pelo de sair.
+- **Decisão**: quando `senha_provisoria = true`, o login emite um token com a claim `escopo = TROCA_SENHA`, que o Spring Security traduz na única autoridade `ROLE_TROCA_SENHA` (sem `ROLE_ADMIN`, conforme a HU-02), aceito apenas pelo endpoint de troca de senha (HU-02) e pelo de sair.
 - **Por quê**: cumpre FR-005 sem dar acesso ao resto do sistema por uma senha conhecida por outra pessoa.
 
 ## D5. Bloqueio por tentativas

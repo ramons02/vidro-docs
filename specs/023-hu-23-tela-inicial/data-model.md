@@ -7,7 +7,7 @@ A tela Início é um modelo de leitura: **não cria tabelas, colunas nem migraç
 | Dado | Fonte | HU | Campos usados |
 |---|---|---|---|
 | Nome do usuário | `usuarios` | HU-01 | `nome` (do token e da consulta do usuário logado) |
-| Aprovado no mês | `orcamentos` | HU-11 e HU-15 | `valor_total`, `status`, `aprovado_em` (data de aprovação registrada pela HU-15; suposição) |
+| Aprovado no mês | `orcamentos` | HU-11 e HU-15 | `valor_total`, `status`, `decidido_em` (data da decisão registrada pela HU-15, válida quando o status é APROVADO) |
 | Orçamentos abertos | `orcamentos` | HU-11 | `status` em (`RASCUNHO`, `ENVIADO`), `ativo` |
 | Últimos orçamentos | `orcamentos` e `clientes` | HU-11 e HU-05 | `id`, `numero`, `descricao`, `status`, `valor_total`, `atualizado_em`, nome do cliente |
 | A receber | `FinanceiroResumoService.totalAReceber()` | HU-19 | soma dos saldos pendentes |
@@ -21,7 +21,7 @@ A tela Início é um modelo de leitura: **não cria tabelas, colunas nem migraç
 SELECT COALESCE(SUM(valor_total), 0)
   FROM orcamentos
  WHERE ativo AND status = 'APROVADO'
-   AND aprovado_em >= :inicioMes AND aprovado_em < :inicioProximoMes;
+   AND decidido_em >= :inicioMes AND decidido_em < :inicioProximoMes;
 
 /* Orçamentos abertos */
 SELECT COUNT(*) FROM orcamentos WHERE ativo AND status IN ('RASCUNHO', 'ENVIADO');

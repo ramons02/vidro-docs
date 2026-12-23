@@ -69,5 +69,5 @@ vidro-app/
 
 ## Riscos
 
-- As HUs 15, 19 e 20 ainda podem nomear campos e serviços de outra forma (`aprovado_em`, `FinanceiroResumoService`, `AgendaService`): ajustar só o `InicioService` e a consulta de aprovados.
+- As HUs 15, 19 e 20 ainda podem nomear campos e serviços de outra forma (`decidido_em`, `FinanceiroResumoService`, `AgendaService`): ajustar só o `InicioService` e a consulta de aprovados.
 - A definição de obra em andamento segue a HU-18 (`entregas_obra`); se a HU-19 criar tabela própria de obras com situação, trocar a consulta, sem mudar o contrato.

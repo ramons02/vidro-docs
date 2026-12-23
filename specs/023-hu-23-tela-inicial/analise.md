@@ -38,7 +38,7 @@ Conformidade: sem violação de princípio; a tabela de complexidade do plano n�
 - Nomes de rotas, DTOs, rótulos ("Aprovado no mês", "Orçamentos abertos", "A receber", "Obras em andamento"), limites (4 e 3 itens, 768 px, 44 px) e mensagens iguais em spec, modelo, contrato, pesquisa, quickstart e tarefas.
 - Ordem das tarefas: testes de API antes dos DTOs, consultas e controlador; testes de app antes dos componentes; infra sem mudança.
 - Coerência com HUs vizinhas: HU-01 (`AppShell`, sessão restrita), HU-11 (`orcamentos`), HU-18 (`entregas_obra`), HU-22 (`resumoInicio`, marca de pendência, aviso de conexão).
-- Suposições registradas: coluna `aprovado_em` em `orcamentos` (HU-15, spec ainda sem modelo quando esta foi escrita), `FinanceiroResumoService.totalAReceber()` (HU-19) e `AgendaService.proximos(int)` (HU-20). Se os nomes forem outros, só T013 e T014 mudam.
+- Coluna `decidido_em` em `orcamentos` (HU-15, confirmada na spec dela; antes registrada como `aprovado_em`), `FinanceiroResumoService.totalAReceber()` (HU-19) e `AgendaService.proximos(int)` (HU-20). Se os nomes forem outros, só T013 e T014 mudam.
 
 ## Decisões tomadas (recomendação adotada)
 
@@ -55,3 +55,7 @@ Conformidade: sem violação de princípio; a tabela de complexidade do plano n�
 ## Lacunas em aberto
 
 Nenhuma.
+
+## Alinhamento entre HUs (2026-12-23)
+
+A coluna da data de aprovação é `decidido_em` (HU-15), usada com `status = APROVADO`; `FinanceiroResumoService.totalAReceber()` (HU-19), `AgendaService.proximos(int)` (HU-20) e `entregas_obra` (HU-18) conferidos e iguais aos nomes das specs.

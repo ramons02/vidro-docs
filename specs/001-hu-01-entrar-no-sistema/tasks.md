@@ -21,7 +21,7 @@
 - [ ] T008 [P] [C1] Teste de credencial inválida com mesma mensagem para e-mail inexistente e senha errada, FR-002, CA-2 e SC-002, em `.../auth/LoginInvalidoTest.java`
 - [ ] T009 [P] [C1] Teste de e-mail em formato inválido (400), FR-003, em `.../auth/LoginValidacaoTest.java`
 - [ ] T010 [P] [C1] Teste de usuário desativado: 403 com senha correta e 401 genérico com senha errada, FR-004, CA-4, em `.../auth/LoginDesativadoTest.java`
-- [ ] T011 [P] [C1] Teste de senha provisória: token com escopo `TROCA_SENHA` e 403 nas demais rotas, FR-005, CA-5, em `.../auth/SessaoRestritaTest.java`
+- [ ] T011 [P] [C1] Teste de senha provisória: token com escopo `TROCA_SENHA` (autoridade `ROLE_TROCA_SENHA`), 403 nas demais rotas e provisória vencida recusada (HU-02), FR-005, CA-5, em `.../auth/SessaoRestritaTest.java`
 - [ ] T012 [P] [C1] Teste de bloqueio após 5 falhas, retorno 429 e liberação após 15 min, FR-009, em `.../auth/BloqueioTest.java`
 - [ ] T013 [P] [C3] Teste de renovação com giro de token, reuso de token revogado e expirações de 12 h e 30 dias, FR-010, em `.../auth/RenovacaoTest.java`
 - [ ] T014 [P] [C3] Teste de saída: revoga a sessão, apaga o cookie e é idempotente, FR-007 e SC-005, em `.../auth/SairTest.java`
@@ -31,7 +31,7 @@
 
 ### Implementação
 
-- [ ] T017 `JwtProperties` e `JwtService` (emitir e validar token de acesso, claim `escopo`) em `vidro-api/src/main/java/br/com/artevidros/config/` e `business/auth/`
+- [ ] T017 `JwtProperties` e `JwtService` (emitir e validar token de acesso, claim `escopo`; o filtro consulta `ativo` e `senha_provisoria` do usuário a cada requisição, conforme a HU-04) em `vidro-api/src/main/java/br/com/artevidros/config/` e `business/auth/`
 - [ ] T018 `SecurityConfig` sem estado com `@EnableMethodSecurity`, filtro JWT, CORS desnecessário (mesma origem), tratamento 401 e 403 no `GlobalExceptionHandler` em `vidro-api/src/main/java/br/com/artevidros/config/SecurityConfig.java`
 - [ ] T019 Gerar `PerfilHerdadoConfig` com `gerar.py seguranca` em `vidro-api/src/main/java/br/com/artevidros/config/`
 - [ ] T020 Hash Argon2id e `normalizarEmail` em `business/usuarios/UsuarioService.java` e `UsuarioValidation.java`

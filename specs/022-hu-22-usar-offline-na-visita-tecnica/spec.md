@@ -90,7 +90,7 @@ O Administrador instalou o app no celular ou no tablet, já entrou ao menos uma 
 - **FR-002**: Depois de ao menos um login, o app DEVE abrir sem conexão usando o perfil guardado no aparelho, sem passar pelo login (CA-1).
 - **FR-003**: O app DEVE guardar no aparelho, a cada abertura online e depois de cada login, a base necessária: clientes (nome, telefone, endereço), materiais com preços, linhas de alumínio, tipologias e rascunhos de orçamento (CA-2).
 - **FR-004**: A calculadora DEVE funcionar sem conexão com os mesmos resultados do modo online, usando o mesmo módulo de cálculo e a base local (CA-2).
-- **FR-005**: A consulta de clientes DEVE funcionar sem conexão, somente leitura (CA-2).
+- **FR-005**: A consulta de clientes DEVE funcionar sem conexão (CA-2); o cadastro de cliente novo offline segue o FR-026, e editar, desativar e remover continuam exigindo conexão.
 - **FR-006**: O app DEVE permitir criar e editar rascunho de orçamento sem conexão, salvando no aparelho (CA-2).
 - **FR-007**: Sem conexão, o app DEVE mostrar em todas as telas o aviso "Sem conexão", sem rolagem horizontal em 320, 390 e 820 px (CA-3).
 - **FR-008**: Cada alteração offline DEVE entrar numa fila de sincronização durável no aparelho, com chave única (UUID), tipo, dados, horário da edição, versão-base e número de tentativas (CA-4).
@@ -111,6 +111,8 @@ O Administrador instalou o app no celular ou no tablet, já entrou ao menos uma 
 - **FR-023**: Só uma sincronização DEVE rodar por vez no aparelho (trava), mesmo com várias abas abertas.
 - **FR-024**: Toda rota da API desta HU DEVE exigir sessão de Administrador, inclusive o envio de operações.
 - **FR-025**: Quando o salvamento online de um rascunho (HU-11, `PUT /api/orcamentos/{id}`) responder 409 por versão desatualizada, o app DEVE reenviar a edição pela fila de sincronização, para que a mesma regra de FR-013 e FR-014 valha online e offline.
+- **FR-026**: O cliente novo cadastrado sem conexão (HU-05) DEVE entrar na fila como operação `CRIAR_CLIENTE`, idempotente por `idLocal`, aparecer na lista local com a marca "Aguardando sincronização" e poder ser escolhido em rascunhos de orçamento; ao sincronizar, o servidor atribui o `id` e a fila reaponta os rascunhos que usam o `idLocal` do cliente (campo `clienteIdLocal` da HU-11). A base local de clientes DEVE incluir `cidade`.
+- **FR-027**: A base de sincronização DEVE levar todos os campos do `TipologiaDTO` da HU-08 e, nos materiais, os campos de espessura e temperado da HU-16, para a biblioteca e o projeto para têmpera funcionarem sem conexão; remoções físicas (cliente, material) chegam em `removidos` com os ids.
 
 ### Entidades principais
 
@@ -141,7 +143,7 @@ O Administrador instalou o app no celular ou no tablet, já entrou ao menos uma 
 ## Fora do escopo
 
 - Edição offline do financeiro e dos usuários.
-- Cadastro offline de clientes, materiais e fornecedores.
+- Cadastro offline de materiais e fornecedores (o cliente novo é a exceção, FR-026).
 - Envio offline de proposta ou de assinatura.
 - Mesclagem campo a campo de conflitos.
 - Notificações push.

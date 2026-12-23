@@ -56,3 +56,7 @@ Conformidade: sem violação de princípio; a tabela de complexidade do plano n�
 ## Lacunas em aberto
 
 Nenhuma.
+
+## Alinhamento entre HUs (2026-12-23)
+
+Verificar na implementação: HU-16 e HU-17 expõem as quantidades por `material_id` (HU-16 usa `orcamento_itens.material_id`); a HU-17 expõe perfis por nome e cor, então o adaptador da HU-26 deve mapear o perfil ao material do cadastro pela linha de alumínio.

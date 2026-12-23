@@ -44,7 +44,7 @@ Sem parâmetros. 200 com a lista de `TipologiaDTO` ativas, nesta ordem: própria
 
 ## Rotas de escrita nesta HU
 
-Nenhuma. `PUT` e `DELETE` em `/api/tipologias/{id}` respondem 405 (FR-008, FR-010). O `POST` e o `DELETE` (este só para tipologias próprias, com 422 para as da biblioteca) são criados na HU-09, que atualiza o teste de somente leitura.
+Nenhuma. `PUT` e `DELETE` em `/api/tipologias/{id}` respondem 405 nesta HU; a HU-09 passa a aceitar `DELETE` só nas tipologias próprias (FR-008, FR-010). O `POST` e o `DELETE` (este só para tipologias próprias, com 422 para as da biblioteca) são criados na HU-09, que atualiza o teste de somente leitura.
 
 ## Endereço de "Usar" no app (FR-004)
 

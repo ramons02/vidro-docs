@@ -123,7 +123,7 @@ O Administrador entra e vê, sem procurar, quanto foi aprovado no mês, quantos 
 ## Premissas
 
 - Decisões desta HU (ver `analise.md`, Decisões tomadas): definição de cada indicador, 4 últimos orçamentos por última alteração, 3 compromissos, "+" oculto na tela de novo orçamento, resumo guardado para uso offline, sem tabela nem migração própria.
-- A HU-15 registra a data de aprovação do orçamento (coluna assumida `aprovado_em`); a HU-18 já registra a entrega assinada em `entregas_obra`, usada aqui para separar obra em andamento de concluída; a HU-19 oferece o saldo pendente a receber; a HU-20 oferece os próximos compromissos. Esta HU consome essas fontes por consultas de leitura (`ResumoOrcamentosQuery`) e serviços (`FinanceiroResumoService`, `AgendaService`); nomes das HUs 15, 19 e 20 são suposição registrada em `analise.md`.
+- A HU-15 registra a data de aprovação do orçamento (coluna `decidido_em` da HU-15, com status APROVADO); a HU-18 já registra a entrega assinada em `entregas_obra`, usada aqui para separar obra em andamento de concluída; a HU-19 oferece o saldo pendente a receber; a HU-20 oferece os próximos compromissos. Esta HU consome essas fontes por consultas de leitura (`ResumoOrcamentosQuery`) e serviços (`FinanceiroResumoService`, `AgendaService`); nomes das HUs 15, 19 e 20 são suposição registrada em `analise.md`.
 - A navegação (barra inferior e menu lateral) e o `AppShell` vêm do app base (HU-01); aqui se completa o botão "+" e o conteúdo da tela.
 - O protótipo `vidro-docs/prototipo/components/Screens.tsx` (`Home`) é a referência visual; os números do protótipo são fictícios.
 - Não há backup: o resumo é sempre recalculado das fontes (constituição).
