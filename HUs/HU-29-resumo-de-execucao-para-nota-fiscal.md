@@ -12,8 +12,8 @@
 ### Controle da nota no orçamento
 1. **Dado** um orçamento novo sem cliente, **quando** criado, **então** o campo "Solicitar nota fiscal" (solicitar_nf) vem desmarcado.
 2. **Dado** um cliente com CNPJ (14 caracteres), **quando** o administrador o escolher no orçamento, **então** o campo é marcado automaticamente e a tela mostra o alerta discreto "Para clientes PJ (CNPJ), a emissão de nota fiscal é obrigatória para MEI."
-3. **Dado** um orçamento com data a partir de 01/01/2027 e um cliente com CPF ou sem documento, **quando** o administrador escolher o cliente ou informar a data de conclusão, **então** o campo é marcado automaticamente.
-4. **Dado** um cliente com CPF ou sem documento, **quando** o administrador desmarcar o campo em 2027 ou depois, **então** a tela avisa "Confirme com a contadora se esta venda pode ficar sem nota individual." e aceita a escolha.
+3. **Dado** um cliente com CPF ou sem documento, **quando** o administrador o escolher no orçamento, **então** o campo é marcado automaticamente.
+4. **Dado** um cliente com CPF ou sem documento, **quando** o administrador desmarcar o campo, **então** a tela avisa "Confirme com a contadora se esta venda pode ficar sem nota individual." e aceita a escolha.
 
 ### Geração do documento
 5. **Dado** um orçamento Aprovado, **quando** o administrador informar a data de conclusão e tocar em "Gerar resumo para emissão fiscal", **então** o sistema gera um PDF em A4, limpo e pronto para impressão.
@@ -32,7 +32,8 @@
 - O CNPJ pode conter letras (formato alfanumérico da Receita Federal); a validação não pode aceitar apenas números.
 - CPF, CNPJ e endereço são dados pessoais: coletar só o necessário e não registrar em log (LGPD, constituição).
 
-## Regra fiscal a partir de 01/01/2027
+## Regra fiscal
+- A vidraçaria decidiu marcar a nota para todos os clientes desde já, antes de 01/01/2027.
 - A Resolução CGSN 190/2026, segundo a notícia da Receita Federal de 12/08/2026, prevê documento fiscal nas vendas e prestações de serviço do MEI a partir de 01/01/2027: https://www8.receita.fazenda.gov.br/SimplesNacional/Noticias/NoticiaCompleta.aspx?id=e595d010-1e04-4c3b-95d9-185fc58594b5
 - O Decreto 13.140/2026 permite que a declaração anual (DASN-SIMEI) seja usada como documento fiscal nas operações com consumidor final, conforme deliberação do Comitê Gestor: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13140.htm
 - A dispensa não vale para clientes pessoa jurídica.
