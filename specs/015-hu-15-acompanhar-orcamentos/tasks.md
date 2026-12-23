@@ -47,7 +47,7 @@
 
 - [x] T025 [P] [C1] Cliente da API de lista e decisão em `vidro-app/src/lib/orcamentos/api.ts` (contrato em `contracts/acompanhamento.md`)
 - [x] T026 [P] [C2] Normalização de busca e filtro local em `vidro-app/src/lib/orcamentos/busca.ts` (FR-003, D5)
-- [ ] T027 [P] [C1] Armazenamento da última lista e junção com os rascunhos locais em `vidro-app/src/lib/orcamentos/listaLocal.ts`, integrado à HU-22 (FR-008, FR-016); no app só há a leitura da última lista e dos rascunhos locais, a fila e a marca reais dependem da HU-22
+- [x] T027 [P] [C1] Armazenamento da última lista e junção com os rascunhos locais em `vidro-app/src/lib/orcamentos/listaLocal.ts`, integrado à HU-22 (FR-008, FR-016); no app só há a leitura da última lista e dos rascunhos locais, a fila e a marca reais dependem da HU-22
 - [x] T028 [C1] `StatusPill` (texto mais cor) em `vidro-app/src/components/orcamento/StatusPill.tsx` (FR-013)
 - [x] T029 [C1] Tela Orçamentos com busca, filtros em chips, lista paginada, estados vazios e "Novo orçamento", portando `Screens.tsx` do protótipo, em `vidro-app/src/app/sistema/orcamentos/page.tsx` e `components/orcamento/ListaOrcamentos.tsx` (FR-001, FR-002, FR-003, FR-012, FR-014, CA-1, CA-2, CA-3)
 - [x] T030 [C3] Navegação por status ao tocar na linha (editor, proposta, relatório, proposta somente leitura) em `ListaOrcamentos.tsx` (FR-004, FR-006, CA-4)

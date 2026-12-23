@@ -59,7 +59,7 @@
 ### Implementação
 
 - [x] T033 [P] [C1] Cliente da API de orçamentos em `vidro-app/src/lib/orcamentos/api.ts` (contrato em `contracts/orcamentos.md`)
-- [ ] T034 [P] [C4] Armazenamento local do rascunho e fila de envio idempotente em `vidro-app/src/lib/orcamentos/local.ts`, integrado ao módulo de sincronização da HU-22 (FR-005, FR-006)
+- [x] T034 [P] [C4] Armazenamento local do rascunho e fila de envio idempotente em `vidro-app/src/lib/orcamentos/local.ts`, integrado ao módulo de sincronização da HU-22 (FR-005, FR-006)
 - [x] T035 [C1] Tela "Novo orçamento" (cliente ativo, descrição, percentual de instalação e validade) em `vidro-app/src/app/sistema/orcamentos/novo/page.tsx`, portando `Screens.tsx` do protótipo (FR-001, FR-007, FR-008, CA-1)
 - [x] T036 [P] [C2] Componentes `ItemVidro` e `DesenhoPeca` (seletor de vidro ativo, largura, altura e quantidade com teclado numérico, vírgula decimal) em `vidro-app/src/components/orcamento/` (FR-002, FR-012, FR-013, CA-2)
 - [x] T037 [C2] Adicionar e remover itens com a regra do último item em `vidro-app/src/app/sistema/orcamentos/[ref]/page.tsx` (FR-003, CA-3)

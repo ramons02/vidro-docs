@@ -45,7 +45,7 @@
 ### Implementação
 
 - [x] T021 [P] Tipos e cliente da API (`GET /api/tipologias`) em `vidro-app/src/lib/tipologias/tipos.ts` e `vidro-app/src/lib/tipologias/api.ts`
-- [ ] T022 Adaptador de leitura offline sobre os armazéns `tipologias` e `linhas` do banco `vidro-offline` (HU-22, `vidro-app/src/lib/offline/`), atualizado a cada leitura com conexão, em `vidro-app/src/lib/tipologias/cache.ts` (FR-009)
+- [x] T022 Adaptador de leitura offline sobre os armazéns `tipologias` e `linhas` do banco `vidro-offline` (HU-22, `vidro-app/src/lib/offline/`), atualizado a cada leitura com conexão, em `vidro-app/src/lib/tipologias/cache.ts` (FR-009)
 - [x] T023 [P] Função de filtro e rótulos de categoria e modelo em `vidro-app/src/lib/tipologias/filtros.ts` (FR-002)
 - [x] T024 [P] `DesenhoTipologia` portado de `Desenho` do protótipo (`vidro-docs/prototipo/components/Screens2.tsx`), com 1 a 8 folhas, em `vidro-app/src/components/tipologias/DesenhoTipologia.tsx` (FR-006)
 - [x] T025 `CartaoTipologia` com desenho, nome, categoria, etiqueta "Minha" e botão "Usar" em `vidro-app/src/components/tipologias/CartaoTipologia.tsx` (FR-001, FR-004)
