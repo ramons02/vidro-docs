@@ -38,21 +38,21 @@
 
 ### Testes primeiro
 
-- [ ] T018 [P] [C1] Teste de `normalizarBusca.ts` e `telefone.ts` com os mesmos casos de T004 (acento, caixa, máscara, formatação), FR-002 e FR-004, em `vidro-app/src/tests/normalizarBusca.test.ts`
-- [ ] T019 [P] [C1] Teste de `Clientes.tsx`: lista, busca, "Nenhum cliente encontrado.", "Mostrar desativados", CA-1 e CA-2, FR-001, em `vidro-app/src/tests/Clientes.test.tsx`
-- [ ] T020 [P] [C2] Teste de `ClienteForm.tsx`: obrigatório só o nome, mensagens, máscara de telefone, duplo toque, FR-003 e FR-004, CA-3, em `vidro-app/src/tests/ClienteForm.test.tsx`
-- [ ] T021 [P] [C3] Teste do ícone do WhatsApp (`https://wa.me/55...`, nova aba, desabilitado sem telefone), FR-005, CA-4, em `vidro-app/src/tests/Clientes.test.tsx`
-- [ ] T022 [P] [C4] Teste de `ClienteDetalhe.tsx`: dados, histórico e "Nenhum orçamento ou obra ainda.", FR-006, CA-5, em `vidro-app/src/tests/ClienteDetalhe.test.tsx`
-- [ ] T023 [P] [C5] Teste de remoção recusada com a oferta de "Desativar" e de remoção sem vínculo, FR-008 e FR-009, CA-6, em `vidro-app/src/tests/ClienteDetalhe.test.tsx`
+- [x] T018 [P] [C1] Teste de `normalizarBusca.ts` e `telefone.ts` com os mesmos casos de T004 (acento, caixa, máscara, formatação), FR-002 e FR-004, em `vidro-app/src/tests/normalizarBusca.test.ts`
+- [x] T019 [P] [C1] Teste de `Clientes.tsx`: lista, busca, "Nenhum cliente encontrado.", "Mostrar desativados", CA-1 e CA-2, FR-001, em `vidro-app/src/tests/Clientes.test.tsx`
+- [x] T020 [P] [C2] Teste de `ClienteForm.tsx`: obrigatório só o nome, mensagens, máscara de telefone, duplo toque, FR-003 e FR-004, CA-3, em `vidro-app/src/tests/ClienteForm.test.tsx`
+- [x] T021 [P] [C3] Teste do ícone do WhatsApp (`https://wa.me/55...`, nova aba, desabilitado sem telefone), FR-005, CA-4, em `vidro-app/src/tests/Clientes.test.tsx`
+- [x] T022 [P] [C4] Teste de `ClienteDetalhe.tsx`: dados, histórico e "Nenhum orçamento ou obra ainda.", FR-006, CA-5, em `vidro-app/src/tests/ClienteDetalhe.test.tsx`
+- [x] T023 [P] [C5] Teste de remoção recusada com a oferta de "Desativar" e de remoção sem vínculo, FR-008 e FR-009, CA-6, em `vidro-app/src/tests/ClienteDetalhe.test.tsx`
 
 ### Implementação
 
-- [ ] T024 [P] `vidro-app/src/lib/clientes/normalizarBusca.ts` e `telefone.ts` (formatar, extrair dígitos, validar 10 ou 11), FR-002 e FR-004
-- [ ] T025 [P] `vidro-app/src/lib/clientes/api.ts` (listar, buscar, criar, editar, desativar, reativar, remover, histórico) com as mensagens do contrato (FR-003, FR-008, FR-010)
-- [ ] T026 Portar `Clientes` de `vidro-docs/prototipo/components/Screens.tsx` para `vidro-app/src/components/Clientes.tsx` com busca, lista, ícone do WhatsApp, "Mostrar desativados" e "+ Novo cliente" (FR-001, FR-002, FR-005, CA-1, CA-2, CA-4)
-- [ ] T027 `vidro-app/src/components/ClienteForm.tsx` com campos, validação no aparelho e mensagens, usado para cadastrar e editar (FR-003, FR-004, FR-010, CA-3)
-- [ ] T028 `vidro-app/src/components/ClienteDetalhe.tsx` com dados, histórico, editar, desativar, reativar e remover com a oferta de desativar (FR-006, FR-008, FR-009, CA-5, CA-6)
-- [ ] T029 Rota `vidro-app/src/app/sistema/clientes/page.tsx` e atalho no `vidro-app/src/components/AppShell.tsx` (FR-001)
+- [x] T024 [P] `vidro-app/src/lib/clientes/normalizarBusca.ts` e `telefone.ts` (formatar, extrair dígitos, validar 10 ou 11), FR-002 e FR-004
+- [x] T025 [P] `vidro-app/src/lib/clientes/api.ts` (listar, buscar, criar, editar, desativar, reativar, remover, histórico) com as mensagens do contrato (FR-003, FR-008, FR-010)
+- [x] T026 Portar `Clientes` de `vidro-docs/prototipo/components/Screens.tsx` para `vidro-app/src/components/Clientes.tsx` com busca, lista, ícone do WhatsApp, "Mostrar desativados" e "+ Novo cliente" (FR-001, FR-002, FR-005, CA-1, CA-2, CA-4)
+- [x] T027 `vidro-app/src/components/ClienteForm.tsx` com campos, validação no aparelho e mensagens, usado para cadastrar e editar (FR-003, FR-004, FR-010, CA-3)
+- [x] T028 `vidro-app/src/components/ClienteDetalhe.tsx` com dados, histórico, editar, desativar, reativar e remover com a oferta de desativar (FR-006, FR-008, FR-009, CA-5, CA-6)
+- [x] T029 Rota `vidro-app/src/app/sistema/clientes/page.tsx` e atalho no `vidro-app/src/components/AppShell.tsx` (FR-001)
 
 ## Fase 4: Uso offline (Cenários 1 e 2)
 
@@ -71,7 +71,7 @@
 
 ## Fase 5: Acabamento
 
-- [ ] T037 [P] Conferir lista, formulário e detalhe em 320, 390 e 820 px e desktop, sem rolagem horizontal (SC-003)
+- [x] T037 [P] Conferir lista, formulário e detalhe em 320, 390 e 820 px e desktop, sem rolagem horizontal (SC-003)
 - [ ] T038 Executar o roteiro de `quickstart.md` completo, medir lista e busca e registrar o resultado no pull request (SC-001 e SC-002)
 - [ ] T039 Rodar `tsc --noEmit`, build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji, sem dado real de cliente)
 
