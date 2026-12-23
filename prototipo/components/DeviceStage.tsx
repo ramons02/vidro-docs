@@ -4,9 +4,9 @@ import { useState } from "react";
 import AppShell from "./AppShell";
 
 const modes = [
-  ["mobile", "📱 Celular"],
-  ["tablet", "📟 Tablet"],
-  ["full", "🖥️ Tela cheia"],
+  ["mobile", "Celular"],
+  ["tablet", "Tablet"],
+  ["full", "Tela cheia"],
 ] as const;
 
 export default function DeviceStage({ embed = false }: { embed?: boolean }) {
