@@ -54,7 +54,8 @@ As fases seguem o `ESBOCO.md`: **MVP**, **F2** (segunda entrega) e **F3** (terce
 | [HU-25](HU-25-controlar-estoque.md) | Controlar o estoque | Produção | F2 | Rascunho |
 | [HU-26](HU-26-lista-de-compras.md) | Gerar a lista de compras por fornecedor | Produção | F2 | Rascunho |
 | [HU-27](HU-27-contratos-e-recibos.md) | Gerar contratos e recibos | Documentos | F2 | Rascunho |
-| [HU-28](HU-28-projeto-3d-por-qr-code.md) | Mostrar o projeto em 3D por QR Code | Orçamentos | F3 | Rascunho |
+| [HU-28](HU-28-projeto-3d-por-qr-code.md) | Mostrar o projeto em 3D por link e QR Code | Orçamentos | F3 | Rascunho |
+| [HU-29](HU-29-exportar-dados-para-nota-fiscal.md) | Exportar os dados do serviço para a nota fiscal | Financeiro | F2 | Rascunho |
 
 Situações possíveis: `Rascunho`, `Pronta`, `Especificada`, `Implementada`, `Descartada`.
 
