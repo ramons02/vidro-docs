@@ -6,35 +6,35 @@
 
 ## Fase 1: Base da API
 
-- [ ] T001 Adicionar `org.dhatim:fastexcel` e, em escopo de teste, `fastexcel-reader` em `vidro-api/pom.xml`
-- [ ] T002 [P] Criar `NecessidadeMaterial` e as interfaces `PlanoCorteConsulta`, `ProjetoTemperaConsulta`, `ItensMaterialConsulta`, `OrcamentoConsulta` e `EstoqueConsulta` em `BR/business/listacompras/fonte/` (FR-002, FR-003, FR-004, FR-007)
-- [ ] T003 Criar os adaptadores das interfaces chamando os serviços dos módulos de plano de corte, projeto para têmpera, orçamentos e estoque, em `BR/business/listacompras/fonte/` (FR-002, FR-003, FR-004, FR-007)
-- [ ] T004 [P] Criar os DTOs `ListaComprasDTO`, `GrupoFornecedorDTO` e `LinhaListaComprasDTO` em `BR/business/listacompras/dto/` (contrato)
+- [x] T001 Adicionar `org.dhatim:fastexcel` e, em escopo de teste, `fastexcel-reader` em `vidro-api/pom.xml`
+- [x] T002 [P] Criar `NecessidadeMaterial` e as interfaces `PlanoCorteConsulta`, `ProjetoTemperaConsulta`, `ItensMaterialConsulta`, `OrcamentoConsulta` e `EstoqueConsulta` em `BR/business/listacompras/fonte/` (FR-002, FR-003, FR-004, FR-007)
+- [x] T003 Criar os adaptadores das interfaces chamando os serviços dos módulos de plano de corte, projeto para têmpera, orçamentos e estoque, em `BR/business/listacompras/fonte/` (FR-002, FR-003, FR-004, FR-007)
+- [x] T004 [P] Criar os DTOs `ListaComprasDTO`, `GrupoFornecedorDTO` e `LinhaListaComprasDTO` em `BR/business/listacompras/dto/` (contrato)
 
 ## Fase 2: Cálculo e exportação na API (Cenários 1 a 4)
 
 ### Testes primeiro
 
-- [ ] T005 [P] [C1] Teste de agrupamento por fornecedor com material, quantidade, unidade, preço e subtotal, FR-001 e CA-1, em `TS/listacompras/AgrupamentoTest.java`
-- [ ] T006 [P] [C1] Teste de perfis: quantidade igual ao número de barras do plano de corte, somando o mesmo material uma só vez, FR-002 e CA-2, em `TS/listacompras/PerfisBarrasTest.java`
-- [ ] T007 [P] [C1] Teste de vidros: m² do projeto para têmpera arredondado para cima em 2 casas, FR-003 e CA-3, em `TS/listacompras/VidrosAreaTest.java`
-- [ ] T008 [P] [C1] Teste de ferragens e acessórios (aparecem só quando o orçamento os tem), FR-004, em `TS/listacompras/FerragensTest.java`
-- [ ] T009 [P] [C1] Teste de subtotal, total por fornecedor e total geral com `BigDecimal` e meio para cima, sem diferença de centavos, FR-005, FR-013, CA-4 e SC-002, em `TS/listacompras/TotaisTest.java`
-- [ ] T010 [P] [C3] Teste de abatimento: necessário, em estoque, a comprar (mínimo 0), chave desligada e estoque maior que o necessário, FR-007, em `TS/listacompras/AbatimentoEstoqueTest.java`
-- [ ] T011 [P] [C4] Teste de material sem fornecedor (grupo "Sem fornecedor" por último, aviso com contagem) e de perfil ou vidro sem material cadastrado (preço 0 e aviso), FR-008 e FR-017, em `TS/listacompras/SemFornecedorTest.java`
-- [ ] T012 [P] [C1] Teste de situação do orçamento: só Aprovado gera, demais recebem 422, inexistente 404, FR-009, em `TS/listacompras/StatusOrcamentoTest.java`
-- [ ] T013 [P] [C1] Teste de preço atual do cadastro e de recálculo a cada chamada, sem gravação, FR-010 e FR-011, em `TS/listacompras/PrecoAtualTest.java`
-- [ ] T014 [P] [C2] Teste do Excel: lê o .xlsx e compara linhas, totais por fornecedor e total geral com a lista, valores numéricos, nome do arquivo e cabeçalhos HTTP, FR-006, CA-5 e SC-004, em `TS/listacompras/ExcelExportTest.java`
-- [ ] T015 [P] [C2] Teste de privacidade: nem o .xlsx nem o JSON contêm nome, telefone ou endereço do cliente, FR-015 e SC-005, em `TS/listacompras/SemDadosPessoaisTest.java`
-- [ ] T016 [P] Atualizar `TS/ControllersProtegidosTest.java` para incluir `ListaComprasController`, FR-014
+- [x] T005 [P] [C1] Teste de agrupamento por fornecedor com material, quantidade, unidade, preço e subtotal, FR-001 e CA-1, em `TS/listacompras/AgrupamentoTest.java`
+- [x] T006 [P] [C1] Teste de perfis: quantidade igual ao número de barras do plano de corte, somando o mesmo material uma só vez, FR-002 e CA-2, em `TS/listacompras/PerfisBarrasTest.java`
+- [x] T007 [P] [C1] Teste de vidros: m² do projeto para têmpera arredondado para cima em 2 casas, FR-003 e CA-3, em `TS/listacompras/VidrosAreaTest.java`
+- [x] T008 [P] [C1] Teste de ferragens e acessórios (aparecem só quando o orçamento os tem), FR-004, em `TS/listacompras/FerragensTest.java`
+- [x] T009 [P] [C1] Teste de subtotal, total por fornecedor e total geral com `BigDecimal` e meio para cima, sem diferença de centavos, FR-005, FR-013, CA-4 e SC-002, em `TS/listacompras/TotaisTest.java`
+- [x] T010 [P] [C3] Teste de abatimento: necessário, em estoque, a comprar (mínimo 0), chave desligada e estoque maior que o necessário, FR-007, em `TS/listacompras/AbatimentoEstoqueTest.java`
+- [x] T011 [P] [C4] Teste de material sem fornecedor (grupo "Sem fornecedor" por último, aviso com contagem) e de perfil ou vidro sem material cadastrado (preço 0 e aviso), FR-008 e FR-017, em `TS/listacompras/SemFornecedorTest.java`
+- [x] T012 [P] [C1] Teste de situação do orçamento: só Aprovado gera, demais recebem 422, inexistente 404, FR-009, em `TS/listacompras/StatusOrcamentoTest.java`
+- [x] T013 [P] [C1] Teste de preço atual do cadastro e de recálculo a cada chamada, sem gravação, FR-010 e FR-011, em `TS/listacompras/PrecoAtualTest.java`
+- [x] T014 [P] [C2] Teste do Excel: lê o .xlsx e compara linhas, totais por fornecedor e total geral com a lista, valores numéricos, nome do arquivo e cabeçalhos HTTP, FR-006, CA-5 e SC-004, em `TS/listacompras/ExcelExportTest.java`
+- [x] T015 [P] [C2] Teste de privacidade: nem o .xlsx nem o JSON contêm nome, telefone ou endereço do cliente, FR-015 e SC-005, em `TS/listacompras/SemDadosPessoaisTest.java`
+- [x] T016 [P] Atualizar `TS/ControllersProtegidosTest.java` para incluir `ListaComprasController`, FR-014
 
 ### Implementação
 
-- [ ] T017 `CalculoListaCompras` (somar necessidades por material, abater estoque, arredondar, subtotais e totais) em `BR/business/listacompras/CalculoListaCompras.java` (FR-005, FR-007, FR-013, FR-017)
-- [ ] T018 `ListaComprasService`: validar orçamento Aprovado, reunir as fontes, buscar preço e fornecedor em `materiais` e `fornecedores`, agrupar e montar avisos, em `BR/business/listacompras/ListaComprasService.java` (FR-001, FR-002, FR-003, FR-004, FR-008, FR-009, FR-010, FR-011)
-- [ ] T019 `ExcelExportService` com `fastexcel`: título, cabeçalho, grupos, totais e formatos numéricos, sem gravar em disco, em `BR/business/listacompras/ExcelExportService.java` (FR-006, FR-015)
-- [ ] T020 `ListaComprasController` com `@PreAuthorize("hasRole('ADMIN')")` na classe, rotas do contrato, resposta binária com `Content-Disposition` e `Cache-Control: no-store`, em `BR/business/listacompras/ListaComprasController.java` (FR-014)
-- [ ] T021 Mapear 404, 422 e falha ao gerar o arquivo (500 com mensagem fixa) no `GlobalExceptionHandler`, em `BR/core/exception/GlobalExceptionHandler.java` (FR-009)
+- [x] T017 `CalculoListaCompras` (somar necessidades por material, abater estoque, arredondar, subtotais e totais) em `BR/business/listacompras/CalculoListaCompras.java` (FR-005, FR-007, FR-013, FR-017)
+- [x] T018 `ListaComprasService`: validar orçamento Aprovado, reunir as fontes, buscar preço e fornecedor em `materiais` e `fornecedores`, agrupar e montar avisos, em `BR/business/listacompras/ListaComprasService.java` (FR-001, FR-002, FR-003, FR-004, FR-008, FR-009, FR-010, FR-011)
+- [x] T019 `ExcelExportService` com `fastexcel`: título, cabeçalho, grupos, totais e formatos numéricos, sem gravar em disco, em `BR/business/listacompras/ExcelExportService.java` (FR-006, FR-015)
+- [x] T020 `ListaComprasController` com `@PreAuthorize("hasRole('ADMIN')")` na classe, rotas do contrato, resposta binária com `Content-Disposition` e `Cache-Control: no-store`, em `BR/business/listacompras/ListaComprasController.java` (FR-014)
+- [x] T021 Mapear 404, 422 e falha ao gerar o arquivo (500 com mensagem fixa) no `GlobalExceptionHandler`, em `BR/core/exception/GlobalExceptionHandler.java` (FR-009)
 
 **Ponto de verificação**: `mvn test` verde; a lista e o .xlsx saem por `curl`.
 
