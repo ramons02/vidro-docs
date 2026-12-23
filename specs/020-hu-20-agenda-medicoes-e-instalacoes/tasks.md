@@ -41,26 +41,26 @@
 
 ### Testes primeiro
 
-- [ ] T023 [P] [C2] Teste do formulário (obrigatórios, endereço preenchido ao escolher o cliente, data passada, botão desabilitado durante o envio), FR-002 e FR-003, em `vidro-app/src/tests/AgendamentoForm.test.tsx`
-- [ ] T024 [P] [C1] Teste dos rótulos "Hoje" e "Amanhã", do formato dd/mm/aaaa e HH:mm e do estado vazio, FR-007 e FR-012, em `vidro-app/src/tests/Agenda.test.tsx`
-- [ ] T025 [P] [C2] Teste do aviso de falta de conexão com o digitado mantido, FR-010, em `vidro-app/src/tests/AgendaOffline.test.tsx`
-- [ ] T026 [P] [C3] Teste e2e: marcar, ver ordem, editar, cancelar, mostrar cancelados, ver no orçamento, CA-1 a CA-5, em `vidro-app/e2e/agenda.spec.ts`
+- [x] T023 [P] [C2] Teste do formulário (obrigatórios, endereço preenchido ao escolher o cliente, data passada, botão desabilitado durante o envio), FR-002 e FR-003, em `vidro-app/src/tests/AgendamentoForm.test.tsx`
+- [x] T024 [P] [C1] Teste dos rótulos "Hoje" e "Amanhã", do formato dd/mm/aaaa e HH:mm e do estado vazio, FR-007 e FR-012, em `vidro-app/src/tests/Agenda.test.tsx`
+- [x] T025 [P] [C2] Teste do aviso de falta de conexão com o digitado mantido, FR-010, em `vidro-app/src/tests/AgendaOffline.test.tsx`
+- [x] T026 [P] [C3] Teste e2e: marcar, ver ordem, editar, cancelar, mostrar cancelados, ver no orçamento, CA-1 a CA-5, em `vidro-app/e2e/agenda.spec.ts`
 
 ### Implementação
 
-- [ ] T027 [P] Cliente da API da agenda e rótulos em `vidro-app/src/lib/agenda/api.ts` e `rotulos.ts`
-- [ ] T028 [C1] Tela Agenda (porte de `prototipo/components/Screens.tsx`, `Agenda`) com lista, estado vazio, filtro "Mostrar cancelados" e botão "+ Novo compromisso", CA-1 e FR-001, em `vidro-app/src/components/agenda/Agenda.tsx` e `vidro-app/src/app/sistema/agenda/page.tsx`
-- [ ] T029 [C2] Formulário de compromisso (tipo, cliente com busca, data, hora, endereço, observação, orçamento do cliente) com aviso de conflito, CA-2, FR-002 e FR-006, em `vidro-app/src/components/agenda/AgendamentoForm.tsx`
-- [ ] T030 [C3] Editar e cancelar com confirmação, CA-3 e FR-005, em `Agenda.tsx` e `AgendamentoForm.tsx`
-- [ ] T031 [C4] Componente `ProximosCompromissos` para a tela Início, CA-4 e FR-008, em `vidro-app/src/components/agenda/ProximosCompromissos.tsx`
-- [ ] T032 [C4] Componente `AgendamentosDoOrcamento` para a tela do orçamento, CA-5 e FR-009, em `vidro-app/src/components/agenda/AgendamentosDoOrcamento.tsx`
-- [ ] T033 [C2] Aviso de falta de conexão preservando o digitado, FR-010, em `Agenda.tsx` e `AgendamentoForm.tsx`
+- [x] T027 [P] Cliente da API da agenda e rótulos em `vidro-app/src/lib/agenda/api.ts` e `rotulos.ts`
+- [x] T028 [C1] Tela Agenda (porte de `prototipo/components/Screens.tsx`, `Agenda`) com lista, estado vazio, filtro "Mostrar cancelados" e botão "+ Novo compromisso", CA-1 e FR-001, em `vidro-app/src/components/agenda/Agenda.tsx` e `vidro-app/src/app/sistema/agenda/page.tsx`
+- [x] T029 [C2] Formulário de compromisso (tipo, cliente com busca, data, hora, endereço, observação, orçamento do cliente) com aviso de conflito, CA-2, FR-002 e FR-006, em `vidro-app/src/components/agenda/AgendamentoForm.tsx`
+- [x] T030 [C3] Editar e cancelar com confirmação, CA-3 e FR-005, em `Agenda.tsx` e `AgendamentoForm.tsx`
+- [x] T031 [C4] Componente `ProximosCompromissos` para a tela Início, CA-4 e FR-008, em `vidro-app/src/components/agenda/ProximosCompromissos.tsx`
+- [x] T032 [C4] Componente `AgendamentosDoOrcamento` para a tela do orçamento, CA-5 e FR-009, em `vidro-app/src/components/agenda/AgendamentosDoOrcamento.tsx`
+- [x] T033 [C2] Aviso de falta de conexão preservando o digitado, FR-010, em `Agenda.tsx` e `AgendamentoForm.tsx`
 
 ## Fase 5: Verificação e acabamento
 
-- [ ] T034 [P] Conferir Agenda e formulário em 320, 390 e 820 px e desktop, sem rolagem horizontal e com alvos de toque confortáveis, SC-003
+- [x] T034 [P] Conferir Agenda e formulário em 320, 390 e 820 px e desktop, sem rolagem horizontal e com alvos de toque confortáveis, SC-003
 - [ ] T035 Executar o `quickstart.md` completo e medir a abertura da Agenda com 500 compromissos, SC-001, registrando no pull request
-- [ ] T036 Avisar a HU-23 e as HUs de orçamento sobre os componentes `ProximosCompromissos` e `AgendamentosDoOrcamento` (nota no pull request), CA-4 e CA-5
+- [x] T036 Avisar a HU-23 e as HUs de orçamento sobre os componentes `ProximosCompromissos` e `AgendamentosDoOrcamento` (nota no pull request), CA-4 e CA-5
 - [x] T037 Rodar a checagem de tipos (`tsc` sem emissão de arquivos), build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji, sem menção a ferramenta geradora) (feito apenas a parte `mvn test` e o pull request da API)
 
 ## Dependências
