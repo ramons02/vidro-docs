@@ -27,7 +27,7 @@ const OrcRow = ({ o, go }: { o: Orc; go: Ctx["go"] }) => (
 export function Home({ go }: Ctx) {
   return (
     <>
-      <Head t="Olá, Ramon 👋" s="Resumo da Arte Vidros hoje" />
+      <Head t="Olá, Ramon" s="Resumo da Arte Vidros hoje" />
       <div className="kpis">
         <div className="kpi hl"><small>Aprovado no mês</small><b>R$ 38.450</b></div>
         <div className="kpi"><small>Orçamentos abertos</small><b>9</b></div>
