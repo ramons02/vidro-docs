@@ -36,25 +36,25 @@
 
 ### Testes primeiro
 
-- [ ] T016 [P] [C1] Teste do utilitário decimal: aceita vírgula e ponto, recusa negativo e casas a mais, formata 38 como "38,00", FR-005, em `vidro-app/src/tests/decimal.test.ts`
-- [ ] T017 [P] [C1] Teste do formulário: mensagens literais por campo, Salvar desabilitado durante o envio, CA-2, CA-3, FR-003, FR-004 e FR-014, em `vidro-app/src/tests/linhas/FormularioLinha.test.tsx`
-- [ ] T018 [P] [C3] Teste da confirmação de inativar com o texto de FR-009 e reativar, CA-5, em `vidro-app/src/tests/linhas/ConfirmarInativar.test.tsx`
+- [x] T016 [P] [C1] Teste do utilitário decimal: aceita vírgula e ponto, recusa negativo e casas a mais, formata 38 como "38,00", FR-005, em `vidro-app/src/tests/decimal.test.ts`
+- [x] T017 [P] [C1] Teste do formulário: mensagens literais por campo, Salvar desabilitado durante o envio, CA-2, CA-3, FR-003, FR-004 e FR-014, em `vidro-app/src/tests/linhas/FormularioLinha.test.tsx`
+- [x] T018 [P] [C3] Teste da confirmação de inativar com o texto de FR-009 e reativar, CA-5, em `vidro-app/src/tests/linhas/ConfirmarInativar.test.tsx`
 - [ ] T019 [P] [C1] Teste do adaptador offline: com a rede desligada a lista de ativas vem do armazém `linhas` do aparelho e as ações de alterar avisam "Sem conexão. Conecte-se para alterar as linhas.", FR-012, em `vidro-app/src/tests/linhas/cache.test.ts`
-- [ ] T020 [P] [C1] Teste e2e: lista vazia, cadastrar, editar, remover (inativar), mostrar inativas e reativar, CA-1 a CA-5, em `vidro-app/e2e/linhas-aluminio.spec.ts`
+- [x] T020 [P] [C1] Teste e2e: lista vazia, cadastrar, editar, remover (inativar), mostrar inativas e reativar, CA-1 a CA-5, em `vidro-app/e2e/linhas-aluminio.spec.ts`
 
 ### Implementação
 
-- [ ] T021 Utilitário `vidro-app/src/lib/decimal.ts` (ler, validar e formatar valores pt-BR; reaproveitar se já existir pela HU-06) (FR-005)
-- [ ] T022 [P] Tipos e cliente da API em `vidro-app/src/lib/linhas/tipos.ts` e `vidro-app/src/lib/linhas/api.ts` (rotas do contrato)
+- [x] T021 Utilitário `vidro-app/src/lib/decimal.ts` (ler, validar e formatar valores pt-BR; reaproveitar se já existir pela HU-06) (FR-005)
+- [x] T022 [P] Tipos e cliente da API em `vidro-app/src/lib/linhas/tipos.ts` e `vidro-app/src/lib/linhas/api.ts` (rotas do contrato)
 - [ ] T023 Adaptador de leitura offline das linhas ativas sobre o armazém `linhas` do banco `vidro-offline` (HU-22, `vidro-app/src/lib/offline/`), atualizado a cada leitura com conexão, em `vidro-app/src/lib/linhas/cache.ts` (FR-012)
-- [ ] T024 Tela de listagem com "Mostrar inativas", lista vazia e cartões com nome, preço, trespasse e desconto em `vidro-app/src/app/sistema/linhas-aluminio/page.tsx` e `vidro-app/src/components/linhas/ListaLinhas.tsx` (FR-001, CA-1)
-- [ ] T025 Formulário de nova linha e de edição com campos numéricos, teclado decimal e mensagens por campo em `vidro-app/src/components/linhas/FormularioLinha.tsx` (FR-002, FR-003, FR-004, FR-006, FR-013, CA-2, CA-3, CA-4)
-- [ ] T026 Confirmação "Inativar" e ação "Reativar" em `vidro-app/src/components/linhas/ConfirmarInativar.tsx` (FR-008, FR-009, CA-5)
-- [ ] T027 Entrada "Linhas de alumínio" no menu "Mais" em `vidro-app/src/components/AppShell.tsx` e `vidro-app/src/components/Mais.tsx`
+- [x] T024 Tela de listagem com "Mostrar inativas", lista vazia e cartões com nome, preço, trespasse e desconto em `vidro-app/src/app/sistema/linhas-aluminio/page.tsx` e `vidro-app/src/components/linhas/ListaLinhas.tsx` (FR-001, CA-1)
+- [x] T025 Formulário de nova linha e de edição com campos numéricos, teclado decimal e mensagens por campo em `vidro-app/src/components/linhas/FormularioLinha.tsx` (FR-002, FR-003, FR-004, FR-006, FR-013, CA-2, CA-3, CA-4)
+- [x] T026 Confirmação "Inativar" e ação "Reativar" em `vidro-app/src/components/linhas/ConfirmarInativar.tsx` (FR-008, FR-009, CA-5)
+- [x] T027 Entrada "Linhas de alumínio" no menu "Mais" em `vidro-app/src/components/AppShell.tsx` e `vidro-app/src/components/Mais.tsx`
 
 ## Fase 4: Acabamento
 
-- [ ] T028 [P] Conferir a tela em 320, 390 e 820 px e desktop, sem rolagem horizontal e com alvos de toque confortáveis (SC-003, FR-013)
+- [x] T028 [P] Conferir a tela em 320, 390 e 820 px e desktop, sem rolagem horizontal e com alvos de toque confortáveis (SC-003, FR-013)
 - [ ] T029 Executar o roteiro de `quickstart.md`, cronometrar o cadastro de uma linha (SC-001) e registrar no pull request
 - [ ] T030 Rodar `tsc --noEmit`, build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji)
 
