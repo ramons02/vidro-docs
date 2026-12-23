@@ -14,20 +14,20 @@
 
 ### Testes primeiro
 
-- [ ] T004 Criar `vidro-api/src/main/resources/db/migration/V9_1__indice_nome_tipologia.sql` (data-model.md; FR-010)
-- [ ] T005 [P] [C1] Teste de validação: nome vazio, só espaços e acima de 80, folhas fora de 1 a 8, categoria e modelo inválidos, trespasse e desconto negativos e fora da faixa, FR-003, FR-006, FR-010, FR-014, CA-6 e SC-005, em `.../TipologiaValidationTest.java`
-- [ ] T006 [P] [C1] Teste de `POST`: 201 com `propria` verdadeiro; vidro descarta campos de alumínio; alumínio copia trespasse e desconto da linha quando ausentes e assume meia esquadria verdadeira; `propria` enviado no corpo é ignorado, FR-011, FR-012, FR-014 e CA-7, em `.../TipologiaCadastroTest.java`
-- [ ] T007 [P] [C1] Teste de 422: linha inexistente ou inativa ("Escolha uma linha de alumínio ativa.") e nome repetido, inclusive contra a biblioteca; nome de tipologia excluída volta a ficar livre, FR-010, FR-014 e SC-005, em `.../TipologiaRegrasTest.java`
-- [ ] T008 [P] [C3] Teste de `DELETE`: própria responde 200 e fica inativa; biblioteca responde 422; inexistente responde 404; orçamento não é afetado, FR-013 e CA-7, em `.../TipologiaExclusaoTest.java`
-- [ ] T009 [P] Estender `vidro-api/src/test/java/br/com/artevidros/ControllersProtegidosTest.java` e testar 401 sem sessão e 403 com token restrito em `POST` e `DELETE`, FR-017
-- [ ] T010 Atualizar `vidro-api/src/test/java/br/com/artevidros/tipologias/TipologiaSomenteLeituraTest.java` da HU-08: `PUT` segue 405; `DELETE` passa a seguir o contrato desta HU (FR-013)
+- [x] T004 Criar `vidro-api/src/main/resources/db/migration/V9_1__indice_nome_tipologia.sql` (data-model.md; FR-010)
+- [x] T005 [P] [C1] Teste de validação: nome vazio, só espaços e acima de 80, folhas fora de 1 a 8, categoria e modelo inválidos, trespasse e desconto negativos e fora da faixa, FR-003, FR-006, FR-010, FR-014, CA-6 e SC-005, em `.../TipologiaValidationTest.java`
+- [x] T006 [P] [C1] Teste de `POST`: 201 com `propria` verdadeiro; vidro descarta campos de alumínio; alumínio copia trespasse e desconto da linha quando ausentes e assume meia esquadria verdadeira; `propria` enviado no corpo é ignorado, FR-011, FR-012, FR-014 e CA-7, em `.../TipologiaCadastroTest.java`
+- [x] T007 [P] [C1] Teste de 422: linha inexistente ou inativa ("Escolha uma linha de alumínio ativa.") e nome repetido, inclusive contra a biblioteca; nome de tipologia excluída volta a ficar livre, FR-010, FR-014 e SC-005, em `.../TipologiaRegrasTest.java`
+- [x] T008 [P] [C3] Teste de `DELETE`: própria responde 200 e fica inativa; biblioteca responde 422; inexistente responde 404; orçamento não é afetado, FR-013 e CA-7, em `.../TipologiaExclusaoTest.java`
+- [x] T009 [P] Estender `vidro-api/src/test/java/br/com/artevidros/ControllersProtegidosTest.java` e testar 401 sem sessão e 403 com token restrito em `POST` e `DELETE`, FR-017
+- [x] T010 Atualizar `vidro-api/src/test/java/br/com/artevidros/tipologias/TipologiaSomenteLeituraTest.java` da HU-08: `PUT` segue 405; `DELETE` passa a seguir o contrato desta HU (FR-013)
 
 ### Implementação
 
-- [ ] T011 `TipologiaRequest` e `TipologiaValidation` com as mensagens literais do contrato em `vidro-api/src/main/java/br/com/artevidros/business/tipologias/` (FR-003, FR-006, FR-010, FR-014)
-- [ ] T012 `TipologiaService.cadastrar` (grava `propria = true`, copia valores da linha, descarta campos de alumínio em vidro, valida linha ativa e nome único) e método no `TipologiaRepository` em `business/tipologias/` (FR-011, FR-012, FR-014)
-- [ ] T013 `TipologiaService.excluir` (exclusão lógica, só próprias) em `business/tipologias/TipologiaService.java` (FR-013)
-- [ ] T014 `POST` e `DELETE` no `TipologiaController` com envelope `ApiResponse` e `PUT` sem mapeamento (405), em `business/tipologias/TipologiaController.java` (FR-017)
+- [x] T011 `TipologiaRequest` e `TipologiaValidation` com as mensagens literais do contrato em `vidro-api/src/main/java/br/com/artevidros/business/tipologias/` (FR-003, FR-006, FR-010, FR-014)
+- [x] T012 `TipologiaService.cadastrar` (grava `propria = true`, copia valores da linha, descarta campos de alumínio em vidro, valida linha ativa e nome único) e método no `TipologiaRepository` em `business/tipologias/` (FR-011, FR-012, FR-014)
+- [x] T013 `TipologiaService.excluir` (exclusão lógica, só próprias) em `business/tipologias/TipologiaService.java` (FR-013)
+- [x] T014 `POST` e `DELETE` no `TipologiaController` com envelope `ApiResponse` e `PUT` sem mapeamento (405), em `business/tipologias/TipologiaController.java` (FR-017)
 
 **Ponto de verificação**: `mvn test` verde; `curl` de `POST` e `DELETE` conforme o quickstart.
 
