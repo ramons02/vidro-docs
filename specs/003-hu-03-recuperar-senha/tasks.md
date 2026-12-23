@@ -39,20 +39,20 @@
 
 ### Testes primeiro
 
-- [ ] T019 [P] [C1] Teste de `RecuperarSenha.tsx`: e-mail inválido mostra a mensagem sem chamar a API, mensagem única de sucesso, duplo toque, FR-002 e FR-003, CA-1 a CA-3, em `vidro-app/src/tests/RecuperarSenha.test.tsx`
-- [ ] T020 [P] [C1] Teste do aviso "Sem conexão. Conecte-se para recuperar a senha." com e-mail preservado, FR-011, em `vidro-app/src/tests/RecuperarSenha.test.tsx`
-- [ ] T021 [P] [C2] Teste de `RedefinirSenha.tsx`: checklist em tempo real, botão desabilitado, remoção do token da URL, CA-4, FR-004, em `vidro-app/src/tests/RedefinirSenha.test.tsx`
-- [ ] T022 [P] [C3] Teste da tela com link inválido: aviso e acesso ao novo pedido, FR-005, CA-5, em `vidro-app/src/tests/RedefinirSenha.test.tsx`
-- [ ] T023 [P] [C4] Teste de "Voltar para o login", FR-006, CA-6, em `vidro-app/src/tests/RecuperarSenha.test.tsx`
-- [ ] T024 [P] [C1] Teste e2e com Mailpit: pedir, abrir o link, redefinir, entrar, link repetido recusado, CA-1 a CA-6, em `vidro-app/e2e/recuperar-senha.spec.ts`
+- [x] T019 [P] [C1] Teste de `RecuperarSenha.tsx`: e-mail inválido mostra a mensagem sem chamar a API, mensagem única de sucesso, duplo toque, FR-002 e FR-003, CA-1 a CA-3, em `vidro-app/src/tests/RecuperarSenha.test.tsx`
+- [x] T020 [P] [C1] Teste do aviso "Sem conexão. Conecte-se para recuperar a senha." com e-mail preservado, FR-011, em `vidro-app/src/tests/RecuperarSenha.test.tsx`
+- [x] T021 [P] [C2] Teste de `RedefinirSenha.tsx`: checklist em tempo real, botão desabilitado, remoção do token da URL, CA-4, FR-004, em `vidro-app/src/tests/RedefinirSenha.test.tsx`
+- [x] T022 [P] [C3] Teste da tela com link inválido: aviso e acesso ao novo pedido, FR-005, CA-5, em `vidro-app/src/tests/RedefinirSenha.test.tsx`
+- [x] T023 [P] [C4] Teste de "Voltar para o login", FR-006, CA-6, em `vidro-app/src/tests/RecuperarSenha.test.tsx`
+- [x] T024 [P] [C1] Teste e2e com Mailpit: pedir, abrir o link, redefinir, entrar, link repetido recusado, CA-1 a CA-6, em `vidro-app/e2e/recuperar-senha.spec.ts`
 
 ### Implementação
 
-- [ ] T025 [P] Funções `recuperarSenha`, `validarLink` e `redefinirSenha` e mensagens em `vidro-app/src/lib/auth/api.ts` (FR-003, FR-005)
-- [ ] T026 Portar o modo "recuperar" de `vidro-docs/prototipo/components/Login.tsx` para `vidro-app/src/components/RecuperarSenha.tsx` e `vidro-app/src/app/sistema/recuperar-senha/page.tsx`, com "Voltar para o login" (FR-001, FR-002, FR-003, FR-006, CA-1, CA-2, CA-3, CA-6)
-- [ ] T027 Ligar "Esqueci minha senha" do `Login.tsx` à rota `/sistema/recuperar-senha` (FR-001, CA-1) em `vidro-app/src/components/Login.tsx`
-- [ ] T028 `vidro-app/src/components/RedefinirSenha.tsx` e `vidro-app/src/app/sistema/redefinir-senha/page.tsx` com `RegrasSenha.tsx`, Mostrar e Ocultar, `Referrer-Policy: no-referrer` e remoção do token da barra de endereço, mensagem de link inválido e sucesso levando ao login (FR-004, FR-005, FR-007, CA-4, CA-5)
-- [ ] T029 Estado sem conexão e service worker sem cache das respostas de `/api/auth/recuperar-senha` e `/api/auth/redefinir-senha`, em `RecuperarSenha.tsx`, `RedefinirSenha.tsx` e `vidro-app/src/lib/auth/sessao.ts` (FR-011)
+- [x] T025 [P] Funções `recuperarSenha`, `validarLink` e `redefinirSenha` e mensagens em `vidro-app/src/lib/auth/api.ts` (FR-003, FR-005)
+- [x] T026 Portar o modo "recuperar" de `vidro-docs/prototipo/components/Login.tsx` para `vidro-app/src/components/RecuperarSenha.tsx` e `vidro-app/src/app/sistema/recuperar-senha/page.tsx`, com "Voltar para o login" (FR-001, FR-002, FR-003, FR-006, CA-1, CA-2, CA-3, CA-6)
+- [x] T027 Ligar "Esqueci minha senha" do `Login.tsx` à rota `/sistema/recuperar-senha` (FR-001, CA-1) em `vidro-app/src/components/Login.tsx`
+- [x] T028 `vidro-app/src/components/RedefinirSenha.tsx` e `vidro-app/src/app/sistema/redefinir-senha/page.tsx` com `RegrasSenha.tsx`, Mostrar e Ocultar, `Referrer-Policy: no-referrer` e remoção do token da barra de endereço, mensagem de link inválido e sucesso levando ao login (FR-004, FR-005, FR-007, CA-4, CA-5)
+- [x] T029 Estado sem conexão e service worker sem cache das respostas de `/api/auth/recuperar-senha` e `/api/auth/redefinir-senha`, em `RecuperarSenha.tsx`, `RedefinirSenha.tsx` e `vidro-app/src/lib/auth/sessao.ts` (FR-011)
 
 ## Fase 4: Acabamento
 
