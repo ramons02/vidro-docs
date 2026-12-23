@@ -38,27 +38,27 @@
 
 ### Testes primeiro
 
-- [ ] T020 [P] [C1] Teste do componente de lista (risco no texto, contador "X de Y concluídos"), FR-003, em `vidro-app/src/tests/Checklist.test.tsx`
-- [ ] T021 [P] [C3] Teste do botão "Assinar" desabilitado sem desenho ou com etapa pendente e do aviso, FR-006, em `vidro-app/src/tests/GuiaObra.test.tsx`
-- [ ] T022 [P] [C1] Teste do aviso de falta de conexão e da reversão da marca, FR-009, em `vidro-app/src/tests/GuiaObraOffline.test.tsx`
-- [ ] T023 [P] [C3] Teste e2e: marcar etapas, recarregar, assinar e ver somente leitura, CA-1 a CA-5, em `vidro-app/e2e/guia-obra.spec.ts`
+- [x] T020 [P] [C1] Teste do componente de lista (risco no texto, contador "X de Y concluídos"), FR-003, em `vidro-app/src/tests/Checklist.test.tsx`
+- [x] T021 [P] [C3] Teste do botão "Assinar" desabilitado sem desenho ou com etapa pendente e do aviso, FR-006, em `vidro-app/src/tests/GuiaObra.test.tsx`
+- [x] T022 [P] [C1] Teste do aviso de falta de conexão e da reversão da marca, FR-009, em `vidro-app/src/tests/GuiaObraOffline.test.tsx`
+- [x] T023 [P] [C3] Teste e2e: marcar etapas, recarregar, assinar e ver somente leitura, CA-1 a CA-5, em `vidro-app/e2e/guia-obra.spec.ts`
 
 ### Implementação
 
-- [ ] T024 [P] Cliente da API da guia em `vidro-app/src/lib/guiaObra/api.ts`
-- [ ] T025 [C1] `Checklist.tsx` (porte do protótipo `Screens2.tsx`) com caixa de marcar de alvo confortável, texto riscado e contador, CA-2, em `vidro-app/src/components/relatorio/Checklist.tsx`
-- [ ] T026 [C1] Aba "Guia instalador/cliente" com as duas listas e títulos, CA-1, CA-3, CA-4 e FR-011, em `vidro-app/src/components/relatorio/GuiaObra.tsx`
-- [ ] T027 [C3] Área de assinatura final reutilizando o `AssinaturaCampo` da HU-14 (`vidro-app/src/components/proposta/AssinaturaCampo.tsx`, parametrizando rótulo e retorno da imagem se necessário) com rótulo "Assinatura final de entrega (cliente)", confirmação antes de assinar e exibição de "Entregue em", CA-5, FR-006 e FR-007, em `GuiaObra.tsx`
-- [ ] T028 [C1] Marcação com atualização imediata, reversão e aviso "Sem conexão. Conecte-se para marcar etapas.", FR-009, em `GuiaObra.tsx`
-- [ ] T029 [C4] Modo somente leitura após a entrega e estado para orçamento só com vidro, FR-004 e FR-007, em `GuiaObra.tsx`
-- [ ] T030 [C1] Registrar a aba em `abasRelatorio` no lugar de "Disponível em breve." (HU-15), CA-1, em `vidro-app/src/lib/orcamentos/relatorio/abas.ts`
+- [x] T024 [P] Cliente da API da guia em `vidro-app/src/lib/guiaObra/api.ts`
+- [x] T025 [C1] `Checklist.tsx` (porte do protótipo `Screens2.tsx`) com caixa de marcar de alvo confortável, texto riscado e contador, CA-2, em `vidro-app/src/components/relatorio/Checklist.tsx`
+- [x] T026 [C1] Aba "Guia instalador/cliente" com as duas listas e títulos, CA-1, CA-3, CA-4 e FR-011, em `vidro-app/src/components/relatorio/GuiaObra.tsx`
+- [x] T027 [C3] Área de assinatura final reutilizando o `AssinaturaCampo` da HU-14 (`vidro-app/src/components/proposta/AssinaturaCampo.tsx`, parametrizando rótulo e retorno da imagem se necessário) com rótulo "Assinatura final de entrega (cliente)", confirmação antes de assinar e exibição de "Entregue em", CA-5, FR-006 e FR-007, em `GuiaObra.tsx`
+- [x] T028 [C1] Marcação com atualização imediata, reversão e aviso "Sem conexão. Conecte-se para marcar etapas.", FR-009, em `GuiaObra.tsx`
+- [x] T029 [C4] Modo somente leitura após a entrega e estado para orçamento só com vidro, FR-004 e FR-007, em `GuiaObra.tsx`
+- [x] T030 [C1] Registrar a aba em `abasRelatorio` no lugar de "Disponível em breve." (HU-15), CA-1, em `vidro-app/src/lib/orcamentos/relatorio/abas.ts`
 
 ## Fase 5: Verificação e acabamento
 
-- [ ] T031 [P] Conferir a aba e a assinatura em 320, 390 e 820 px e desktop, sem rolagem horizontal e com alvos de toque confortáveis, SC-003
+- [x] T031 [P] Conferir a aba e a assinatura em 320, 390 e 820 px e desktop, sem rolagem horizontal e com alvos de toque confortáveis, SC-003
 - [ ] T032 Executar o `quickstart.md` completo e medir o tempo de marcar etapa, SC-001, registrando no pull request
 - [ ] T033 Avisar a HU-19 e a HU-23 de que `entregas_obra` define "Concluída" e "em andamento" (nota no pull request), FR-008
-- [ ] T034 Rodar a checagem de tipos (`tsc` sem emissão de arquivos), build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji, sem menção a ferramenta geradora)
+- [x] T034 Rodar a checagem de tipos (`tsc` sem emissão de arquivos), build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji, sem menção a ferramenta geradora)
 
 ## Dependências
 
