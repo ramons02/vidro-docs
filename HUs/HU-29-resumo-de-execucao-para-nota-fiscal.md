@@ -31,12 +31,6 @@
 - O CNPJ pode conter letras (formato alfanumérico da Receita Federal); a validação não pode aceitar apenas números.
 - CPF, CNPJ e endereço são dados pessoais: coletar só o necessário e não registrar em log (LGPD, constituição).
 
-## Dados que o sistema ainda não tem
-Esta HU precisa incluir:
-- No cliente (HU-05): CPF ou CNPJ, número, bairro, UF e CEP. Hoje há apenas endereço e cidade.
-- Cadastro dos dados da vidraçaria: nome, CNPJ, endereço e contato.
-- No orçamento: solicitar nota fiscal, data de conclusão, desconto e forma de pagamento.
-
 ## A confirmar com a contadora
 - Se o código 07.06.02 vale quando o material é fornecido pela vidraçaria: a descrição oficial do item 7.06 fala em material fornecido pelo tomador.
 - O que entra como serviço: sugestão de usar o valor da instalação do orçamento, e como materiais os itens.
@@ -49,4 +43,4 @@ Esta HU precisa incluir:
 - Envio automático do PDF à contadora.
 
 ## Dependências
-- HU-05, HU-11, HU-12 e HU-15.
+- HU-05, HU-11, HU-12, HU-15 e HU-30 (dados fiscais que o sistema ainda não tem).
