@@ -6,10 +6,10 @@
 
 ## Fase 1: Regra crítica de cálculo (Cenário 1), testes primeiro
 
-- [ ] T001 [P] [C1] Criar `vidro-api/src/test/resources/calculo/vetores-calculo.json` com os casos C1 a C9 do contrato (entrada, área, área exibida e valor) (FR-003, FR-013, SC-002)
-- [ ] T002 [P] [C1] Teste de `Arredondamento`: 1, 2 e 4 casas em HALF_UP (1,00005 vira 1,0001; 152,0050 vira 152,01; 53,25 vira 53,3), nunca arredondamento bancário, FR-003, em `.../ArredondamentoTest.java`
-- [ ] T003 [P] [C1] Teste de `CalculoVidro` com os vetores: área de 4 casas, valor a partir da área de 4 casas (C3 e C9), limites e quantidade 1 e 999, tipo `BigDecimal`, FR-003, FR-004, FR-013, CA-1 e SC-002, em `.../CalculoVidroTest.java`
-- [ ] T004 [C1] Implementar `Arredondamento`, `CalculoVidro` e `ResultadoVidro` (classes puras, sem Spring, sem `double` nem `float`) em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/calculo/` (FR-003, FR-004)
+- [x] T001 [P] [C1] Criar `vidro-api/src/test/resources/calculo/vetores-calculo.json` com os casos C1 a C9 do contrato (entrada, área, área exibida e valor) (FR-003, FR-013, SC-002)
+- [x] T002 [P] [C1] Teste de `Arredondamento`: 1, 2 e 4 casas em HALF_UP (1,00005 vira 1,0001; 152,0050 vira 152,01; 53,25 vira 53,3), nunca arredondamento bancário, FR-003, em `.../ArredondamentoTest.java`
+- [x] T003 [P] [C1] Teste de `CalculoVidro` com os vetores: área de 4 casas, valor a partir da área de 4 casas (C3 e C9), limites e quantidade 1 e 999, tipo `BigDecimal`, FR-003, FR-004, FR-013, CA-1 e SC-002, em `.../CalculoVidroTest.java`
+- [x] T004 [C1] Implementar `Arredondamento`, `CalculoVidro` e `ResultadoVidro` (classes puras, sem Spring, sem `double` nem `float`) em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/calculo/` (FR-003, FR-004)
 - [ ] T005 [P] [C1] Copiar `vetores-calculo.json` para `vidro-app/src/tests/fixtures/vetores-calculo.json` e criar o teste de igualdade dos dois arquivos em `vidro-app/src/tests/fixtures/vetores.test.ts`, SC-002 e FR-013
 - [ ] T006 [P] [C1] Teste de `calcularVidro` no app com os vetores, `decimal.js`, sem `Number`, FR-003, FR-004, FR-013, CA-1 e SC-002, em `vidro-app/src/tests/calculo.test.ts`
 - [ ] T007 [C1] Implementar `calcularVidro` com `decimal.js` em `vidro-app/src/lib/orcamentos/calculo.ts` (FR-003, FR-004)
