@@ -14,9 +14,9 @@
 - [x] T006 [P] [C2] Teste do erro de altura menor ou igual ao desconto (V7), em `.../calculo/CalculoEsquadriaLimitesTest.java` (FR-011)
 - [x] T007 [P] [C2] Teste de varredura: nenhum valor de trespasse, desconto ou preço fixo no código de produção e uso exclusivo de `BigDecimal`, em `.../calculo/SemParametroFixoTest.java` (FR-008, SC-005)
 - [x] T008 Implementar `ParametrosEsquadria` e `CalculoEsquadria` (classes puras) em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/calculo/` (FR-002 a FR-009)
-- [ ] T009 [P] [C2] Copiar o arquivo para `vidro-app/src/tests/fixtures/vetores-esquadria.json` e criar o teste de igualdade dos dois arquivos em `vidro-app/src/tests/fixtures/vetores-esquadria.test.ts` (SC-001)
-- [ ] T010 [P] [C2] Teste Vitest de `calculoEsquadria` com os mesmos vetores em `vidro-app/src/tests/calculoEsquadria.test.ts` (FR-002 a FR-009, FR-016, SC-001)
-- [ ] T011 [C2] Implementar `vidro-app/src/lib/orcamentos/calculoEsquadria.ts` com `decimal.js`, reutilizando `listaDeCorte` da HU-09 (`vidro-app/src/lib/esquadria/listaCorte.ts`) em vez de reescrever as fórmulas das peças (FR-009)
+- [x] T009 [P] [C2] Copiar o arquivo para `vidro-app/src/tests/fixtures/vetores-esquadria.json` e criar o teste de igualdade dos dois arquivos em `vidro-app/src/tests/fixtures/vetores-esquadria.test.ts` (SC-001)
+- [x] T010 [P] [C2] Teste Vitest de `calculoEsquadria` com os mesmos vetores em `vidro-app/src/tests/calculoEsquadria.test.ts` (FR-002 a FR-009, FR-016, SC-001)
+- [x] T011 [C2] Implementar `vidro-app/src/lib/orcamentos/calculoEsquadria.ts` com `decimal.js`, reutilizando `listaDeCorte` da HU-09 (`vidro-app/src/lib/esquadria/listaCorte.ts`) em vez de reescrever as fórmulas das peças (FR-009)
 
 **Ponto de verificação**: vetores V1 a V8 verdes na API e no app, com resultado idêntico.
 
@@ -48,25 +48,25 @@
 
 ### Testes primeiro
 
-- [ ] T026 [P] [C1] Teste do item: ao escolher "Esquadria de alumínio" aparecem tipologia, linha, cor e vidro, em `vidro-app/src/tests/orcamento/ItemEsquadria.test.tsx` (FR-001, CA-1)
-- [ ] T027 [P] [C2] Teste da `TabelaCorte`: peça, quantidade, medida e ângulo em pílulas, com os valores de V1, em `.../orcamento/TabelaCorte.test.tsx` (FR-002, FR-003, CA-2, CA-3)
-- [ ] T028 [P] [C3] Teste do rodapé do item: metros, linha, cor e valor de V1, em `.../orcamento/ItemEsquadria.test.tsx` (FR-005, FR-006, CA-4, CA-5)
-- [ ] T029 [P] [C4] Teste da troca de linha: recalcula a tabela e o valor, em `.../orcamento/TrocaLinha.test.tsx` (FR-007, CA-6)
-- [ ] T030 [P] [C5] Teste e2e offline: montar a esquadria sem rede com dados guardados e sincronizar, em `vidro-app/e2e/esquadria-offline.spec.ts` (FR-014)
-- [ ] T031 [P] [C3] Teste e2e de cobertura em 320, 390 e 820 px, sem rolagem horizontal, em `vidro-app/e2e/esquadria-layout.spec.ts` (SC-002, SC-003)
+- [x] T026 [P] [C1] Teste do item: ao escolher "Esquadria de alumínio" aparecem tipologia, linha, cor e vidro, em `vidro-app/src/tests/orcamento/ItemEsquadria.test.tsx` (FR-001, CA-1)
+- [x] T027 [P] [C2] Teste da `TabelaCorte`: peça, quantidade, medida e ângulo em pílulas, com os valores de V1, em `.../orcamento/TabelaCorte.test.tsx` (FR-002, FR-003, CA-2, CA-3)
+- [x] T028 [P] [C3] Teste do rodapé do item: metros, linha, cor e valor de V1, em `.../orcamento/ItemEsquadria.test.tsx` (FR-005, FR-006, CA-4, CA-5)
+- [x] T029 [P] [C4] Teste da troca de linha: recalcula a tabela e o valor, em `.../orcamento/TrocaLinha.test.tsx` (FR-007, CA-6)
+- [x] T030 [P] [C5] Teste e2e offline: montar a esquadria sem rede com dados guardados e sincronizar, em `vidro-app/e2e/esquadria-offline.spec.ts` (FR-014)
+- [x] T031 [P] [C3] Teste e2e de cobertura em 320, 390 e 820 px, sem rolagem horizontal, em `vidro-app/e2e/esquadria-layout.spec.ts` (SC-002, SC-003)
 
 ### Implementação
 
 - [ ] T032 [P] [C1] Guardar e ler linhas, tipologias de alumínio, cores e vidros para uso offline em `vidro-app/src/lib/orcamentos/parametros.ts`, integrado ao cache da HU-22 (FR-014)
-- [ ] T033 [C1] `ItemEsquadria` (tipologia, linha, cor, vidro, medidas, mensagens de erro) em `vidro-app/src/components/orcamento/ItemEsquadria.tsx`, portando `Screens.tsx` do protótipo (FR-001, FR-011, FR-012, CA-1)
-- [ ] T034 [C2] `TabelaCorte` com pílulas azul para 45° e verde para 90°, legível em 320 px, em `vidro-app/src/components/orcamento/TabelaCorte.tsx` (FR-002, FR-003, CA-2, CA-3)
-- [ ] T035 [C3] Rodapé do item com "Perfil total", linha, cor e valor do item; resumo do orçamento somando vidro e perfil, em `ItemEsquadria.tsx` e `ResumoOrcamento.tsx` (FR-005, FR-006, SC-002, CA-4, CA-5)
-- [ ] T036 [C4] Troca de linha e de tipologia com recálculo imediato e descarte dos campos ao voltar para vidro, em `ItemEsquadria.tsx` (FR-007, CA-6)
-- [ ] T037 [C5] Gravação do rascunho com o bloco `esquadria` e exibição dos valores do servidor após sincronizar em `vidro-app/src/lib/orcamentos/api.ts` e `local.ts` (FR-014, FR-010)
+- [x] T033 [C1] `ItemEsquadria` (tipologia, linha, cor, vidro, medidas, mensagens de erro) em `vidro-app/src/components/orcamento/ItemEsquadria.tsx`, portando `Screens.tsx` do protótipo (FR-001, FR-011, FR-012, CA-1)
+- [x] T034 [C2] `TabelaCorte` com pílulas azul para 45° e verde para 90°, legível em 320 px, em `vidro-app/src/components/orcamento/TabelaCorte.tsx` (FR-002, FR-003, CA-2, CA-3)
+- [x] T035 [C3] Rodapé do item com "Perfil total", linha, cor e valor do item; resumo do orçamento somando vidro e perfil, em `ItemEsquadria.tsx` e `ResumoOrcamento.tsx` (FR-005, FR-006, SC-002, CA-4, CA-5)
+- [x] T036 [C4] Troca de linha e de tipologia com recálculo imediato e descarte dos campos ao voltar para vidro, em `ItemEsquadria.tsx` (FR-007, CA-6)
+- [x] T037 [C5] Gravação do rascunho com o bloco `esquadria` e exibição dos valores do servidor após sincronizar em `vidro-app/src/lib/orcamentos/api.ts` e `local.ts` (FR-014, FR-010)
 
 ## Fase 4: Acabamento
 
-- [ ] T038 [P] Conferir 320, 390 e 820 px e desktop, sem rolagem horizontal e alvos de toque confortáveis (SC-003)
+- [x] T038 [P] Conferir 320, 390 e 820 px e desktop, sem rolagem horizontal e alvos de toque confortáveis (SC-003)
 - [ ] T039 Executar o roteiro de `quickstart.md`, inclusive offline e a conferência dos valores de V1, e registrar no pull request (SC-001, SC-002, SC-004)
 - [ ] T040 Rodar `tsc --noEmit`, build do app, `mvn test` (vetores verdes) e abrir o pull request para a `dev` (sem emoji)
 
