@@ -6,12 +6,12 @@
 
 ## Fase 1: Cálculo crítico (testes primeiro, Cenários 2 e 3)
 
-- [ ] T001 [P] [C2] Estender (não recriar) o arquivo de vetores `vidro-api/src/test/resources/calculo/vetores-calculo.json` criado pela HU-10, acrescentando os casos de `research.md` D2 (área, valor do item, instalação, total, casos de HALF_UP) (FR-010, SC-002)
-- [ ] T002 [P] [C2] Estender o teste de `Arredondamento` da HU-10 com (4 casas na área, 2 casas HALF_UP, 1,545 vira 1,55) em `vidro-api/src/test/java/br/com/artevidros/orcamentos/calculo/ArredondamentoTest.java` (FR-010)
-- [ ] T003 [P] [C2] Estender o teste de `CalculoVidro` da HU-10 com os vetores: área do item e valor do item, medidas com 1 casa decimal, em `.../calculo/CalculoVidroTest.java` (FR-002, FR-010, CA-2)
-- [ ] T004 [P] [C3] Teste de `CalculoOrcamento`: área total, valor dos itens, instalação percentual e total, com 0%, 15% e 100% de instalação, em `.../calculo/CalculoOrcamentoTest.java` (FR-004, FR-007, FR-010, CA-4)
-- [ ] T005 [P] [C2] Teste que garante `BigDecimal` sem `double` ou `float` nas classes de cálculo (varredura de código por ArchUnit ou teste de reflexão) em `.../calculo/SemPontoFlutuanteTest.java` (FR-010)
-- [ ] T006 Reaproveitar `Arredondamento` e `CalculoVidro` criados pela HU-10 (sem recriar) e implementar `CalculoOrcamento` (classe pura, sem Spring) em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/calculo/` (FR-010)
+- [x] T001 [P] [C2] Estender (não recriar) o arquivo de vetores `vidro-api/src/test/resources/calculo/vetores-calculo.json` criado pela HU-10, acrescentando os casos de `research.md` D2 (área, valor do item, instalação, total, casos de HALF_UP) (FR-010, SC-002)
+- [x] T002 [P] [C2] Estender o teste de `Arredondamento` da HU-10 com (4 casas na área, 2 casas HALF_UP, 1,545 vira 1,55) em `vidro-api/src/test/java/br/com/artevidros/orcamentos/calculo/ArredondamentoTest.java` (FR-010)
+- [x] T003 [P] [C2] Estender o teste de `CalculoVidro` da HU-10 com os vetores: área do item e valor do item, medidas com 1 casa decimal, em `.../calculo/CalculoVidroTest.java` (FR-002, FR-010, CA-2)
+- [x] T004 [P] [C3] Teste de `CalculoOrcamento`: área total, valor dos itens, instalação percentual e total, com 0%, 15% e 100% de instalação, em `.../calculo/CalculoOrcamentoTest.java` (FR-004, FR-007, FR-010, CA-4)
+- [x] T005 [P] [C2] Teste que garante `BigDecimal` sem `double` ou `float` nas classes de cálculo (varredura de código por ArchUnit ou teste de reflexão) em `.../calculo/SemPontoFlutuanteTest.java` (FR-010)
+- [x] T006 Reaproveitar `Arredondamento` e `CalculoVidro` criados pela HU-10 (sem recriar) e implementar `CalculoOrcamento` (classe pura, sem Spring) em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/calculo/` (FR-010)
 - [ ] T007 [P] [C2] Atualizar a cópia de `vetores-calculo.json` em `vidro-app/src/tests/fixtures/vetores-calculo.json` (criada pela HU-10) e manter o teste de igualdade dos dois arquivos em `vidro-app/src/tests/fixtures/vetores.test.ts` (SC-002)
 - [ ] T008 [P] [C2] Teste Vitest do cálculo no app com os mesmos vetores em `vidro-app/src/tests/calculo.test.ts` (FR-004, FR-010, SC-002)
 - [ ] T009 [C2] Estender com `decimal.js` o `calculo.ts` da HU-10 (sem recriar) em `vidro-app/src/lib/orcamentos/calculo.ts` (FR-010, FR-004)
@@ -22,26 +22,26 @@
 
 ### Testes primeiro
 
-- [ ] T010 [P] [C1] Teste de criação do rascunho: status RASCUNHO, um item, erros "Escolha o cliente." e "Informe a descrição da obra.", em `vidro-api/src/test/java/br/com/artevidros/orcamentos/CriarOrcamentoTest.java` (FR-001, CA-1)
-- [ ] T011 [P] [C2] Teste de validação de medidas e quantidade (zero, negativo, acima de 1000, quantidade fora de 1 a 999) em `.../orcamentos/ValidacaoItemTest.java` (FR-002, FR-012, CA-2)
-- [ ] T012 [P] [C2] Teste de itens: sem item é recusado; item removido fica inativo; ao menos um item ativo, em `.../orcamentos/ItensOrcamentoTest.java` (FR-003, CA-3)
-- [ ] T013 [P] [C2] Teste de cliente inativo e de material inativo ou fora de vidro em m², em `.../orcamentos/ReferenciasAtivasTest.java` (FR-013)
-- [ ] T014 [P] [C5] Teste de numeração sequencial (#0001, #0002), sem reaproveitar número, e idempotência por `idLocal`, em `.../orcamentos/NumeracaoIdempotenciaTest.java` (FR-009, FR-006, SC-004)
-- [ ] T015 [P] [C5] Teste de percentual de instalação e validade por orçamento e dos padrões vindos de configuração, em `.../orcamentos/InstalacaoValidadeTest.java` (FR-007, FR-008)
-- [ ] T016 [P] [C4] Teste de salvar rascunho (PUT), incremento de versão, conflito 409 e retorno do orçamento atual, em `.../orcamentos/SalvarRascunhoTest.java` (FR-005, FR-015, CA-5)
-- [ ] T017 [P] [C4] Teste de congelamento: depois de `congelar`, o PUT é recusado e a mudança de preço do material não altera o orçamento, em `.../orcamentos/CongelarPrecoTest.java` (FR-011, SC-005)
-- [ ] T018 [P] [C4] Teste de recálculo no servidor que ignora totais enviados pelo cliente, em `.../orcamentos/RecalculoServidorTest.java` (FR-016)
-- [ ] T019 [P] Teste de segurança e de log: rotas exigem Administrador (inclui `ControllersProtegidosTest`) e nenhum dado pessoal nem valor aparece em log, em `.../orcamentos/SegurancaOrcamentoTest.java` (FR-014)
+- [x] T010 [P] [C1] Teste de criação do rascunho: status RASCUNHO, um item, erros "Escolha o cliente." e "Informe a descrição da obra.", em `vidro-api/src/test/java/br/com/artevidros/orcamentos/CriarOrcamentoTest.java` (FR-001, CA-1)
+- [x] T011 [P] [C2] Teste de validação de medidas e quantidade (zero, negativo, acima de 1000, quantidade fora de 1 a 999) em `.../orcamentos/ValidacaoItemTest.java` (FR-002, FR-012, CA-2)
+- [x] T012 [P] [C2] Teste de itens: sem item é recusado; item removido fica inativo; ao menos um item ativo, em `.../orcamentos/ItensOrcamentoTest.java` (FR-003, CA-3)
+- [x] T013 [P] [C2] Teste de cliente inativo e de material inativo ou fora de vidro em m², em `.../orcamentos/ReferenciasAtivasTest.java` (FR-013)
+- [x] T014 [P] [C5] Teste de numeração sequencial (#0001, #0002), sem reaproveitar número, e idempotência por `idLocal`, em `.../orcamentos/NumeracaoIdempotenciaTest.java` (FR-009, FR-006, SC-004)
+- [x] T015 [P] [C5] Teste de percentual de instalação e validade por orçamento e dos padrões vindos de configuração, em `.../orcamentos/InstalacaoValidadeTest.java` (FR-007, FR-008)
+- [x] T016 [P] [C4] Teste de salvar rascunho (PUT), incremento de versão, conflito 409 e retorno do orçamento atual, em `.../orcamentos/SalvarRascunhoTest.java` (FR-005, FR-015, CA-5)
+- [x] T017 [P] [C4] Teste de congelamento: depois de `congelar`, o PUT é recusado e a mudança de preço do material não altera o orçamento, em `.../orcamentos/CongelarPrecoTest.java` (FR-011, SC-005)
+- [x] T018 [P] [C4] Teste de recálculo no servidor que ignora totais enviados pelo cliente, em `.../orcamentos/RecalculoServidorTest.java` (FR-016)
+- [x] T019 [P] Teste de segurança e de log: rotas exigem Administrador (inclui `ControllersProtegidosTest`) e nenhum dado pessoal nem valor aparece em log, em `.../orcamentos/SegurancaOrcamentoTest.java` (FR-014)
 
 ### Implementação
 
-- [ ] T020 Criar `vidro-api/src/main/resources/db/migration/V11_1__criar_orcamentos.sql` (data-model.md)
-- [ ] T021 Criar `vidro-api/src/main/resources/db/migration/V11_2__criar_orcamento_itens.sql` (data-model.md)
-- [ ] T022 [P] Gerar `OrcamentoModel`, `OrcamentoItemModel`, `OrcamentoDTO`, `OrcamentoRequest`, `OrcamentoMapper` e `OrcamentoRepository` (JdbcTemplate) em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/` (FR-001, FR-002)
-- [ ] T023 `OrcamentoValidation` com as mensagens do contrato (FR-001, FR-002, FR-012, FR-013)
-- [ ] T024 `OrcamentoService`: criar idempotente, salvar com versão, recalcular com preço vigente, gravar snapshot (`vidro_nome`, `vidro_preco_m2`), remover item (lógico) e `congelar` (FR-003, FR-005, FR-006, FR-011, FR-015, FR-016)
-- [ ] T025 Parâmetros `arte-vidros.orcamento.instalacao-padrao-percentual` e `validade-padrao-dias` em `vidro-api/src/main/resources/application.properties` e leitura no serviço (FR-007, FR-008)
-- [ ] T026 `OrcamentoController` com `@PreAuthorize("hasRole('ADMIN')")`, rotas POST, GET por id e PUT, bloqueio das rotas herdadas que inativam ou excluem orçamento (a máquina de estados fica nas HUs 13 e 15), e tratamento 409 e 422 no `GlobalExceptionHandler` (FR-014)
+- [x] T020 Criar `vidro-api/src/main/resources/db/migration/V11_1__criar_orcamentos.sql` (data-model.md)
+- [x] T021 Criar `vidro-api/src/main/resources/db/migration/V11_2__criar_orcamento_itens.sql` (data-model.md)
+- [x] T022 [P] Gerar `OrcamentoModel`, `OrcamentoItemModel`, `OrcamentoDTO`, `OrcamentoRequest`, `OrcamentoMapper` e `OrcamentoRepository` (JdbcTemplate) em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/` (FR-001, FR-002)
+- [x] T023 `OrcamentoValidation` com as mensagens do contrato (FR-001, FR-002, FR-012, FR-013)
+- [x] T024 `OrcamentoService`: criar idempotente, salvar com versão, recalcular com preço vigente, gravar snapshot (`vidro_nome`, `vidro_preco_m2`), remover item (lógico) e `congelar` (FR-003, FR-005, FR-006, FR-011, FR-015, FR-016)
+- [x] T025 Parâmetros `arte-vidros.orcamento.instalacao-padrao-percentual` e `validade-padrao-dias` em `vidro-api/src/main/resources/application.properties` e leitura no serviço (FR-007, FR-008)
+- [x] T026 `OrcamentoController` com `@PreAuthorize("hasRole('ADMIN')")`, rotas POST, GET por id e PUT, bloqueio das rotas herdadas que inativam ou excluem orçamento (a máquina de estados fica nas HUs 13 e 15), e tratamento 409 e 422 no `GlobalExceptionHandler` (FR-014)
 
 **Ponto de verificação**: `mvn test` verde; criar e salvar orçamento por `curl`.
 
@@ -77,8 +77,8 @@
 
 ## Fase: Contratos com outras HUs
 
-- [ ] T046 [P] Teste dos contratos `VinculoClienteVerificador`, `HistoricoClienteFonte` (HU-05) e `VinculoMaterialVerificador` (HU-06): cliente ou material com orçamento responde "em uso", e o histórico do cliente lista os orçamentos, em `vidro-api/src/test/java/br/com/artevidros/orcamentos/VinculosTest.java`
-- [ ] T047 Implementar os três contratos em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/vinculo/` consultando `orcamentos.cliente_id` e `orcamento_itens.material_id`, mantendo as chaves estrangeiras para `clientes` e `materiais` na `V11_1`
+- [x] T046 [P] Teste dos contratos `VinculoClienteVerificador`, `HistoricoClienteFonte` (HU-05) e `VinculoMaterialVerificador` (HU-06): cliente ou material com orçamento responde "em uso", e o histórico do cliente lista os orçamentos, em `vidro-api/src/test/java/br/com/artevidros/orcamentos/VinculosTest.java`
+- [x] T047 Implementar os três contratos em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/vinculo/` consultando `orcamentos.cliente_id` e `orcamento_itens.material_id`, mantendo as chaves estrangeiras para `clientes` e `materiais` na `V11_1`
 - [ ] T048 [P] Ler no endereço de novo orçamento os parâmetros `tipologia` (HU-08/HU-09) e `largura`, `altura`, `quantidade` e `material` (HU-10), pré-preenchendo o item, e aceitar `clienteIdLocal` para cliente criado offline (HU-22, `CRIAR_CLIENTE`) em `vidro-app/src/app/sistema/orcamentos/novo/` e `vidro-app/src/lib/orcamentos/local.ts`
 
 ---
