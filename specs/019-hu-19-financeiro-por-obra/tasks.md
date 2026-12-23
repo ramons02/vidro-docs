@@ -48,26 +48,26 @@
 
 ### Testes primeiro
 
-- [ ] T030 [P] [C3] Teste do formulário de lançamento (valor com vírgula e milhar convertido, validações, botão desabilitado durante o envio), FR-004, em `vidro-app/src/tests/LancamentoForm.test.tsx`
-- [ ] T031 [P] [C1] Teste do formato de moeda e data pt-BR e do prejuízo em vermelho, FR-006 e FR-013, em `vidro-app/src/tests/formato.test.ts`
-- [ ] T032 [P] [C1] Teste do aviso de falta de conexão com o digitado mantido, FR-011, em `vidro-app/src/tests/FinanceiroOffline.test.tsx`
-- [ ] T033 [P] [C1] Teste e2e: resumo, gráfico, lançar, parcelas, receber, editar e excluir, CA-1 a CA-6, em `vidro-app/e2e/financeiro.spec.ts`
+- [x] T030 [P] [C3] Teste do formulário de lançamento (valor com vírgula e milhar convertido, validações, botão desabilitado durante o envio), FR-004, em `vidro-app/src/tests/LancamentoForm.test.tsx`
+- [x] T031 [P] [C1] Teste do formato de moeda e data pt-BR e do prejuízo em vermelho, FR-006 e FR-013, em `vidro-app/src/tests/formato.test.ts`
+- [x] T032 [P] [C1] Teste do aviso de falta de conexão com o digitado mantido, FR-011, em `vidro-app/src/tests/FinanceiroOffline.test.tsx`
+- [x] T033 [P] [C1] Teste e2e: resumo, gráfico, lançar, parcelas, receber, editar e excluir, CA-1 a CA-6, em `vidro-app/e2e/financeiro.spec.ts`
 
 ### Implementação
 
-- [ ] T034 [P] Cliente da API e formatação de moeda e data em `vidro-app/src/lib/financeiro/api.ts` e `formato.ts`
-- [ ] T035 [C1] Tela Financeiro (porte de `prototipo/components/Screens.tsx`, `Financeiro`) com indicadores e seletor de período, CA-1 e FR-001, em `vidro-app/src/components/financeiro/Financeiro.tsx` e `vidro-app/src/app/sistema/financeiro/page.tsx`
-- [ ] T036 [C2] Gráfico de receita dos 6 meses com valor por mês, CA-2, em `vidro-app/src/components/financeiro/GraficoReceita.tsx`
-- [ ] T037 [C4] Lista "Lucro por obra" com prejuízo em vermelho e sinal, CA-4, em `Financeiro.tsx`
-- [ ] T038 [C5] Lista "Saldo pendente das obras" com vencimento, destaque de vencido e situação da obra, CA-5 e FR-010, em `Financeiro.tsx`
-- [ ] T039 [C3] Formulário de receita e despesa (obra, tipo, data, valor, descrição), CA-3, em `vidro-app/src/components/financeiro/LancamentoForm.tsx`
-- [ ] T040 [C5] "Gerar parcelas" e "Receber", FR-008, em `vidro-app/src/components/financeiro/ParcelasForm.tsx`
-- [ ] T041 [C6] Editar e excluir lançamento com confirmação e recálculo, CA-6, em `Financeiro.tsx` e `LancamentoForm.tsx`
-- [ ] T042 [C1] Aviso de falta de conexão preservando o digitado, FR-011, em `Financeiro.tsx` e `LancamentoForm.tsx`
+- [x] T034 [P] Cliente da API e formatação de moeda e data em `vidro-app/src/lib/financeiro/api.ts` e `formato.ts`
+- [x] T035 [C1] Tela Financeiro (porte de `prototipo/components/Screens.tsx`, `Financeiro`) com indicadores e seletor de período, CA-1 e FR-001, em `vidro-app/src/components/financeiro/Financeiro.tsx` e `vidro-app/src/app/sistema/financeiro/page.tsx`
+- [x] T036 [C2] Gráfico de receita dos 6 meses com valor por mês, CA-2, em `vidro-app/src/components/financeiro/GraficoReceita.tsx`
+- [x] T037 [C4] Lista "Lucro por obra" com prejuízo em vermelho e sinal, CA-4, em `Financeiro.tsx`
+- [x] T038 [C5] Lista "Saldo pendente das obras" com vencimento, destaque de vencido e situação da obra, CA-5 e FR-010, em `Financeiro.tsx`
+- [x] T039 [C3] Formulário de receita e despesa (obra, tipo, data, valor, descrição), CA-3, em `vidro-app/src/components/financeiro/LancamentoForm.tsx`
+- [x] T040 [C5] "Gerar parcelas" e "Receber", FR-008, em `vidro-app/src/components/financeiro/ParcelasForm.tsx`
+- [x] T041 [C6] Editar e excluir lançamento com confirmação e recálculo, CA-6, em `Financeiro.tsx` e `LancamentoForm.tsx`
+- [x] T042 [C1] Aviso de falta de conexão preservando o digitado, FR-011, em `Financeiro.tsx` e `LancamentoForm.tsx`
 
 ## Fase 5: Verificação e acabamento
 
-- [ ] T043 [P] Conferir tela, gráfico e formulários em 320, 390 e 820 px e desktop, sem rolagem horizontal, SC-003
+- [x] T043 [P] Conferir tela, gráfico e formulários em 320, 390 e 820 px e desktop, sem rolagem horizontal, SC-003
 - [ ] T044 Executar o `quickstart.md` completo e medir a abertura da tela com 2.000 lançamentos, SC-001, registrando no pull request
 - [ ] T045 Rodar a checagem de tipos (`tsc` sem emissão de arquivos), build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji, sem menção a ferramenta geradora)
 
