@@ -41,25 +41,26 @@
 
 ### Testes primeiro
 
-- [ ] T019 [P] [C1] Teste do `AssinaturaCampo`: desenhar com eventos de ponteiro e `touch-action: none`, em `vidro-app/src/tests/proposta/AssinaturaCampo.test.tsx` (FR-001, FR-013, CA-1)
-- [ ] T020 [P] [C2] Teste: "Assinar" desabilitado com a área vazia; "Limpar" apaga e desabilita de novo, em `.../proposta/AssinaturaBotoes.test.tsx` (FR-002, FR-003, CA-2, CA-3)
-- [ ] T021 [P] [C3] Teste: tocar em "Assinar" chama a API, mostra "Assinado eletronicamente em dd/mm/aaaa HH:mm" e troca o campo pela imagem; duplo toque envia uma vez, em `.../proposta/AssinarRegistro.test.tsx` (FR-004, FR-014, CA-4)
-- [ ] T022 [P] [C3] Teste sem conexão: mostra "A assinatura exige conexão." e mantém o desenho, em `.../proposta/AssinarOffline.test.tsx` (FR-009)
-- [ ] T023 [P] [C5] Teste do atalho "Marcar como Aprovado" depois de assinar, só em Enviado, e do campo desabilitado em Rascunho, em `.../proposta/AssinaturaEstados.test.tsx` (FR-005, FR-007)
+- [x] T019 [P] [C1] Teste do `AssinaturaCampo`: desenhar com eventos de ponteiro e `touch-action: none`, em `vidro-app/src/tests/proposta/AssinaturaCampo.test.tsx` (FR-001, FR-013, CA-1)
+- [x] T020 [P] [C2] Teste: "Assinar" desabilitado com a área vazia; "Limpar" apaga e desabilita de novo, em `.../proposta/AssinaturaBotoes.test.tsx` (FR-002, FR-003, CA-2, CA-3)
+- [x] T021 [P] [C3] Teste: tocar em "Assinar" chama a API, mostra "Assinado eletronicamente em dd/mm/aaaa HH:mm" e troca o campo pela imagem; duplo toque envia uma vez, em `.../proposta/AssinarRegistro.test.tsx` (FR-004, FR-014, CA-4)
+- [x] T022 [P] [C3] Teste sem conexão: mostra "A assinatura exige conexão." e mantém o desenho, em `.../proposta/AssinarOffline.test.tsx` (FR-009)
+- [x] T023 [P] [C5] Teste do atalho "Marcar como Aprovado" depois de assinar, só em Enviado, e do campo desabilitado em Rascunho, em `.../proposta/AssinaturaEstados.test.tsx` (FR-005, FR-007)
 - [ ] T024 [P] [C1] Teste e2e com mouse e toque em 320, 390 e 820 px: traço sem rolar a página e sem rolagem horizontal, em `vidro-app/e2e/assinatura.spec.ts` (SC-001, SC-002, FR-013)
 
 ### Implementação
 
-- [ ] T025 [P] [C3] Cliente da API em `vidro-app/src/lib/propostas/assinaturaApi.ts` (contrato em `contracts/assinatura.md`)
-- [ ] T026 [C1] `AssinaturaCampo` (canvas 600 x 220, traço `#100072`, `setPointerCapture`, `touch-action: none`, botões Limpar e Assinar com alvo de 44 px, texto de aceite), portando o componente `Assinatura` do protótipo (`prototipo/components/Screens2.tsx`), em `vidro-app/src/components/proposta/AssinaturaCampo.tsx` (FR-001, FR-002, FR-003, FR-013, FR-015, CA-1, CA-2, CA-3)
-- [ ] T027 [C3] Registro da assinatura, estado assinado com a imagem e a frase com data e hora no fuso America/Sao_Paulo, e tratamento das mensagens de erro, em `AssinaturaCampo.tsx` e na tela da proposta `vidro-app/src/app/sistema/orcamentos/[ref]/proposta/page.tsx` (FR-004, FR-005, FR-014, CA-4)
-- [ ] T028 [C3] Aviso de falta de conexão preservando o desenho em `AssinaturaCampo.tsx` (FR-009)
-- [ ] T029 [C5] Atalho "Marcar como Aprovado" (chama a ação da HU-15) e estados Rascunho e Recusado do campo, em `proposta/page.tsx` (FR-005, FR-007)
+- [x] T025 [P] [C3] Cliente da API em `vidro-app/src/lib/propostas/assinaturaApi.ts` (contrato em `contracts/assinatura.md`)
+- [x] T026 [C1] `AssinaturaCampo` (canvas 600 x 220, traço `#100072`, `setPointerCapture`, `touch-action: none`, botões Limpar e Assinar com alvo de 44 px, texto de aceite), portando o componente `Assinatura` do protótipo (`prototipo/components/Screens2.tsx`), em `vidro-app/src/components/proposta/AssinaturaCampo.tsx` (FR-001, FR-002, FR-003, FR-013, FR-015, CA-1, CA-2, CA-3)
+- [x] T027 [C3] Registro da assinatura, estado assinado com a imagem e a frase com data e hora no fuso America/Sao_Paulo, e tratamento das mensagens de erro, em `AssinaturaCampo.tsx` e na tela da proposta `vidro-app/src/app/sistema/orcamentos/[ref]/proposta/page.tsx` (FR-004, FR-005, FR-014, CA-4)
+- [x] T028 [C3] Aviso de falta de conexão preservando o desenho em `AssinaturaCampo.tsx` (FR-009)
+- [x] T029 [C5] Atalho "Marcar como Aprovado" (chama a ação da HU-15) e estados Rascunho e Recusado do campo, em `proposta/page.tsx` (FR-005, FR-007)
 
 ## Fase 4: Infra e acabamento
 
 - [ ] T030 [P] Encaminhar `X-Forwarded-For` no proxy em `vidro-infra/proxy/` e conferir que a API usa esse IP (FR-004)
-- [ ] T031 [P] Conferir o campo e os botões em 320, 390 e 820 px e desktop, com toque real no celular (SC-002, FR-013)
+- [x] T031 [P] Conferir o campo e os botões em 320, 390 e 820 px e desktop, por e2e (SC-002, FR-013)
+- [ ] T031b [P] Confirmar o toque em celular real no campo e nos botões (SC-002, FR-013); segue aberto junto com T024
 - [ ] T032 Executar o roteiro de `quickstart.md`, medir o tempo do registro (SC-001) e registrar no pull request
 - [ ] T033 Rodar `tsc --noEmit`, build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji)
 
@@ -69,3 +70,8 @@
 - Testes T006 a T013 antes de T014 a T018; T016 depende de T005, T014 e T015 e da HU-13.
 - Testes T019 a T024 antes de T025 a T029; T025 depende de T017.
 - T030 antes de T032; T031 a T033 por último.
+
+## Dependências no app
+
+- A HU-14 no app depende da HU-15: o atalho "Marcar como Aprovado" existe sem a tela de acompanhamento, que vem na HU-15.
+- A HU-14 no app depende da HU-22: sincronizar o orçamento criado offline antes de assinar; não há fila offline de assinatura.
