@@ -55,12 +55,12 @@ vidro-app  (PWA responsivo: celular + tablet + web)  ──HTTPS/JSON──►  
                                                                          │
                                                                          ├─► Armazenamento de arquivos (PDFs, fotos)
                                                                          └─► Integrações (WhatsApp link/API)
-vidro-infra: Docker Compose + Caddy (HTTPS) + backups
+vidro-infra: Docker Compose + Caddy (HTTPS), sem backups
 ```
 
-- **vidro-app**: PWA (instalável, funciona com cache/offline para medição em obra). Sugestão: React + Vite + TypeScript. Layout adaptativo: celular = barra inferior; tablet = menu lateral + 2 colunas (como no protótipo).
-- **vidro-api**: REST + JWT, **empresa única** (sem multiempresa). Stack a definir — sugestão: Spring Boot + PostgreSQL (alinhado ao seu padrão em Java) ou Node/NestJS.
-- **vidro-infra**: Docker Compose (api, app, postgres, caddy), `.env` por ambiente, rotina de backup.
+- **vidro-app**: PWA (instalável, funciona com cache/offline para medição em obra). **Next.js + TypeScript** (decidido). Layout adaptativo: celular = barra inferior; tablet = menu lateral + 2 colunas (como no protótipo).
+- **vidro-api**: REST + JWT, **empresa única** (sem multiempresa). **Java 25 + Spring Boot + PostgreSQL** (decidido).
+- **vidro-infra**: Docker Compose (api, app, postgres, caddy), `.env` por ambiente. **Sem rotina de backup** (decisão dos donos).
 
 ## 4. Modelo de dados (rascunho)
 
@@ -92,5 +92,4 @@ Protótipo em **Next.js** em `vidro-docs/prototipo` (`npm run dev`): `/` é o si
 
 ## 7. Decisões em aberto
 
-- Stack da API (Java/Spring vs Node).
 - Dados de contato do site (WhatsApp, telefone, endereço, redes sociais) e textos reais dos serviços.

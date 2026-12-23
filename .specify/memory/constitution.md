@@ -38,8 +38,8 @@ vidro `#27B4D8`. Textos NÃO DEVEM sugerir que o sistema é um produto para outr
 lista de corte e encaixe em barras de 6 m são regra de negócio crítica. Essas regras DEVEM ser
 escritas primeiro como testes automatizados (teste falhando, depois implementação) e DEVEM ser
 parametrizadas por linha de perfil e por tipologia, nunca fixas no código. Valores monetários
-DEVEM usar tipo decimal exato (nunca ponto flutuante binário) com arredondamento definido na
-especificação. Mudar fórmula ou parâmetro exige atualizar os testes na mesma entrega.
+DEVEM usar tipo decimal exato (`BigDecimal` na API; nunca `double` ou `float`) com
+arredondamento definido na especificação. Mudar fórmula ou parâmetro exige atualizar os testes na mesma entrega.
 *Racional:* um erro de medida vira vidro ou perfil cortado errado e prejuízo direto.
 
 ### V. Segurança e privacidade
@@ -63,13 +63,16 @@ ser perguntada aos donos, com recomendação, em vez de assumida.
 
 ## Tecnologia e Restrições
 
-- **vidro-app**: TypeScript em modo estrito; aplicação responsiva e instalável (PWA). O
-  protótipo atual usa Next.js (App Router) e fica em `vidro-docs/prototipo` até virar o app.
-- **vidro-api**: API REST com autenticação por JWT e PostgreSQL, empresa única.
-  TODO(STACK_API): decidir entre Spring Boot e Node/NestJS na primeira especificação da API.
+- **vidro-app**: Next.js (App Router) com TypeScript em modo estrito; aplicação responsiva e
+  instalável (PWA). O protótipo atual fica em `vidro-docs/prototipo` até virar o app.
+- **vidro-api**: Java 25 com Spring Boot, API REST com autenticação por JWT e PostgreSQL,
+  empresa única. Nenhuma outra linguagem ou banco de dados DEVE ser usado no back-end sem
+  emenda a esta constituição.
 - **vidro-infra**: Docker Compose (api, app, banco e proxy HTTPS) com variáveis em `.env` por
   ambiente, fora do git.
-  TODO(BACKUP): definir política de backup do banco e dos arquivos gerados (PDF, fotos).
+- **Backup**: decisão dos donos de NÃO manter rotina de backup. A perda do banco ou dos
+  arquivos gerados é risco aceito por eles. Nenhuma funcionalidade DEVE depender de dados
+  recuperáveis por backup, e a documentação não DEVE prometer recuperação de dados.
 - Integrações previstas: link/API de WhatsApp. Não estão no escopo: emissão de nota fiscal e
   anúncio para clientes finais.
 - Dimensionamento: poucos usuários simultâneos; NÃO complicar a arquitetura por escala.
@@ -100,4 +103,4 @@ esclarecimentos e correções de redação. Toda revisão de pull request DEVE v
 conformidade com estes princípios, e complexidade extra DEVE ser justificada na especificação.
 O guia de uso diário é o `ESBOCO.md` em `vidro-docs`.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23
+**Version**: 1.1.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23
