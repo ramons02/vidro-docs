@@ -38,27 +38,27 @@
 
 ### Testes primeiro
 
-- [ ] T018 [P] [C2] Teste de `politicaSenha.ts` (cada regra reprova e libera o botão), FR-002 e FR-003, CA-2 e CA-3, em `vidro-app/src/tests/politicaSenha.test.ts`
-- [ ] T019 [P] [C2] Teste de `TrocarSenha.tsx`: checklist em tempo real, botão desabilitado, resposta em menos de 100 ms, FR-003 e SC-001, em `vidro-app/src/tests/TrocarSenha.test.tsx`
-- [ ] T020 [P] [C4] Teste de Mostrar e Ocultar nos dois campos, FR-007, CA-7, em `vidro-app/src/tests/TrocarSenha.test.tsx`
-- [ ] T021 [P] [C1] Teste de guarda de rota: sessão restrita é redirecionada à troca; conta já trocada vai ao Início, FR-001, CA-1, em `vidro-app/src/tests/guardaDeRota.test.tsx`
-- [ ] T022 [P] [C1] Teste de duplo toque e de aviso "Sem conexão. Conecte-se para salvar a senha." com campos preservados, FR-011, em `vidro-app/src/tests/TrocarSenha.test.tsx`
-- [ ] T023 [P] [C1] Teste e2e: provisória, troca com sucesso, provisória recusada depois, cancelar e sair, vencida, CA-1 a CA-7, em `vidro-app/e2e/trocar-senha.spec.ts`
+- [x] T018 [P] [C2] Teste de `politicaSenha.ts` (cada regra reprova e libera o botão), FR-002 e FR-003, CA-2 e CA-3, em `vidro-app/src/tests/politicaSenha.test.ts`
+- [x] T019 [P] [C2] Teste de `TrocarSenha.tsx`: checklist em tempo real, botão desabilitado, resposta em menos de 100 ms, FR-003 e SC-001, em `vidro-app/src/tests/TrocarSenha.test.tsx`
+- [x] T020 [P] [C4] Teste de Mostrar e Ocultar nos dois campos, FR-007, CA-7, em `vidro-app/src/tests/TrocarSenha.test.tsx`
+- [x] T021 [P] [C1] Teste de guarda de rota: sessão restrita é redirecionada à troca; conta já trocada vai ao Início, FR-001, CA-1, em `vidro-app/src/tests/guardaDeRota.test.tsx`
+- [x] T022 [P] [C1] Teste de duplo toque e de aviso "Sem conexão. Conecte-se para salvar a senha." com campos preservados, FR-011, em `vidro-app/src/tests/TrocarSenha.test.tsx`
+- [x] T023 [P] [C1] Teste e2e: provisória, troca com sucesso, provisória recusada depois, cancelar e sair, vencida, CA-1 a CA-7, em `vidro-app/e2e/trocar-senha.spec.ts`
 
 ### Implementação
 
-- [ ] T024 [P] `vidro-app/src/lib/auth/politicaSenha.ts` com as quatro regras e o limite de 128 (FR-002)
-- [ ] T025 [P] `vidro-app/src/components/RegrasSenha.tsx`, checklist reutilizável (a HU-03 usa o mesmo), com marca de cumprida e pendente, FR-003, CA-3
-- [ ] T026 Portar `vidro-docs/prototipo/components/TrocarSenha.tsx` para `vidro-app/src/components/TrocarSenha.tsx` (campos, Mostrar e Ocultar, "Salvar e entrar", "Cancelar e sair"), FR-002, FR-006, FR-007, CA-2, CA-6 e CA-7
-- [ ] T027 Rota `vidro-app/src/app/sistema/trocar-senha/page.tsx` e `trocarSenha` em `vidro-app/src/lib/auth/api.ts`, mostrando "Senha alterada com sucesso" no Início, FR-004, CA-4
-- [ ] T028 Guarda de rota em `vidro-app/src/app/sistema/layout.tsx`: sessão restrita só vê a troca; sessão completa não vê a troca, FR-001, CA-1
-- [ ] T029 Substituir a sessão pelo `LoginDTO` da troca e limpar da memória a provisória em `vidro-app/src/lib/auth/sessao.ts` (FR-004, FR-005)
-- [ ] T030 "Cancelar e sair" chama `/api/auth/sair`, limpa a sessão e volta ao login (FR-006, CA-6) em `TrocarSenha.tsx`
-- [ ] T031 Estado sem conexão: aviso, campos preservados e service worker sem cache das respostas de `/api/auth/trocar-senha`, FR-011, em `TrocarSenha.tsx` e `vidro-app/src/lib/auth/sessao.ts`
+- [x] T024 [P] `vidro-app/src/lib/auth/politicaSenha.ts` com as quatro regras e o limite de 128 (FR-002)
+- [x] T025 [P] `vidro-app/src/components/RegrasSenha.tsx`, checklist reutilizável (a HU-03 usa o mesmo), com marca de cumprida e pendente, FR-003, CA-3
+- [x] T026 Portar `vidro-docs/prototipo/components/TrocarSenha.tsx` para `vidro-app/src/components/TrocarSenha.tsx` (campos, Mostrar e Ocultar, "Salvar e entrar", "Cancelar e sair"), FR-002, FR-006, FR-007, CA-2, CA-6 e CA-7
+- [x] T027 Rota `vidro-app/src/app/sistema/trocar-senha/page.tsx` e `trocarSenha` em `vidro-app/src/lib/auth/api.ts`, mostrando "Senha alterada com sucesso" no Início, FR-004, CA-4
+- [x] T028 Guarda de rota em `vidro-app/src/app/sistema/layout.tsx`: sessão restrita só vê a troca; sessão completa não vê a troca, FR-001, CA-1
+- [x] T029 Substituir a sessão pelo `LoginDTO` da troca e limpar da memória a provisória em `vidro-app/src/lib/auth/sessao.ts` (FR-004, FR-005)
+- [x] T030 "Cancelar e sair" chama `/api/auth/sair`, limpa a sessão e volta ao login (FR-006, CA-6) em `TrocarSenha.tsx`
+- [x] T031 Estado sem conexão: aviso, campos preservados e service worker sem cache das respostas de `/api/auth/trocar-senha`, FR-011, em `TrocarSenha.tsx` e `vidro-app/src/lib/auth/sessao.ts`
 
 ## Fase 4: Acabamento
 
-- [ ] T032 [P] Conferir a tela de troca em 320, 390 e 820 px e desktop, sem rolagem horizontal (SC-003)
+- [x] T032 [P] Conferir a tela de troca em 320, 390 e 820 px e desktop, sem rolagem horizontal (SC-003)
 - [ ] T033 Executar o roteiro de `quickstart.md` completo e registrar o resultado no pull request (SC-001 a SC-005)
 - [ ] T034 Rodar `tsc --noEmit`, build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji)
 
