@@ -8,24 +8,24 @@
 
 ### Testes primeiro
 
-- [ ] T001 [P] [C1] Teste da lista: ordenação por número decrescente, campos do `OrcamentoResumoDTO`, `assinado`, em `vidro-api/src/test/java/br/com/artevidros/orcamentos/ListarOrcamentosTest.java` (FR-001, CA-1)
-- [ ] T002 [P] [C2] Teste do filtro por status e do status inválido (400), em `.../orcamentos/FiltroStatusTest.java` (FR-002, CA-2)
-- [ ] T003 [P] [C2] Teste da busca: "maria", "María", "148", "0148", "#0148", termos com `%` e `_` escapados e tentativa de injeção de SQL (Testcontainers), em `.../orcamentos/BuscaOrcamentosTest.java` (FR-003, SC-006, CA-3)
-- [ ] T004 [P] [C1] Teste da paginação: padrão 20, máximo 100, total e lista vazia, em `.../orcamentos/PaginacaoOrcamentosTest.java` (FR-014)
-- [ ] T005 [P] [C4] Teste da matriz de estados: Enviado para Aprovado e Recusado, e todas as demais transições respondem 409, em `.../orcamentos/MatrizEstadosTest.java` (FR-005, FR-006, SC-004, CA-5)
-- [ ] T006 [P] [C4] Teste do registro da decisão: `decidido_em` e `decidido_por` preenchidos, e a restrição do banco, em `.../orcamentos/RegistroDecisaoTest.java` (FR-005, SC-005, CA-5)
-- [ ] T007 [P] [C4] Teste de idempotência: repetir a mesma decisão devolve 200 sem mudar data nem usuário, e decisão oposta devolve 409, em `.../orcamentos/DecisaoIdempotenteTest.java` (FR-015)
-- [ ] T008 [P] [C4] Teste de Recusar com orçamento assinado: 409 "Orçamento assinado não pode ser recusado.", e Aprovar assinado permitido, em `.../orcamentos/RecusarAssinadoTest.java` (FR-009)
-- [ ] T009 [P] Teste de que as rotas herdadas (`toggle-status`, exclusão e listagem genérica) respondem 404 ou 405 no controlador de orçamentos, em `.../orcamentos/RotasHerdadasBloqueadasTest.java` (FR-010)
-- [ ] T010 [P] Teste de segurança e log: Administrador obrigatório (inclui `ControllersProtegidosTest`) e nenhum nome de cliente nem valor em log, em `.../orcamentos/SegurancaAcompanhamentoTest.java` (FR-011)
+- [x] T001 [P] [C1] Teste da lista: ordenação por número decrescente, campos do `OrcamentoResumoDTO`, `assinado`, em `vidro-api/src/test/java/br/com/artevidros/orcamentos/ListarOrcamentosTest.java` (FR-001, CA-1)
+- [x] T002 [P] [C2] Teste do filtro por status e do status inválido (400), em `.../orcamentos/FiltroStatusTest.java` (FR-002, CA-2)
+- [x] T003 [P] [C2] Teste da busca: "maria", "María", "148", "0148", "#0148", termos com `%` e `_` escapados e tentativa de injeção de SQL (Testcontainers), em `.../orcamentos/BuscaOrcamentosTest.java` (FR-003, SC-006, CA-3)
+- [x] T004 [P] [C1] Teste da paginação: padrão 20, máximo 100, total e lista vazia, em `.../orcamentos/PaginacaoOrcamentosTest.java` (FR-014)
+- [x] T005 [P] [C4] Teste da matriz de estados: Enviado para Aprovado e Recusado, e todas as demais transições respondem 409, em `.../orcamentos/MatrizEstadosTest.java` (FR-005, FR-006, SC-004, CA-5)
+- [x] T006 [P] [C4] Teste do registro da decisão: `decidido_em` e `decidido_por` preenchidos, e a restrição do banco, em `.../orcamentos/RegistroDecisaoTest.java` (FR-005, SC-005, CA-5)
+- [x] T007 [P] [C4] Teste de idempotência: repetir a mesma decisão devolve 200 sem mudar data nem usuário, e decisão oposta devolve 409, em `.../orcamentos/DecisaoIdempotenteTest.java` (FR-015)
+- [x] T008 [P] [C4] Teste de Recusar com orçamento assinado: 409 "Orçamento assinado não pode ser recusado.", e Aprovar assinado permitido, em `.../orcamentos/RecusarAssinadoTest.java` (FR-009)
+- [x] T009 [P] Teste de que as rotas herdadas (`toggle-status`, exclusão e listagem genérica) respondem 404 ou 405 no controlador de orçamentos, em `.../orcamentos/RotasHerdadasBloqueadasTest.java` (FR-010)
+- [x] T010 [P] Teste de segurança e log: Administrador obrigatório (inclui `ControllersProtegidosTest`) e nenhum nome de cliente nem valor em log, em `.../orcamentos/SegurancaAcompanhamentoTest.java` (FR-011)
 
 ### Implementação
 
-- [ ] T011 Criar `vidro-api/src/main/resources/db/migration/V15_1__acrescentar_decisao_ao_orcamento.sql` (data-model.md)
-- [ ] T012 [P] `OrcamentoResumoDTO` e `OrcamentoListagemRepository` (JdbcTemplate, parâmetros ligados, busca por `clientes.nome_busca`) em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/` (FR-001, FR-002, FR-003, FR-014)
-- [ ] T013 `DecisaoService` (aprovar e recusar, idempotente, usuário da sessão, regra do assinado) em `.../orcamentos/DecisaoService.java` (FR-005, FR-009, FR-015)
-- [ ] T014 Acrescentar ao `OrcamentoController` as rotas `GET /api/orcamentos`, `POST /{id}/aprovar` e `POST /{id}/recusar`, e bloquear as rotas herdadas (`toggle-status`, exclusão, listagem genérica) em `.../orcamentos/OrcamentoController.java` (FR-010, FR-011)
-- [ ] T015 Tratar o 409 de estado inválido no `GlobalExceptionHandler` com as mensagens do contrato em `vidro-api/src/main/java/br/com/artevidros/core/` (FR-005, FR-009)
+- [x] T011 Criar `vidro-api/src/main/resources/db/migration/V15_1__acrescentar_decisao_ao_orcamento.sql` (data-model.md)
+- [x] T012 [P] `OrcamentoResumoDTO` e `OrcamentoListagemRepository` (JdbcTemplate, parâmetros ligados, busca por `clientes.nome_busca`) em `vidro-api/src/main/java/br/com/artevidros/business/orcamentos/` (FR-001, FR-002, FR-003, FR-014)
+- [x] T013 `DecisaoService` (aprovar e recusar, idempotente, usuário da sessão, regra do assinado) em `.../orcamentos/DecisaoService.java` (FR-005, FR-009, FR-015)
+- [x] T014 Acrescentar ao `OrcamentoController` as rotas `GET /api/orcamentos`, `POST /{id}/aprovar` e `POST /{id}/recusar`, e bloquear as rotas herdadas (`toggle-status`, exclusão, listagem genérica) em `.../orcamentos/OrcamentoController.java` (FR-010, FR-011)
+- [x] T015 Tratar o 409 de estado inválido com as mensagens do contrato, via `HttpException` já tratada pelo `GlobalExceptionHandler`, sem alterar `core/` (FR-005, FR-009)
 
 **Ponto de verificação**: `mvn test` verde; lista, aprovar e recusar funcionam por `curl`.
 
