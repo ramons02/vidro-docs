@@ -5,7 +5,7 @@ Serve para conferir a HU depois de implementada.
 ## Preparar
 
 1. Subir o banco e a API: `docker compose up -d banco api` em `vidro-infra` (variáveis em `.env` local, fora do git).
-2. Criar o administrador de teste com o script de carga inicial (senha definitiva de teste, `senha_provisoria = false`) e um segundo com senha provisória.
+2. Iniciar a API com `ADMIN_INICIAL_SENHA` definida (valor fictício de teste): ela cria o administrador padrão `admin@artevidros.com` com senha provisória. Para o administrador de teste com senha definitiva, ajustar `senha_provisoria = false` no banco local e criar um segundo usuário com senha provisória. Na implantação real, os donos criam os seus logins pela tela de usuários (HU-04) e, depois que os donos criarem os seus logins, desativem o `admin@artevidros.com` na tela de usuários, porque o e-mail é previsível.
 3. Subir o app: `npm run dev` em `vidro-app` (proxy de `/api` para a API).
 
 ## Conferir pela interface (320, 390 e 820 px)
