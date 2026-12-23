@@ -8,26 +8,26 @@
 
 ### Testes primeiro
 
-- [ ] T001 [P] [C2] Teste unitário de `GeradorSenhaProvisoria` (10 caracteres, alfabeto sem ambíguos, ao menos 1 letra e 1 número, sem repetição previsível em 1000 gerações), FR-004 e FR-006, CA-4, em `vidro-api/src/test/java/br/com/artevidros/usuarios/GeradorSenhaProvisoriaTest.java`
-- [ ] T002 [P] [C1] Teste de listagem: campos, ordem (próprio primeiro), situação calculada, `provisoriaVencida`, ausência de hash, FR-001 e FR-013, CA-1, em `.../usuarios/ListarUsuariosTest.java`
-- [ ] T003 [P] [C2] Teste de criação com sucesso: Aguardando 1º acesso, validade de 7 dias, hash Argon2id, senha não devolvida, perfil `ADMIN` mesmo com `perfil` no corpo, FR-002, FR-009 e FR-012, CA-2, em `.../usuarios/CriarUsuarioTest.java`
-- [ ] T004 [P] [C2] Teste de validações da criação (nome vazio, nome longo, e-mail inválido, e-mail duplicado com maiúsculas e espaços, provisória curta ou longa) e da corrida de e-mail duplicado, FR-003, CA-3, em `.../usuarios/CriarUsuarioValidacaoTest.java`
-- [ ] T005 [P] [C3] Teste de redefinição: senha nova de 10 caracteres devolvida uma vez, hash gravado, provisória e validade, sessões revogadas, tentativas e bloqueio zerados, FR-006, CA-6, em `.../usuarios/RedefinirSenhaUsuarioTest.java`
-- [ ] T006 [P] [C3] Teste de que redefinir a própria senha retorna 422 e de que usuário inexistente retorna 404, FR-006 e SC-002, em `.../usuarios/RedefinirSenhaUsuarioTest.java`
-- [ ] T007 [P] [C4] Teste de desativar e reativar: login recusado, sessões revogadas, token de acesso antigo recebe 401 na próxima requisição, reativar zera bloqueio, FR-007, CA-7 e SC-005, em `.../usuarios/DesativarReativarTest.java`
-- [ ] T008 [P] [C4] Teste de que desativar a si mesmo retorna 422, inclusive pela rota herdada `toggle-status`, FR-008, CA-8 e SC-002, em `.../usuarios/NaoDesativarASiMesmoTest.java`
-- [ ] T009 [P] [C4] Teste de que `DELETE`, `PUT` e `PATCH` em `/api/usuarios/{id}` respondem 405 e o usuário permanece, FR-010, em `.../usuarios/SemExclusaoTest.java`
-- [ ] T010 [P] Teste de que nenhuma resposta ou log contém hash, senha ou e-mail (exceto a senha da redefinição, uma vez) e de que todas enviam `Cache-Control: no-store`, FR-011 e FR-012, SC-004, em `.../usuarios/UsuariosSemSegredoEmLogTest.java`
-- [ ] T011 [P] Teste de que a classe do controlador exige Administrador e de que o token `TROCA_SENHA` recebe 403, FR-011, em `.../ControllersProtegidosTest.java` e `.../usuarios/UsuariosAcessoTest.java`
-- [ ] T012 [P] Teste do filtro JWT: conta desativada ou com provisória usando token de sessão completa recebe 401, FR-007, em `.../auth/FiltroJwtContaTest.java`
+- [x] T001 [P] [C2] Teste unitário de `GeradorSenhaProvisoria` (10 caracteres, alfabeto sem ambíguos, ao menos 1 letra e 1 número, sem repetição previsível em 1000 gerações), FR-004 e FR-006, CA-4, em `vidro-api/src/test/java/br/com/artevidros/usuarios/GeradorSenhaProvisoriaTest.java`
+- [x] T002 [P] [C1] Teste de listagem: campos, ordem (próprio primeiro), situação calculada, `provisoriaVencida`, ausência de hash, FR-001 e FR-013, CA-1, em `.../usuarios/ListarUsuariosTest.java`
+- [x] T003 [P] [C2] Teste de criação com sucesso: Aguardando 1º acesso, validade de 7 dias, hash Argon2id, senha não devolvida, perfil `ADMIN` mesmo com `perfil` no corpo, FR-002, FR-009 e FR-012, CA-2, em `.../usuarios/CriarUsuarioTest.java`
+- [x] T004 [P] [C2] Teste de validações da criação (nome vazio, nome longo, e-mail inválido, e-mail duplicado com maiúsculas e espaços, provisória curta ou longa) e da corrida de e-mail duplicado, FR-003, CA-3, em `.../usuarios/CriarUsuarioValidacaoTest.java`
+- [x] T005 [P] [C3] Teste de redefinição: senha nova de 10 caracteres devolvida uma vez, hash gravado, provisória e validade, sessões revogadas, tentativas e bloqueio zerados, FR-006, CA-6, em `.../usuarios/RedefinirSenhaUsuarioTest.java`
+- [x] T006 [P] [C3] Teste de que redefinir a própria senha retorna 422 e de que usuário inexistente retorna 404, FR-006 e SC-002, em `.../usuarios/RedefinirSenhaUsuarioTest.java`
+- [x] T007 [P] [C4] Teste de desativar e reativar: login recusado, sessões revogadas, token de acesso antigo recebe 401 na próxima requisição, reativar zera bloqueio, FR-007, CA-7 e SC-005, em `.../usuarios/DesativarReativarTest.java`
+- [x] T008 [P] [C4] Teste de que desativar a si mesmo retorna 422, inclusive pela rota herdada `toggle-status`, FR-008, CA-8 e SC-002, em `.../usuarios/NaoDesativarASiMesmoTest.java`
+- [x] T009 [P] [C4] Teste de que `DELETE`, `PUT` e `PATCH` em `/api/usuarios/{id}` respondem 405 e o usuário permanece, FR-010, em `.../usuarios/SemExclusaoTest.java`
+- [x] T010 [P] Teste de que nenhuma resposta ou log contém hash, senha ou e-mail (exceto a senha da redefinição, uma vez) e de que todas enviam `Cache-Control: no-store`, FR-011 e FR-012, SC-004, em `.../usuarios/UsuariosSemSegredoEmLogTest.java`
+- [x] T011 [P] Teste de que a classe do controlador exige Administrador e de que o token `TROCA_SENHA` recebe 403, FR-011, em `.../ControllersProtegidosTest.java` e `.../usuarios/UsuariosAcessoTest.java`
+- [x] T012 [P] Teste do filtro JWT: conta desativada ou com provisória usando token de sessão completa recebe 401, FR-007, em `.../auth/FiltroJwtContaTest.java`
 
 ### Implementação
 
-- [ ] T013 `GeradorSenhaProvisoria` (`SecureRandom`, 10 caracteres, alfabeto sem `0 O 1 l I`) em `vidro-api/src/main/java/br/com/artevidros/business/usuarios/GeradorSenhaProvisoria.java` (FR-004, FR-006)
-- [ ] T014 `UsuarioCriarRequest`, `UsuarioListaDTO`, `SenhaProvisoriaDTO`, `UsuarioMapper` e `UsuarioValidation` (nome, e-mail normalizado, provisória de 8 a 128) em `business/usuarios/` (FR-002, FR-003, FR-009)
-- [ ] T015 `UsuarioService`: listar, criar, redefinir, desativar, reativar, cálculo de situação e `voce`, regra de não desativar a si mesmo, revogação de sessões e tratamento da violação de e-mail único, em `business/usuarios/UsuarioService.java` (FR-001, FR-006, FR-007, FR-008)
-- [ ] T016 Filtro JWT consulta `ativo` e `senha_provisoria` do usuário do token a cada requisição, em `vidro-api/src/main/java/br/com/artevidros/config/SecurityConfig.java` (ou `JwtAuthFilter.java`); rodar a regressão completa da HU-01 e da HU-02 (FR-007)
-- [ ] T017 `UsuarioController` com `@PreAuthorize("hasRole('ADMIN')")` na classe, rotas explícitas, rota herdada de alteração de situação sob a regra do serviço, exclusão e edição herdadas com 405 e `Cache-Control: no-store`, em `business/usuarios/UsuarioController.java` (FR-008, FR-010, FR-011)
+- [x] T013 `GeradorSenhaProvisoria` (`SecureRandom`, 10 caracteres, alfabeto sem `0 O 1 l I`) em `vidro-api/src/main/java/br/com/artevidros/business/usuarios/GeradorSenhaProvisoria.java` (FR-004, FR-006)
+- [x] T014 `UsuarioCriarRequest`, `UsuarioListaDTO`, `SenhaProvisoriaDTO`, `UsuarioMapper` e `UsuarioValidation` (nome, e-mail normalizado, provisória de 8 a 128) em `business/usuarios/` (FR-002, FR-003, FR-009)
+- [x] T015 `UsuarioService`: listar, criar, redefinir, desativar, reativar, cálculo de situação e `voce`, regra de não desativar a si mesmo, revogação de sessões e tratamento da violação de e-mail único, em `business/usuarios/UsuarioService.java` (FR-001, FR-006, FR-007, FR-008)
+- [x] T016 Filtro JWT consulta `ativo` e `senha_provisoria` do usuário do token a cada requisição, em `vidro-api/src/main/java/br/com/artevidros/config/SecurityConfig.java` (ou `JwtAuthFilter.java`); rodar a regressão completa da HU-01 e da HU-02 (FR-007)
+- [x] T017 `UsuarioController` com `@PreAuthorize("hasRole('ADMIN')")` na classe, rotas explícitas, rota herdada de alteração de situação sob a regra do serviço, exclusão e edição herdadas com 405 e `Cache-Control: no-store`, em `business/usuarios/UsuarioController.java` (FR-008, FR-010, FR-011)
 
 **Ponto de verificação**: `mvn test` verde; criar, redefinir, desativar e reativar funcionam por `curl`.
 
