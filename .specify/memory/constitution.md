@@ -73,8 +73,9 @@ ser perguntada aos donos, com recomendação, em vez de assumida.
 - **vidro-api**: Java 25 com Spring Boot, API REST com autenticação por JWT e PostgreSQL,
   empresa única. Nenhuma outra linguagem ou banco de dados DEVE ser usado no back-end sem
   emenda a esta constituição.
-- **vidro-infra**: Docker Compose (api, app, banco e proxy HTTPS) com variáveis em `.env` por
-  ambiente, fora do git.
+- **vidro-infra**: produção com o app publicado no Vercel e a API e o banco em Docker Compose na
+  VPS Contabo, atrás do proxy HTTPS comum da VPS. O app repassa `/api` para a API, mantendo a
+  mesma origem. Variáveis em `.env` por ambiente, fora do git.
 - **Backup**: decisão dos donos de NÃO manter rotina de backup. A perda do banco ou dos
   arquivos gerados é risco aceito por eles. Nenhuma funcionalidade DEVE depender de dados
   recuperáveis por backup, e a documentação não DEVE prometer recuperação de dados.
@@ -109,4 +110,4 @@ esclarecimentos e correções de redação. Toda revisão de pull request DEVE v
 conformidade com estes princípios, e complexidade extra DEVE ser justificada na especificação.
 O guia de uso diário é o `ESBOCO.md` em `vidro-docs`.
 
-**Version**: 1.3.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23
+**Version**: 1.4.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23
