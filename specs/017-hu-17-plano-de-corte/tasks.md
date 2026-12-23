@@ -44,19 +44,19 @@
 
 ### Testes primeiro
 
-- [ ] T026 [P] [C3] Teste do formulário de parâmetros (limites de barra e serra), FR-007, em `vidro-app/src/tests/ParametrosCorte.test.tsx`
-- [ ] T027 [P] [C2] Teste do aviso de falta de conexão e do botão desabilitado durante o envio, FR-012, em `vidro-app/src/tests/PlanoCorte.test.tsx`
-- [ ] T028 [P] [C1] Teste e2e: abrir o plano, conferir barras e ângulos, mudar a serra, enviar, CA-1 a CA-5, em `vidro-app/e2e/plano-corte.spec.ts`
+- [x] T026 [P] [C3] Teste do formulário de parâmetros (limites de barra e serra), FR-007, em `vidro-app/src/tests/ParametrosCorte.test.tsx`
+- [x] T027 [P] [C2] Teste do aviso de falta de conexão e do botão desabilitado durante o envio, FR-012, em `vidro-app/src/tests/PlanoCorte.test.tsx`
+- [x] T028 [P] [C1] Teste e2e: abrir o plano, conferir barras e ângulos, mudar a serra, enviar, CA-1 a CA-5, em `vidro-app/e2e/plano-corte.spec.ts`
 
 ### Implementação
 
-- [ ] T029 [P] Cliente da API do plano de corte em `vidro-app/src/lib/planoCorte/api.ts`
-- [ ] T030 [C1] Aba "Plano de corte" (porte de `prototipo/components/Screens2.tsx`, aba `corte`) com cartão de folgas, grupos por perfil e tabela de peças com ângulo, CA-1, CA-2, CA-4 e FR-013, em `vidro-app/src/components/relatorio/PlanoCorte.tsx`
-- [ ] T031 [C1] Desenho proporcional da barra com uso e sobra em cm, CA-3, em `vidro-app/src/components/relatorio/BarraCorte.tsx`
-- [ ] T032 [C3] Cartão "Parâmetros de corte" (barra e perda de serra) em `vidro-app/src/components/relatorio/ParametrosCorte.tsx`, FR-007
-- [ ] T033 [C2] Botão "Enviar plano de corte": download ou compartilhamento do PDF, registro do envio, histórico e aviso sem conexão, FR-009, FR-012 e FR-015, em `vidro-app/src/components/relatorio/PlanoCorte.tsx`
-- [ ] T034 [C4] Estados vazios e de bloqueio (sem esquadria, peça maior que a barra), FR-001 e FR-008, em `PlanoCorte.tsx`
-- [ ] T035 [C1] Registrar a aba em `abasRelatorio` no lugar de "Disponível em breve." (HU-15), CA-1, em `vidro-app/src/lib/orcamentos/relatorio/abas.ts`
+- [x] T029 [P] Cliente da API do plano de corte em `vidro-app/src/lib/planoCorte/api.ts`
+- [x] T030 [C1] Aba "Plano de corte" (porte de `prototipo/components/Screens2.tsx`, aba `corte`) com cartão de folgas, grupos por perfil e tabela de peças com ângulo, CA-1, CA-2, CA-4 e FR-013, em `vidro-app/src/components/relatorio/PlanoCorte.tsx`
+- [x] T031 [C1] Desenho proporcional da barra com uso e sobra em cm, CA-3, em `vidro-app/src/components/relatorio/BarraCorte.tsx`
+- [x] T032 [C3] Cartão "Parâmetros de corte" (barra e perda de serra) em `vidro-app/src/components/relatorio/ParametrosCorte.tsx`, FR-007
+- [x] T033 [C2] Botão "Enviar plano de corte": download ou compartilhamento do PDF, registro do envio, histórico e aviso sem conexão, FR-009, FR-012 e FR-015, em `vidro-app/src/components/relatorio/PlanoCorte.tsx`
+- [x] T034 [C4] Estados vazios e de bloqueio (sem esquadria, peça maior que a barra), FR-001 e FR-008, em `PlanoCorte.tsx`
+- [x] T035 [C1] Registrar a aba em `abasRelatorio` no lugar de "Disponível em breve." (HU-15), CA-1, em `vidro-app/src/lib/orcamentos/relatorio/abas.ts`
 
 ## Fase 5: Verificação e acabamento
 
