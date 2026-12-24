@@ -61,19 +61,19 @@ Repositórios: **API** (T001 a T034), **APP** (T035 a T047), **INFRA** (T048 a T
 
 ## Fase 8: App (C4, C5, C6)
 
-- [ ] T035 [P] [C4] Testes: busca por POST, listas mascaradas, "Mostrar" documento sem cache (FR-006, FR-007) em `APP/tests/`
-- [ ] T036 [C4] `APP/lib/clientes/api.ts`, `ClienteForm.tsx`, `ClienteDetalhe.tsx`, lista de clientes e fornecedores (FR-006, FR-007)
-- [ ] T037 [P] [C5] Testes da base local cifrada: campos pessoais cifrados no IndexedDB e no espelho, sentinelas (FR-016, SC-006)
-- [ ] T038 [C5] `APP/lib/offline/db.ts` e armazéns de clientes, orçamentos, agenda e propostas: WebCrypto AES-GCM por campo, chave não extraível (FR-016, D10)
-- [ ] T039 [C5] `APP/lib/auth/sessao.ts`: perfil sem e-mail em `localStorage` (FR-016)
-- [ ] T040 [P] [C5] Testes da saída: limpeza total, aviso de pendências, troca de usuário, 30 dias sem uso (FR-017)
-- [ ] T041 [C5] Saída com limpeza de IndexedDB, caches e `localStorage`, e confirmação com pendências (FR-017)
-- [ ] T042 [C5] Migração da base local existente (descartar cópia e baixar de novo, preservando a fila) (D10)
-- [ ] T043 [C5] `APP/../public/sw.js`: `VERSAO` para `v2`; teste de que `/api` e telas sensíveis seguem fora do cache e de que as telas guardadas não trazem dado de cliente (FR-014, D11)
-- [ ] T044 [C6] Tela "Mais, Privacidade": situação da chave (id), pedidos abertos com prazo, registrar pedido, relatório, eliminação com confirmação (FR-018, FR-020, FR-021, FR-024)
-- [ ] T045 [C6] Aviso de correção ao editar cliente ou fornecedor com documentos emitidos (FR-019)
-- [ ] T046 e2e em 320, 390 e 820 px: busca, máscara, sair com pendência offline, privacidade (FR-024)
-- [ ] T047 `npm test`, `typecheck`, `build`; abrir os pull requests do app
+- [x] T035 [P] [C4] Testes: busca por POST, listas mascaradas, "Mostrar" documento sem cache (FR-006, FR-007) em `APP/tests/`
+- [x] T036 [C4] `APP/lib/clientes/api.ts`, `ClienteForm.tsx`, `ClienteDetalhe.tsx`, lista de clientes e fornecedores (FR-006, FR-007)
+- [x] T037 [P] [C5] Testes da base local cifrada: campos pessoais cifrados no IndexedDB e no espelho, sentinelas (FR-016, SC-006)
+- [x] T038 [C5] `APP/lib/offline/db.ts` e armazéns de clientes, orçamentos, agenda e propostas: WebCrypto AES-GCM por campo, chave não extraível (FR-016, D10) Feito por registro de cada armazém com dado pessoal, não campo a campo.
+- [x] T039 [C5] `APP/lib/auth/sessao.ts`: perfil sem e-mail em `localStorage` (FR-016)
+- [x] T040 [P] [C5] Testes da saída: limpeza total, aviso de pendências, troca de usuário, 30 dias sem uso (FR-017)
+- [x] T041 [C5] Saída com limpeza de IndexedDB, caches e `localStorage`, e confirmação com pendências (FR-017)
+- [x] T042 [C5] Migração da base local existente (descartar cópia e baixar de novo, preservando a fila) (D10)
+- [x] T043 [C5] `APP/../public/sw.js`: `VERSAO` para `v2`; teste de que `/api` e telas sensíveis seguem fora do cache e de que as telas guardadas não trazem dado de cliente (FR-014, D11)
+- [x] T044 [C6] Tela "Mais, Privacidade": situação da chave (id), pedidos abertos com prazo, registrar pedido, relatório, eliminação com confirmação (FR-018, FR-020, FR-021, FR-024)
+- [x] T045 [C6] Aviso de correção ao editar cliente ou fornecedor com documentos emitidos (FR-019)
+- [x] T046 e2e em 320, 390 e 820 px: busca, máscara, sair com pendência offline, privacidade (FR-024)
+- [x] T047 `npm test`, `typecheck`, `build`; abrir os pull requests do app
 
 ## Fase 9: Infra (C3)
 
