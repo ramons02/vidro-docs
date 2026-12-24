@@ -65,7 +65,7 @@
 
 ### Implementação
 
-- [ ] T034 `vidro-app/src/lib/clientes/repositorioClientes.ts`, sobre `vidro-app/src/lib/offline/repositorios.ts` (HU-22): escolhe API ou base local, grava `clientes` na base local (nome, telefone, cidade, endereço, `pendente`) e enfileira `CRIAR_CLIENTE` com `idLocal` (FR-011, FR-012, FR-013)
+- [x] T034 `vidro-app/src/lib/clientes/repositorioClientes.ts`, sobre `vidro-app/src/lib/offline/repositorios.ts` (HU-22): escolhe API ou base local, grava `clientes` na base local (nome, telefone, cidade, endereço, `pendente`) e enfileira `CRIAR_CLIENTE` com `idLocal` (FR-011, FR-012, FR-013)
 - [ ] T035 Marca "Aguardando sincronização" e avisos de conexão em `vidro-app/src/components/Clientes.tsx` e `ClienteDetalhe.tsx` (FR-011)
 - [ ] T036 Service worker sem cache de `/api/clientes` e limpeza da base local de clientes ao sair, em `vidro-app/src/lib/auth/sessao.ts` e na configuração do service worker (FR-013, FR-016)
 

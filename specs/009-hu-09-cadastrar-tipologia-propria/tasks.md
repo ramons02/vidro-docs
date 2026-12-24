@@ -6,9 +6,9 @@
 
 ## Fase 1: Regra de cálculo da prévia (Cenário 2), testes primeiro
 
-- [ ] T001 [P] [C2] Criar o arquivo de vetores `vidro-app/src/tests/esquadria/vetores-lista-corte.json` com os casos P1 a P9 do contrato (FR-009, SC-004)
-- [ ] T002 [P] [C2] Teste de `listaDeCorte` com os vetores: quantidades, medidas a 1 casa HALF_UP (53,25 vira 53,3), ângulos 45/45 e 90/90, desconto igual ou maior que o vão, sem valores fixos no código, FR-008, FR-009, CA-4, CA-5 e SC-004, em `vidro-app/src/tests/esquadria/listaCorte.test.ts`
-- [ ] T003 [C2] Implementar `listaDeCorte` com `decimal.js` em `vidro-app/src/lib/esquadria/listaCorte.ts` (FR-008, FR-009)
+- [x] T001 [P] [C2] Criar o arquivo de vetores `vidro-app/src/tests/esquadria/vetores-lista-corte.json` com os casos P1 a P9 do contrato (FR-009, SC-004)
+- [x] T002 [P] [C2] Teste de `listaDeCorte` com os vetores: quantidades, medidas a 1 casa HALF_UP (53,25 vira 53,3), ângulos 45/45 e 90/90, desconto igual ou maior que o vão, sem valores fixos no código, FR-008, FR-009, CA-4, CA-5 e SC-004, em `vidro-app/src/tests/esquadria/listaCorte.test.ts`
+- [x] T003 [C2] Implementar `listaDeCorte` com `decimal.js` em `vidro-app/src/lib/esquadria/listaCorte.ts` (FR-008, FR-009)
 
 ## Fase 2: API (Cenários 1, 2 e 3)
 
@@ -35,28 +35,28 @@
 
 ### Testes primeiro
 
-- [ ] T015 [P] [C1] Teste do formulário: campos, valores padrão, folhas limitadas de 1 a 8, "Informe o nome da tipologia.", nome acima de 80, Salvar desabilitado durante o envio, CA-1, CA-6, FR-001, FR-002, FR-003, FR-010 e FR-018, em `vidro-app/src/tests/tipologias/FormularioTipologia.test.tsx`
-- [ ] T016 [P] [C1] Teste da prévia do desenho: muda ao alterar categoria, folhas ou modelo, sem chamada de rede, CA-2, FR-004 e SC-002, em `vidro-app/src/tests/tipologias/PreviaDesenho.test.tsx`
-- [ ] T017 [P] [C2] Teste da linha: preenche trespasse e desconto, valores editáveis, troca de linha sobrescreve, valor negativo recusado, CA-3, FR-005 e FR-006, em `vidro-app/src/tests/tipologias/LinhaDescontos.test.tsx`
-- [ ] T018 [P] [C2] Teste da meia esquadria e da prévia de corte: 45/45 e 90/90, prévia atualiza com qualquer campo, troca para vidro descarta os campos de alumínio, desconto igual ou maior que o vão, CA-4, CA-5, FR-007, FR-008 e FR-012, em `vidro-app/src/tests/tipologias/PreviaListaCorte.test.tsx`
-- [ ] T019 [P] [C1] Teste do estado sem linha ativa (aviso, atalho e Salvar desabilitado), FR-015, em `vidro-app/src/tests/tipologias/SemLinha.test.tsx`
-- [ ] T020 [P] [C3] Teste da exclusão: botão só em própria, texto da confirmação, cancelar não exclui, FR-013 e CA-7, em `vidro-app/src/tests/tipologias/ConfirmarExclusao.test.tsx`
-- [ ] T021 [P] [C1] Teste offline: formulário e prévia usam as linhas locais, salvar e excluir avisam "Sem conexão. Conecte-se para salvar a tipologia." e mantêm os dados, o cache local é atualizado após sucesso, FR-016, em `vidro-app/src/tests/tipologias/Offline.test.tsx`
-- [ ] T022 [P] [C1] Teste e2e: cadastrar de alumínio e de vidro, nome vazio, nome repetido, etiqueta "Minha" e excluir, CA-1 a CA-7, em `vidro-app/e2e/tipologia-propria.spec.ts`
+- [x] T015 [P] [C1] Teste do formulário: campos, valores padrão, folhas limitadas de 1 a 8, "Informe o nome da tipologia.", nome acima de 80, Salvar desabilitado durante o envio, CA-1, CA-6, FR-001, FR-002, FR-003, FR-010 e FR-018, em `vidro-app/src/tests/tipologias/FormularioTipologia.test.tsx`
+- [x] T016 [P] [C1] Teste da prévia do desenho: muda ao alterar categoria, folhas ou modelo, sem chamada de rede, CA-2, FR-004 e SC-002, em `vidro-app/src/tests/tipologias/PreviaDesenho.test.tsx`
+- [x] T017 [P] [C2] Teste da linha: preenche trespasse e desconto, valores editáveis, troca de linha sobrescreve, valor negativo recusado, CA-3, FR-005 e FR-006, em `vidro-app/src/tests/tipologias/LinhaDescontos.test.tsx`
+- [x] T018 [P] [C2] Teste da meia esquadria e da prévia de corte: 45/45 e 90/90, prévia atualiza com qualquer campo, troca para vidro descarta os campos de alumínio, desconto igual ou maior que o vão, CA-4, CA-5, FR-007, FR-008 e FR-012, em `vidro-app/src/tests/tipologias/PreviaListaCorte.test.tsx`
+- [x] T019 [P] [C1] Teste do estado sem linha ativa (aviso, atalho e Salvar desabilitado), FR-015, em `vidro-app/src/tests/tipologias/SemLinha.test.tsx`
+- [x] T020 [P] [C3] Teste da exclusão: botão só em própria, texto da confirmação, cancelar não exclui, FR-013 e CA-7, em `vidro-app/src/tests/tipologias/ConfirmarExclusao.test.tsx`
+- [x] T021 [P] [C1] Teste offline: formulário e prévia usam as linhas locais, salvar e excluir avisam "Sem conexão. Conecte-se para salvar a tipologia." e mantêm os dados, o cache local é atualizado após sucesso, FR-016, em `vidro-app/src/tests/tipologias/Offline.test.tsx`
+- [x] T022 [P] [C1] Teste e2e: cadastrar de alumínio e de vidro, nome vazio, nome repetido, etiqueta "Minha" e excluir, CA-1 a CA-7, em `vidro-app/e2e/tipologia-propria.spec.ts`
 
 ### Implementação
 
-- [ ] T023 [P] Acrescentar criar e excluir ao cliente da API em `vidro-app/src/lib/tipologias/api.ts` (contrato desta HU)
-- [ ] T024 `FormularioTipologia` com nome, categoria, folhas, modelo, linha, trespasse, desconto e meia esquadria, usando `DesenhoTipologia` da HU-08, em `vidro-app/src/components/tipologias/FormularioTipologia.tsx` (FR-001 a FR-007, FR-010, FR-018, CA-1 a CA-4, CA-6)
-- [ ] T025 `PreviaListaCorte` (tabela de peças para o vão de 200 x 120 cm, usando `listaDeCorte`) em `vidro-app/src/components/tipologias/PreviaListaCorte.tsx` (FR-008, FR-009, CA-5)
-- [ ] T026 `ConfirmarExclusao` e botão "Excluir" nos cartões próprios em `vidro-app/src/components/tipologias/ConfirmarExclusao.tsx` e `vidro-app/src/components/tipologias/CartaoTipologia.tsx` (FR-013, CA-7)
-- [ ] T027 Aviso de ausência de linha ativa com atalho para `vidro-app/src/app/sistema/linhas-aluminio` e Salvar desabilitado, em `FormularioTipologia.tsx` (FR-015)
-- [ ] T028 Atualizar a cópia local da biblioteca após salvar ou excluir e avisos de falta de conexão em `vidro-app/src/lib/tipologias/cache.ts` (FR-016)
-- [ ] T029 Botão "+ Nova tipologia" na página da biblioteca, mensagem "Tipologia cadastrada." e retorno ao filtro Minhas em `vidro-app/src/app/sistema/tipologias/page.tsx` (FR-001, FR-011, CA-1, CA-7)
+- [x] T023 [P] Acrescentar criar e excluir ao cliente da API em `vidro-app/src/lib/tipologias/api.ts` (contrato desta HU)
+- [x] T024 `FormularioTipologia` com nome, categoria, folhas, modelo, linha, trespasse, desconto e meia esquadria, usando `DesenhoTipologia` da HU-08, em `vidro-app/src/components/tipologias/FormularioTipologia.tsx` (FR-001 a FR-007, FR-010, FR-018, CA-1 a CA-4, CA-6)
+- [x] T025 `PreviaListaCorte` (tabela de peças para o vão de 200 x 120 cm, usando `listaDeCorte`) em `vidro-app/src/components/tipologias/PreviaListaCorte.tsx` (FR-008, FR-009, CA-5)
+- [x] T026 `ConfirmarExclusao` e botão "Excluir" nos cartões próprios em `vidro-app/src/components/tipologias/ConfirmarExclusao.tsx` e `vidro-app/src/components/tipologias/CartaoTipologia.tsx` (FR-013, CA-7)
+- [x] T027 Aviso de ausência de linha ativa com atalho para `vidro-app/src/app/sistema/linhas-aluminio` e Salvar desabilitado, em `FormularioTipologia.tsx` (FR-015)
+- [x] T028 Atualizar a cópia local da biblioteca após salvar ou excluir e avisos de falta de conexão em `vidro-app/src/lib/tipologias/cache.ts` (FR-016)
+- [x] T029 Botão "+ Nova tipologia" na página da biblioteca, mensagem "Tipologia cadastrada." e retorno ao filtro Minhas em `vidro-app/src/app/sistema/tipologias/page.tsx` (FR-001, FR-011, CA-1, CA-7)
 
 ## Fase 4: Acabamento
 
-- [ ] T030 [P] Conferir formulário, prévia e confirmação em 320, 390 e 820 px e desktop, sem rolagem horizontal e com alvos de toque confortáveis (SC-003, FR-018)
+- [x] T030 [P] Conferir formulário, prévia e confirmação em 320, 390 e 820 px e desktop, sem rolagem horizontal e com alvos de toque confortáveis (SC-003, FR-018)
 - [ ] T031 Executar o roteiro de `quickstart.md`, cronometrar o cadastro de uma tipologia de alumínio (SC-001) e registrar no pull request
 - [ ] T032 Rodar `tsc --noEmit`, build do app, `mvn test` e abrir o pull request para a `dev` (sem emoji)
 

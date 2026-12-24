@@ -54,9 +54,25 @@ ao menos 1 letra e 1 número, diferente da provisória). Senhas DEVEM ser guarda
 hash forte (argon2 ou bcrypt) e NUNCA registradas em log ou exibidas depois da criação. Usuário
 desativado NÃO DEVE conseguir entrar, e um Administrador NÃO PODE desativar a si mesmo. O
 tráfego DEVE usar HTTPS. Dados pessoais de clientes (nome, telefone, endereço) são tratados
-conforme a LGPD: coletar só o necessário e não registrá-los em log. Segredos (`.env`, chaves,
-senhas) e dados reais de clientes NUNCA entram no git, inclusive em repositórios públicos.
-*Racional:* o sistema guarda dados de clientes e valores do negócio.
+conforme a LGPD (Lei 13.709/2018): coletar só o necessário e não registrá-los em log. Segredos
+(`.env`, chaves, senhas) e dados reais de clientes NUNCA entram no git, inclusive em repositórios
+públicos.
+
+Proteção por criptografia (LGPD). Dados pessoais (CPF, CNPJ, telefone, e-mail, endereço e demais
+dados de identificação do cliente) DEVEM ser criptografados no banco de dados, em nível de campo,
+com algoritmo autenticado (AES-256-GCM ou equivalente), de modo que um vazamento do banco ou de
+uma cópia dele não exponha o conteúdo. A chave DEVE vir do ambiente, NUNCA do git, e DEVE poder
+ser trocada sem perda de dados. Busca e unicidade sobre campo criptografado DEVEM usar um índice
+cego (HMAC com chave própria), nunca o valor em claro. O sistema DEVE proteger os dados também
+fora do banco: tráfego só por HTTPS, nenhum dado pessoal em log, em URL, em mensagem de erro, em
+cache do service worker nem em arquivo exportado sem necessidade, e dados guardados no aparelho
+(modo offline) DEVEM ser apagados ao sair e protegidos contra leitura por outros usuários do
+aparelho. Respostas e telas DEVEM mostrar o mínimo (por exemplo, CPF mascarado quando o dado
+completo não for necessário). O titular pode pedir acesso, correção e eliminação de seus dados, e
+o sistema DEVE permitir atendê-los. Cada especificação que trate dado pessoal DEVE declarar como
+atende este princípio.
+*Racional:* o sistema guarda dados de clientes e valores do negócio, e a LGPD responsabiliza o
+controlador por vazamento e por tratamento além do necessário.
 
 ### VI. Especificação antes do código
 Cada funcionalidade segue o rito do Spec Kit: especificar, esclarecer, planejar, gerar tarefas
@@ -110,4 +126,4 @@ esclarecimentos e correções de redação. Toda revisão de pull request DEVE v
 conformidade com estes princípios, e complexidade extra DEVE ser justificada na especificação.
 O guia de uso diário é o `ESBOCO.md` em `vidro-docs`.
 
-**Version**: 1.4.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23
+**Version**: 1.5.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-24
