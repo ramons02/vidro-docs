@@ -77,12 +77,12 @@ Repositórios: **API** (T001 a T034), **APP** (T035 a T047), **INFRA** (T048 a T
 
 ## Fase 9: Infra (C3)
 
-- [ ] T048 [P] Teste em `INFRA/producao/testes/` de que a chave não aparece em imagem, log ou compose, e de que `gravar-env.sh` exige `ARTE_VIDROS_CHAVE_DADOS` com 32 caracteres ou mais (FR-012)
-- [ ] T049 `INFRA/env/producao.env.example`, `INFRA/.env.exemplo` e `gravar-env.sh`: variáveis da chave e da anterior, sem valor
-- [ ] T050 PostgreSQL: `log_statement=none`, sem `log_min_duration_statement` com parâmetros, nível de erro sem `DETAIL` de valores (FR-013, D13)
-- [ ] T051 `INFRA/proxy/Caddyfile` e `vps/caddy/artevidros.caddy`: log sem query string e sem IP na rota pública da proposta, com retenção curta (FR-013, D13)
-- [ ] T052 `INFRA/producao/lgpd.sh`: roteiro dos comandos `preencher`, `verificar` e `regravar` e do ensaio de guarda, com confirmação e sem eco de valores
-- [ ] T053 `INFRA/scripts/verificar.sh`: conferir os itens acima; abrir o pull request
+- [x] T048 [P] Teste em `INFRA/producao/testes/` de que a chave não aparece em imagem, log ou compose, e de que `gravar-env.sh` exige `ARTE_VIDROS_CHAVE_DADOS` com 32 caracteres ou mais (FR-012)
+- [x] T049 `INFRA/env/producao.env.example`, `INFRA/.env.exemplo` e `gravar-env.sh`: variáveis da chave e da anterior, sem valor
+- [x] T050 PostgreSQL: `log_statement=none`, sem `log_min_duration_statement` com parâmetros, nível de erro sem `DETAIL` de valores (FR-013, D13)
+- [x] T051 `INFRA/proxy/Caddyfile` e `vps/caddy/artevidros.caddy`: log sem query string e sem IP na rota pública da proposta, com retenção curta (FR-013, D13)
+- [x] T052 `INFRA/producao/lgpd.sh`: roteiro dos comandos `preencher`, `verificar` e `regravar` e do ensaio de guarda, com confirmação e sem eco de valores
+- [x] T053 `INFRA/scripts/verificar.sh`: conferir os itens acima; abrir o pull request
 
 ## Fase 10: Documentação
 
