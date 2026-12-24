@@ -16,7 +16,7 @@ Nenhum dado pessoal e nenhum valor.
 ## App (tipos, sem persistência)
 
 - `ItemProjeto3d` ganha `modelo?` e `categoria?`.
-- `FamiliaMaquete`: união das 22 famílias da spec.
+- `FamiliaMaquete`: união das 21 famílias da spec.
 - `Peca`: `papel` (marco, trilho, perfilFolha, vidro, espelho, ferragem, vedacao), `forma` (caixa ou cilindro), `eixo`, `centro`, `tamanho`.
 - `ItemLista`: `nome`, `grupo` (Perfis, Ferragens, Vedação, Vidro), `porPeca`, `busca` (palavras para achar o material).
 - Nada é gravado no aparelho nem no servidor; "Ver como" vive só no estado da tela.
