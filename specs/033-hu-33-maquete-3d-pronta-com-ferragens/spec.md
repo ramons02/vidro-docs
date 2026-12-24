@@ -2,7 +2,7 @@
 
 **Branch**: `033-hu-33-maquete-3d-pronta-com-ferragens`
 **Criada em**: 2026-12-24
-**Status**: Rascunho
+**Status**: Implementada
 **Origem**: [HUs/HU-33-maquete-3d-pronta-com-ferragens.md](../../HUs/HU-33-maquete-3d-pronta-com-ferragens.md)
 **Módulo / Fase**: Orçamentos / F3
 

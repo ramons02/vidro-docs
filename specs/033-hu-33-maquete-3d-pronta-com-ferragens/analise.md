@@ -9,7 +9,7 @@ Três rodadas em 2026-12-24, conferidas contra o código da `dev` (API e app) e 
 | 1.1 | O pedido citava "ESQUADRIA e tipologias de esquadria"; o orçamento só aceita tipologia ALUMINIO (`EsquadriaService`), e box, porta pivotante, guarda-corpo, espelho e tampo temperados entram como item de VIDRO | Alta | Família deduzida do nome do material e "Ver como" (D2, FR-010) |
 | 1.2 | O DTO público não traz `modelo`; tipologia própria com nome livre ficaria sem pista | Média | `modelo` e `categoria` no item (D4, FR-008, T001 e T002) |
 | 1.3 | A lista pedia "vínculo com materiais"; `ItensMaterialAdaptador` (HU-26) confirma que o orçamento não guarda ferragens | Média | Lista sugerida e vínculo por palavra-chave (D3, FR-007) |
-| 1.4 | Tabela de famílias, FR-002 e tarefas T008 a T013 batem: 22 famílias | Informativo | Nenhuma |
+| 1.4 | Tabela de famílias, FR-002 e tarefas T008 a T013 batem: 21 famílias | Informativo | Nenhuma |
 | 1.5 | Ordem dos critérios 1 a 11 coberta por FR e por tarefas | Informativo | Nenhuma |
 
 ## Rodada 2: constituição e convenções
@@ -35,6 +35,12 @@ Rotas, campos, mensagens, famílias e limites coerentes entre spec, plano, contr
 3. Família deduzida do nome (tipologia, depois material) e "Ver como" só na tela do sistema.
 4. Porta camarão como porta de folhas dobráveis em trilho.
 5. Sem furos ou recortes inventados: o orçamento não os guarda.
+
+## Verificação após a implementação
+
+- API: item público com `modelo` e `categoria` (testes de contrato e de campos públicos).
+- App: 177 testes do 3D, 1357 no total, lint e tsc limpos; e2e do 3D em 320, 390 e 820 px, com uma captura por família conferida a olho.
+- Achado: o orçamento de esquadria só aceita alumínio; a lista de ferragens é sugerida e calculada pela própria maquete, então desenho e lista nunca discordam.
 
 ## Lacunas em aberto
 
