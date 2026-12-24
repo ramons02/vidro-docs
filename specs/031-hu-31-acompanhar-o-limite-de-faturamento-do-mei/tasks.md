@@ -14,10 +14,10 @@
 
 ## Fase 2: App
 
-- [ ] T007 [C1] Testes e componente `APP/components/faturamento/CartaoFaturamento.tsx` na tela Início, com os três estados, obras sem data e último valor sem rede (FR-002, FR-004, FR-007, CA-1 a CA-4)
-- [ ] T008 [C2] [C3] Página `APP/app/sistema/faturamento/page.tsx` com limites e vendas externas, aviso de não lançar venda que já tem orçamento, item em `components/Mais.tsx` (FR-005, FR-006, FR-009)
+- [x] T007 [C1] Testes e componente `APP/components/faturamento/CartaoFaturamento.tsx` na tela Início, com os três estados, obras sem data e último valor sem rede (FR-002, FR-004, FR-007, CA-1 a CA-4)
+- [x] T008 [C2] [C3] Página `APP/app/sistema/faturamento/page.tsx` com limites e vendas externas, aviso de não lançar venda que já tem orçamento, item em `components/Mais.tsx` (FR-005, FR-006, FR-009)
 
 ## Fase 3: Acabamento
 
-- [ ] T009 e2e em 320, 390 e 820 px (FR-009)
-- [ ] T010 Executar o `quickstart.md` e abrir os pull requests
+- [x] T009 e2e em 320, 390 e 820 px (FR-009)
+- [x] T010 Executar o `quickstart.md` e abrir os pull requests
