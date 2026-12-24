@@ -41,7 +41,7 @@ Repositórios: **API** (T001 a T034), **APP** (T035 a T047), **INFRA** (T048 a T
 - [x] T021 [C2] `BR/business/privacidade/MigracaoLgpdRunner.java` com `preencher` e `verificar`, relatório só com contagens (FR-009, D3)
 - [x] T022 [C3] Testes da troca de chave: login e busca antes, durante e depois; nenhum valor com a chave antiga (FR-010, SC-004) em `TS/privacidade/TrocaChaveTest.java`
 - [x] T023 [C3] Comando `regravar` (valores, arquivos e índices), com trava e retomada (FR-010)
-- [x] T024 [C2] (pronta em `db/contracao/V34_9`, fora do Flyway; só entra em `db/migration` no lançamento C) `V33_9` de contração, incluída só na versão final, com teste de que nada em claro resta (FR-005, SC-001)
+- [x] T024 [C2] Contração `V34_6` em `db/migration` (versão final): em banco vazio roda sozinha, sem exigir `VERIFICADO`; em banco com dado em claro recusa rodar (só segue com fase `VERIFICADO` e sem linha em claro sem par cifrado); as colunas cifradas mantêm o sufixo `_cif`. Teste de que nada em claro resta em `ContracaoLgpdTest` e `SemClaroAposFluxosTest` (FR-005, SC-001)
 
 ## Fase 6: Privacidade e titular (C6)
 
@@ -92,9 +92,9 @@ Repositórios: **API** (T001 a T034), **APP** (T035 a T047), **INFRA** (T048 a T
 
 ## Fase 11: Ensaios e lançamento
 
-- [ ] T057 Ensaio de migração em carga sintética (SC-001, SC-003) e registro do resultado
-- [ ] T058 Ensaio de troca de chave em carga sintética (SC-004) e ensaio de guarda (FR-012)
-- [ ] T059 Lançamento A, `preencher`, `verificar`, observação de 7 dias, cópia única, lançamento C (plan.md, ordem segura)
-- [ ] T060 Executar o `quickstart.md` completo e abrir os pull requests restantes
+- [x] T057 Ensaio de migração em carga sintética (SC-001, SC-003) e registro do resultado: `MigracaoLgpdTest` (10.000 clientes) segue como ferramenta do caminho legado; a produção nova não migra dados
+- [ ] T058 Ensaio de troca de chave em carga sintética (SC-004) e ensaio de guarda (FR-012): a troca de chave (`regravar`) continua válida; o ensaio de guarda é feito antes do primeiro dado real
+- [x] T059 Substituída (decisão: a produção nasce vazia, sem passos de transição): não há lançamento A, `preencher`, `verificar`, observação de 7 dias nem cópia única. A versão final sobe direto em banco vazio com a `V34_6` aplicada pelo Flyway. Os passos antigos valem só para banco legado com dado em claro (plan.md)
+- [ ] T060 Executar o `quickstart.md` completo em banco novo (login, cadastro, proposta, contrato, recibo, assinatura, agendamento, sincronização) e abrir os pull requests restantes
 
-> Legenda: `[ ]` pendente. Dependências: T002 antes de T011 a T013; T007 e T009 antes de T010; T021 antes de T023; T024 só na versão C e depois de T059 passo 4.
+> Legenda: `[ ]` pendente. Dependências: T002 antes de T011 a T013; T007 e T009 antes de T010; T021 antes de T023; T059 substituída pela decisão de produção nascer vazia.

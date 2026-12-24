@@ -139,9 +139,9 @@ CREATE INDEX ix_solic_abertas ON solicitacoes_titular (recebida_em) WHERE atendi
 
 A tabela guarda `titular_id`, nunca nome nem contato. A função `registrar_remocao_sincronizacao` (V22_3) já cobre a remoção física de clientes; fornecedores passam a usar a mesma função na eliminação.
 
-## `V33_9__contrair_dados_pessoais_em_claro.sql` (somente na versão final)
+## `V34_6__contrair_dados_pessoais_em_claro.sql` (versão final, em `db/migration`)
 
-Executa depois da verificação com zero divergência e da cópia única (research.md, D15). Para cada coluna cifrada: `SET NOT NULL` onde era obrigatória, remoção da coluna em claro, e para `clientes` a remoção de `nome_busca`, `telefone`, `email`, `endereco` e do índice `ix_clientes_nome_busca` e `ix_clientes_telefone`; para `usuarios` a remoção de `email`, `uk_usuarios_email` e `ck_usuarios_email_minusculo`; para `fornecedores` a remoção de `telefone`, `whatsapp` e das CHECK de formato; renomear `*_cif` para o nome original; recriar `ck_fornecedores_contato` sobre as colunas cifradas; `UPDATE lgpd_controle SET fase = 'CONTRAIDO'`.
+A produção nasce vazia: em banco sem dado em claro roda sozinha, sem exigir a fase `VERIFICADO`. Em banco com dado em claro recusa rodar ("Contracao recusada"), salvo fase `VERIFICADO` e nenhuma linha em claro sem o par cifrado (caminho legado). As colunas cifradas mantêm o sufixo `_cif` (não são renomeadas). O gatilho da assinatura da `V34_3` já aceita a mudança. Para cada coluna cifrada: `SET NOT NULL` onde era obrigatória, remoção da coluna em claro, e para `clientes` a remoção de `nome_busca`, `telefone`, `email`, `endereco` e do índice `ix_clientes_nome_busca` e `ix_clientes_telefone`; para `usuarios` a remoção de `email`, `uk_usuarios_email` e `ck_usuarios_email_minusculo`; para `fornecedores` a remoção de `telefone`, `whatsapp` e das CHECK de formato; renomear `*_cif` para o nome original; recriar `ck_fornecedores_contato` sobre as colunas cifradas; `UPDATE lgpd_controle SET fase = 'CONTRAIDO'`.
 
 ## Entidades e classes
 

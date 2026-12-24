@@ -33,7 +33,7 @@ Método: conferência de cada FR, CA e SC da spec nas tarefas, mais varredura do
 
 ## Rodada 3: consolidação
 
-Campos, colunas, rotas, mensagens, nomes de comando e ordem de implantação iguais em spec, plano, modelo, contrato, guia e tarefas. Testes antes da implementação em cada fase. Os nomes dos comandos (`preencher`, `verificar`, `regravar`) e das fases do controle foram uniformizados. A contração (`V33_9`) fica só no lançamento final. Cada tarefa tem o repositório indicado.
+Campos, colunas, rotas, mensagens, nomes de comando e ordem de implantação iguais em spec, plano, modelo, contrato, guia e tarefas. Testes antes da implementação em cada fase. Os nomes dos comandos (`preencher`, `verificar`, `regravar`) e das fases do controle foram uniformizados. A contração (agora `V34_6`, em `db/migration`) vem na versão final. Cada tarefa tem o repositório indicado.
 
 ## Decisões tomadas (recomendação adotada)
 
@@ -45,7 +45,7 @@ Campos, colunas, rotas, mensagens, nomes de comando e ordem de implantação igu
 6. Máscara nas listas e no documento do detalhe, com revelação por chamada própria; telefone completo no detalhe.
 7. Aparelho: WebCrypto com chave não extraível, limpeza ao sair e após 30 dias, aviso com pendências.
 8. Retenção fiscal de 5 anos, como parâmetro, a confirmar com a contadora.
-9. Cópia única descartável antes da contração, sem alterar a decisão de não ter backup rotineiro.
+9. Cópia única descartável antes da contração, sem alterar a decisão de não ter backup rotineiro. **Revista em 2026-12-24:** a produção nasce com banco vazio; não há transição (sem lançamento A, `preencher`, `verificar`, observação de 7 dias nem cópia única). Os repositórios só gravam e leem as colunas cifradas e a `V34_6` roda pelo Flyway, recusando-se em banco com dado em claro não verificado.
 10. Guarda da chave em dois lugares independentes, ensaio a cada 3 meses e a cada troca.
 11. Sem portal do titular: o pedido chega por contato e o Administrador o registra, com prazo de 15 dias.
 

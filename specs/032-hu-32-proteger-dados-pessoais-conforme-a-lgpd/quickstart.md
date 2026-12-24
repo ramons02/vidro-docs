@@ -11,7 +11,7 @@
 ## Ensaio da migração (ambiente de teste, carga sintética)
 
 1. Gerar 10.000 clientes e carga proporcional com sentinelas em todos os campos do inventário.
-2. Lançar A, rodar `preencher`, `verificar` (zero divergência), lançar C (contração) e varrer o dump e a pasta de arquivos: nenhuma sentinela em claro.
+2. Banco novo com a versão final (a `V34_6` roda pelo Flyway), fluxos completos pela API e varredura do dump e da pasta de arquivos: nenhuma sentinela em claro. Só para banco legado: `preencher`, `verificar` (zero divergência) com a versão anterior e depois a versão final.
 3. Interromper `preencher` no meio, rodar de novo: retoma sem duplicar.
 4. Tentar `UPDATE` e `DELETE` em `assinaturas_proposta` fora das colunas cifradas: barrados.
 

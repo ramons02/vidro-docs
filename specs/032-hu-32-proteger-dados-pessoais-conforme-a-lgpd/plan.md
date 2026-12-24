@@ -4,7 +4,7 @@
 
 ## Resumo
 
-Retrofit do Princípio V nas HUs 01 a 31, em três lançamentos para a produção: **A** (expandir, gravar nos dois formatos), **B** (preencher e verificar, sem versão nova) e **C** (somente cifrado, contração). Sem novas dependências: Java `javax.crypto` já em `CifradorCampo`, WebCrypto no navegador.
+Retrofit do Princípio V nas HUs 01 a 31. **Decisão final: a produção nasce com banco vazio, sem dado legado, e portanto sem passos de transição.** Não há lançamento A nem B: a versão final (antes lançamento C) já grava e lê só as colunas cifradas, e a contração `V34_6` roda sozinha pelo Flyway em banco vazio, sem exigir a fase `VERIFICADO`. Gravar o dado pessoal em claro, mesmo que por uma fase, violaria o Princípio V (constituição v1.5.0). O caminho em três lançamentos (A, B e C) fica descrito abaixo apenas para um banco legado que já tenha dado em claro. Sem novas dependências: Java `javax.crypto` já em `CifradorCampo`, WebCrypto no navegador.
 
 ## Contexto técnico
 
@@ -27,6 +27,10 @@ Java 25, Spring Boot, `JdbcTemplate`, Flyway, PostgreSQL; Next.js e TypeScript e
 
 ## Ordem segura de implantação
 
+**Produção nova (decisão final):** (0) gerar a chave, guardar em dois lugares e conferir o ensaio de guarda; (1) subir a versão final em banco vazio: o Flyway aplica as migrações até a `V34_6`, o canário grava o identificador da chave e a fase passa a `CONTRAIDO`; (2) teste de fumaça de login, cadastro, proposta, contrato, recibo, assinatura e agendamento. Sem `preencher`, sem `verificar`, sem observação de 7 dias, sem cópia única.
+
+**Banco legado (só se existir dado em claro):** a tabela abaixo, com a `V34_6` no lugar da antiga contração. A `V34_6` se recusa a rodar em banco com dado em claro fora da fase `VERIFICADO` ou com linha em claro sem o par cifrado; os comandos `preencher`, `verificar` e `regravar` (`ComandoLgpd`) rodam com a versão anterior à final (a versão final apagaria o claro na subida) e valem só para esse caso.
+
 | Passo | Ação | Condição para seguir |
 |---|---|---|
 | 0 | Gerar a chave, guardar em dois lugares, definir no ambiente | Ensaio de guarda conferido (identificador igual) |
@@ -35,7 +39,7 @@ Java 25, Spring Boot, `JdbcTemplate`, Flyway, PostgreSQL; Next.js e TypeScript e
 | 3 | Rodar `verificar` | Zero divergência; fase `VERIFICADO` |
 | 4 | Observar até 7 dias | Sem erro de leitura nos logs |
 | 5 | Cópia única fora da VPS (D15) | Cópia conferida |
-| 6 | Lançar C (V33_9, só cifrado) | Teste de fumaça de login, busca e proposta |
+| 6 | Lançar a versão final (V34_6, só cifrado) | Teste de fumaça de login, busca e proposta |
 | 7 | Descartar a cópia única após 7 dias | Sem ocorrência |
 
 Retorno: antes do passo 6, voltar a imagem anterior; ela lê as colunas em claro, que seguem preenchidas porque A grava nos dois. Depois do passo 6, só pela cópia única.
