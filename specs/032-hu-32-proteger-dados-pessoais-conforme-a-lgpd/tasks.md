@@ -6,58 +6,58 @@ Repositórios: **API** (T001 a T034), **APP** (T035 a T047), **INFRA** (T048 a T
 
 ## Fase 1: Base de cifra (API)
 
-- [ ] T001 [P] Testes de `CifradorCampo`: `indices` com chave atual e anterior, `cifrarBytes` e `decifrarBytes`, `idChave`, valor adulterado sem vazar conteúdo, chave desconhecida (FR-005, FR-010, FR-015) em `TS/core/seguranca/CifradorCampoTest.java`
-- [ ] T002 Ampliar `BR/core/seguranca/CifradorCampo.java` com `indices`, bytes e `idChave` (FR-010)
-- [ ] T003 [P] Teste do canário: sobe com a chave certa, recusa com a errada ou ausente (FR-011) em `TS/core/seguranca/CanarioTest.java`
-- [ ] T004 `BR/core/seguranca/VerificadorChave.java`: lê e grava o canário em `lgpd_controle` na subida (FR-011)
-- [ ] T005 [P] Teste do filtro `no-store` e do erro sem valor; filtro em `BR/core/seguranca/SemCacheFilter.java` e ajuste de `GlobalExceptionHandler` (FR-014, FR-015)
-- [ ] T006 [P] Teste com captura de logs e sentinelas em todos os fluxos do inventário e nas violações de unicidade (FR-013, SC-006) em `TS/seguranca/LogsSemDadosPessoaisTest.java`
+- [x] T001 [P] Testes de `CifradorCampo`: `indices` com chave atual e anterior, `cifrarBytes` e `decifrarBytes`, `idChave`, valor adulterado sem vazar conteúdo, chave desconhecida (FR-005, FR-010, FR-015) em `TS/core/seguranca/CifradorCampoTest.java`
+- [x] T002 Ampliar `BR/core/seguranca/CifradorCampo.java` com `indices`, bytes e `idChave` (FR-010)
+- [x] T003 [P] Teste do canário: sobe com a chave certa, recusa com a errada ou ausente (FR-011) em `TS/core/seguranca/CanarioTest.java`
+- [x] T004 `BR/core/seguranca/VerificadorChave.java`: lê e grava o canário em `lgpd_controle` na subida (FR-011)
+- [x] T005 [P] Teste do filtro `no-store` e do erro sem valor; filtro em `BR/core/seguranca/SemCacheFilter.java` e ajuste de `GlobalExceptionHandler` (FR-014, FR-015)
+- [x] T006 [P] Teste com captura de logs e sentinelas em todos os fluxos do inventário e nas violações de unicidade (FR-013, SC-006) em `TS/seguranca/LogsSemDadosPessoaisTest.java`
 
 ## Fase 2: Migrações (C1 e C2)
 
-- [ ] T007 Criar `V33_1` e `V33_2` (expandir) e `V33_4` (controle e solicitações) em `vidro-api/src/main/resources/db/migration/`, com teste de que os dados existentes continuam abrindo (FR-009)
-- [ ] T008 [P] Teste do gatilho: só as colunas cifradas mudam, `DELETE` e demais colunas barrados (FR-005, caso de borda) em `TS/assinatura/GatilhoAssinaturaTest.java`
-- [ ] T009 `V33_3` (gatilho de `assinaturas_proposta`) (D6)
+- [x] T007 (numerada `V34_1` a `V34_5`, pois a HU-31 já usou `V33_1`) Criar `V33_1` e `V33_2` (expandir) e `V33_4` (controle e solicitações) em `vidro-api/src/main/resources/db/migration/`, com teste de que os dados existentes continuam abrindo (FR-009)
+- [x] T008 [P] Teste do gatilho: só as colunas cifradas mudam, `DELETE` e demais colunas barrados (FR-005, caso de borda) em `TS/assinatura/GatilhoAssinaturaTest.java`
+- [x] T009 `V33_3` (gatilho de `assinaturas_proposta`) (D6)
 
 ## Fase 3: Repositórios do inventário (C1)
 
-- [ ] T010 [C1] Testes de ida e volta e de ausência em claro por tabela do inventário, com sentinelas (FR-001, SC-001, SC-002) em `TS/seguranca/InventarioCifradoTest.java`
-- [ ] T011 [C1] Clientes: `ClienteRepositoryImpl` grava nos dois formatos, lê cifrado com reserva, índices de nome, telefone e e-mail (FR-001, FR-005)
-- [ ] T012 [C1] Usuários: `UsuarioRepositoryImpl` com `email_cif` e `email_idx`, `buscarPorEmail` por índice com `IN` das chaves (FR-005, FR-010); conferir `AuthService` e `RecuperacaoSenhaPedido`
-- [ ] T013 [C1] [P] Fornecedores, agendamentos, contratos, recibos, assinaturas, entregas, orçamentos, lançamentos, vendas externas e sincronização: gravar nos dois, ler cifrado (FR-001, D12)
-- [ ] T014 [C1] Retenção de 30 dias de `sincronizacao_operacoes.resposta` (D12)
-- [ ] T015 [C1] Busca por POST em `BR/business/clientes/`, nome em memória sobre decifrado, demais por índice; rota antiga responde 410 (FR-006, SC-005, D4, D5)
-- [ ] T016 [C1] Máscaras nos DTOs de lista e detalhe, e `GET /api/clientes/{id}/documento` (FR-007, FR-008)
-- [ ] T017 [C1] Conferir que HU-29 (resumo fiscal), propostas, contratos e recibos usam o dado completo no servidor (FR-008)
+- [x] T010 [C1] Testes de ida e volta e de ausência em claro por tabela do inventário, com sentinelas (FR-001, SC-001, SC-002) em `TS/seguranca/InventarioCifradoTest.java`
+- [x] T011 [C1] Clientes: `ClienteRepositoryImpl` grava nos dois formatos, lê cifrado com reserva, índices de nome, telefone e e-mail (FR-001, FR-005)
+- [x] T012 [C1] Usuários: `UsuarioRepositoryImpl` com `email_cif` e `email_idx`, `buscarPorEmail` por índice com `IN` das chaves (FR-005, FR-010); conferir `AuthService` e `RecuperacaoSenhaPedido`
+- [x] T013 [C1] [P] Fornecedores, agendamentos, contratos, recibos, assinaturas, entregas, orçamentos, lançamentos, vendas externas e sincronização: gravar nos dois, ler cifrado (FR-001, D12)
+- [x] T014 [C1] Retenção de 30 dias de `sincronizacao_operacoes.resposta` (D12)
+- [x] T015 [C1] Busca por POST em `BR/business/clientes/`, nome em memória sobre decifrado, demais por índice; rota antiga responde 410 (FR-006, SC-005, D4, D5)
+- [x] T016 [C1] Máscaras nos DTOs de lista e detalhe, e `GET /api/clientes/{id}/documento` (FR-007, FR-008)
+- [x] T017 [C1] Conferir que HU-29 (resumo fiscal), propostas, contratos e recibos usam o dado completo no servidor (FR-008)
 
 ## Fase 4: Arquivos (C1)
 
-- [ ] T018 [C1] [P] Teste de arquivo cifrado, formato antigo legível, gravação atômica, hash do conteúdo original (FR-004) em `TS/propostas/ArmazenamentoCifradoTest.java`
-- [ ] T019 [C1] `BR/business/propostas/ArmazenamentoArquivos.java` com cabeçalho `AVC1`; usar em PDFs e fotos do 3D (FR-004)
+- [x] T018 [C1] [P] Teste de arquivo cifrado, formato antigo legível, gravação atômica, hash do conteúdo original (FR-004) em `TS/propostas/ArmazenamentoCifradoTest.java`
+- [x] T019 [C1] `BR/business/propostas/ArmazenamentoArquivos.java` com cabeçalho `AVC1`; usar em PDFs e fotos do 3D (FR-004)
 
 ## Fase 5: Comandos de migração e troca (C2 e C3)
 
-- [ ] T020 [C2] Testes: preencher idempotente e retomável, trava, verificação com divergência proposital, carga de 10.000 (FR-009, SC-003) em `TS/privacidade/MigracaoLgpdTest.java`
-- [ ] T021 [C2] `BR/business/privacidade/MigracaoLgpdRunner.java` com `preencher` e `verificar`, relatório só com contagens (FR-009, D3)
-- [ ] T022 [C3] Testes da troca de chave: login e busca antes, durante e depois; nenhum valor com a chave antiga (FR-010, SC-004) em `TS/privacidade/TrocaChaveTest.java`
-- [ ] T023 [C3] Comando `regravar` (valores, arquivos e índices), com trava e retomada (FR-010)
-- [ ] T024 [C2] `V33_9` de contração, incluída só na versão final, com teste de que nada em claro resta (FR-005, SC-001)
+- [x] T020 [C2] Testes: preencher idempotente e retomável, trava, verificação com divergência proposital, carga de 10.000 (FR-009, SC-003) em `TS/privacidade/MigracaoLgpdTest.java`
+- [x] T021 [C2] `BR/business/privacidade/MigracaoLgpdRunner.java` com `preencher` e `verificar`, relatório só com contagens (FR-009, D3)
+- [x] T022 [C3] Testes da troca de chave: login e busca antes, durante e depois; nenhum valor com a chave antiga (FR-010, SC-004) em `TS/privacidade/TrocaChaveTest.java`
+- [x] T023 [C3] Comando `regravar` (valores, arquivos e índices), com trava e retomada (FR-010)
+- [x] T024 [C2] (pronta em `db/contracao/V34_9`, fora do Flyway; só entra em `db/migration` no lançamento C) `V33_9` de contração, incluída só na versão final, com teste de que nada em claro resta (FR-005, SC-001)
 
 ## Fase 6: Privacidade e titular (C6)
 
-- [ ] T025 [C6] Testes das rotas de `contracts/privacidade.md`: autorização, solicitações, relatório, eliminação com e sem vínculo, retenção, remoção à base incremental (FR-018 a FR-021, FR-023, SC-007)
-- [ ] T026 [C6] Módulo `BR/business/privacidade/` pelo padrão da arquitetura: situação, solicitações, relatório de acesso (FR-018, FR-021)
-- [ ] T027 [C6] Eliminação e anonimização de cliente e fornecedor, com `reter_ate` parametrizado (FR-020, D9)
-- [ ] T028 [C6] Aviso de correção com `documentosJaEmitidos` (FR-019)
-- [ ] T029 [C6] Aviso de privacidade nos PDFs de proposta e contrato (FR-022)
-- [ ] T030 Atualizar `TS/ControllersProtegidosTest.java` (FR-023)
+- [x] T025 [C6] Testes das rotas de `contracts/privacidade.md`: autorização, solicitações, relatório, eliminação com e sem vínculo, retenção, remoção à base incremental (FR-018 a FR-021, FR-023, SC-007)
+- [x] T026 [C6] Módulo `BR/business/privacidade/` pelo padrão da arquitetura: situação, solicitações, relatório de acesso (FR-018, FR-021)
+- [x] T027 [C6] Eliminação e anonimização de cliente e fornecedor, com `reter_ate` parametrizado (FR-020, D9)
+- [x] T028 [C6] Aviso de correção com `documentosJaEmitidos` (FR-019)
+- [x] T029 [C6] Aviso de privacidade nos PDFs de proposta e contrato (FR-022)
+- [x] T030 Atualizar `TS/ControllersProtegidosTest.java` (FR-023)
 
 ## Fase 7: Fechamento da API
 
-- [ ] T031 Parâmetro de retenção fiscal em `application.properties` (D9) e texto do canário fora do git
-- [ ] T032 Conferir `application.properties` e logging: sem SQL com parâmetros, sem `request details` (FR-013)
-- [ ] T033 `mvn test`
-- [ ] T034 Abrir os pull requests da API (lançamentos A e C em PRs separados)
+- [x] T031 Parâmetro de retenção fiscal em `application.properties` (D9) e texto do canário fora do git
+- [x] T032 Conferir `application.properties` e logging: sem SQL com parâmetros, sem `request details` (FR-013)
+- [x] T033 `mvn test`
+- [x] T034 Abrir os pull requests da API (lançamentos A e C em PRs separados)
 
 ## Fase 8: App (C4, C5, C6)
 
