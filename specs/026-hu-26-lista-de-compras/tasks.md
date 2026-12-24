@@ -42,21 +42,21 @@
 
 ### Testes primeiro
 
-- [ ] T022 [P] [C1] Teste de formatação em pt-BR de moeda e quantidades (R$ com vírgula, inteiro para barra), FR-016, em `vidro-app/src/tests/formatoCompras.test.ts`
-- [ ] T023 [P] [C1] Teste da lista: grupos, totais, grupo "Sem fornecedor" com aviso e linha "Material não cadastrado", FR-001, FR-005, FR-008 e FR-017, em `vidro-app/src/tests/ListaCompras.test.tsx`
-- [ ] T024 [P] [C3] Teste da chave "Abater do estoque" (recarrega a lista com `abaterEstoque`) e do aviso de que o estoque não é reservado, FR-007, em `vidro-app/src/tests/ListaCompras.test.tsx`
-- [ ] T025 [P] [C2] Teste e2e: escolher orçamento aprovado, ver a lista, exportar e conferir o arquivo baixado, CA-1 a CA-5, em `vidro-app/e2e/compras.spec.ts`
+- [x] T022 [P] [C1] Teste de formatação em pt-BR de moeda e quantidades (R$ com vírgula, inteiro para barra), FR-016, em `vidro-app/src/tests/formatoCompras.test.ts`
+- [x] T023 [P] [C1] Teste da lista: grupos, totais, grupo "Sem fornecedor" com aviso e linha "Material não cadastrado", FR-001, FR-005, FR-008 e FR-017, em `vidro-app/src/tests/ListaCompras.test.tsx`
+- [x] T024 [P] [C3] Teste da chave "Abater do estoque" (recarrega a lista com `abaterEstoque`) e do aviso de que o estoque não é reservado, FR-007, em `vidro-app/src/tests/ListaCompras.test.tsx`
+- [x] T025 [P] [C2] Teste e2e: escolher orçamento aprovado, ver a lista, exportar e conferir o arquivo baixado, CA-1 a CA-5, em `vidro-app/e2e/compras.spec.ts`
 
 ### Implementação
 
-- [ ] T026 [P] Cliente da API com download autenticado do .xlsx (`fetch` com token, salvar o arquivo) em `vidro-app/src/lib/compras/api.ts` (FR-006)
-- [ ] T027 [C1] `SeletorOrcamento.tsx` listando só orçamentos Aprovados em `vidro-app/src/components/compras/SeletorOrcamento.tsx` (FR-009)
-- [ ] T028 [C1] `ListaCompras.tsx` e `GrupoFornecedor.tsx` portando a tela `Compras` do protótipo (`vidro-docs/prototipo/components/Screens2.tsx`), com necessário, em estoque, a comprar, preço, subtotal e totais, em `vidro-app/src/components/compras/` (CA-1 a CA-4, FR-001, FR-005, FR-016)
-- [ ] T029 [C3] Chave "Abater do estoque" (padrão ligada) e aviso de reserva em `vidro-app/src/components/compras/ListaCompras.tsx` (FR-007)
-- [ ] T030 [C2] Botão "Exportar para Excel" com mensagem de falha "Não foi possível gerar o arquivo. Tente novamente." em `vidro-app/src/components/compras/ListaCompras.tsx` (CA-5, FR-006)
-- [ ] T031 Rota `vidro-app/src/app/sistema/compras/page.tsx`, entrada "Lista de compras" no menu Mais (`vidro-app/src/components/AppShell.tsx`) e atalho a partir do relatório do orçamento aprovado
-- [ ] T032 Estado offline: aviso "Sem conexão. A lista de compras exige conexão.", ações desabilitadas e service worker sem cache de `/api/lista-compras`, em `vidro-app/src/components/compras/ListaCompras.tsx` e na configuração do PWA (FR-012)
-- [ ] T033 [P] Conferir tela e exportação em 320, 390 e 820 px e desktop, sem rolagem horizontal (SC-003)
+- [x] T026 [P] Cliente da API com download autenticado do .xlsx (`fetch` com token, salvar o arquivo) em `vidro-app/src/lib/compras/api.ts` (FR-006)
+- [x] T027 [C1] `SeletorOrcamento.tsx` listando só orçamentos Aprovados em `vidro-app/src/components/compras/SeletorOrcamento.tsx` (FR-009)
+- [x] T028 [C1] `ListaCompras.tsx` e `GrupoFornecedor.tsx` portando a tela `Compras` do protótipo (`vidro-docs/prototipo/components/Screens2.tsx`), com necessário, em estoque, a comprar, preço, subtotal e totais, em `vidro-app/src/components/compras/` (CA-1 a CA-4, FR-001, FR-005, FR-016)
+- [x] T029 [C3] Chave "Abater do estoque" (padrão ligada) e aviso de reserva em `vidro-app/src/components/compras/ListaCompras.tsx` (FR-007)
+- [x] T030 [C2] Botão "Exportar para Excel" com mensagem de falha "Não foi possível gerar o arquivo. Tente novamente." em `vidro-app/src/components/compras/ListaCompras.tsx` (CA-5, FR-006)
+- [x] T031 Rota `vidro-app/src/app/sistema/compras/page.tsx`, entrada "Lista de compras" no menu Mais (`vidro-app/src/components/AppShell.tsx`) e atalho a partir do relatório do orçamento aprovado
+- [x] T032 Estado offline: aviso "Sem conexão. A lista de compras exige conexão.", ações desabilitadas e service worker sem cache de `/api/lista-compras`, em `vidro-app/src/components/compras/ListaCompras.tsx` e na configuração do PWA (FR-012)
+- [x] T033 [P] Conferir tela e exportação em 320, 390 e 820 px e desktop, sem rolagem horizontal (SC-003)
 
 ## Fase 4: Verificação e acabamento
 
