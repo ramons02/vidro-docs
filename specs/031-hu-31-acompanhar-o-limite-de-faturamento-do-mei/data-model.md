@@ -33,6 +33,23 @@ CREATE TABLE vendas_externas (
 CREATE INDEX ix_vendas_externas_data ON vendas_externas (data_venda) WHERE ativo;
 ```
 
+## `V33_1__parametros_mei_vigencia_e_abertura.sql` (decisões de 24/12/2026)
+
+```sql
+ALTER TABLE limites_mei ADD COLUMN vigencia_inicio DATE;
+CREATE TABLE configuracao_mei (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    data_hora_criacao TIMESTAMPTZ NOT NULL DEFAULT now(),
+    ativo BOOLEAN NOT NULL DEFAULT true,
+    unico BOOLEAN NOT NULL DEFAULT true,
+    data_abertura DATE,
+    CONSTRAINT uk_configuracao_mei_unico UNIQUE (unico),
+    CONSTRAINT ck_configuracao_mei_unico CHECK (unico)
+);
+```
+
 ## Leitura
 
-`FaturamentoDTO`: `ano`, `faturamento`, `limite`, `percentual`, `restante`, `excedente`, `aviso` (`NENHUM`, `ATENCAO`, `ULTRAPASSADO`), `semDataConclusao` (`quantidade`, `valor`).
+`FaturamentoDTO`: `ano`, `faturamento`, `limite` (efetivo), `limiteAnual`, `mesesProporcionais` (nulo com limite cheio), `percentual`, `restante`, `excedente`, `aviso` (`NENHUM`, `ATENCAO`, `ULTRAPASSADO`), `limiteHerdadoDe`, `vigenciaInicio`.
+
+Faturamento: `SUM(valor)` de `lancamentos_financeiros` com `tipo = RECEITA`, `situacao = REALIZADO`, ativo e `data_lancamento` no ano, mais `vendas_externas` ativas com `data_venda` no ano.

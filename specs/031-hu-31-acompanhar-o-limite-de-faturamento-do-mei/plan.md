@@ -24,4 +24,4 @@ Módulo `business/faturamento` com duas tabelas e uma consulta sobre orçamentos
 ## Riscos
 
 - Critério de faturamento diferente do da contadora (D1).
-- Esquecer a data de conclusão: mitigado por FR-002.
+- Recebimento não lançado no financeiro: fica fora do total; a venda por fora cobre o que não passa pelo sistema.
