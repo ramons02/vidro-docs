@@ -42,22 +42,22 @@
 
 ### Testes primeiro
 
-- [ ] T022 [P] [C1] Teste da lista: marca "Baixo", aviso do topo no singular e no plural e ausência do aviso sem itens baixos, FR-007 e CA-3, em `vidro-app/src/tests/EstoqueLista.test.tsx`
-- [ ] T023 [P] [C2] Teste de `quantidade.ts`: vírgula decimal, unidade inteira e recusa de zero ou negativo, FR-005, em `vidro-app/src/tests/quantidade.test.ts`
-- [ ] T024 [P] [C2] Teste do formulário de movimento: botão desabilitado durante o envio (toque duplo), mensagem de saldo insuficiente e aviso "Sem conexão. O estoque exige conexão.", FR-006 e FR-012, em `vidro-app/src/tests/MovimentoForm.test.tsx`
-- [ ] T025 [P] [C1] Teste e2e: listar, adicionar item, entrada, saída, saída maior que o saldo, histórico e inativar, CA-1 a CA-4, em `vidro-app/e2e/estoque.spec.ts`
+- [x] T022 [P] [C1] Teste da lista: marca "Baixo", aviso do topo no singular e no plural e ausência do aviso sem itens baixos, FR-007 e CA-3, em `vidro-app/src/tests/EstoqueLista.test.tsx`
+- [x] T023 [P] [C2] Teste de `quantidade.ts`: vírgula decimal, unidade inteira e recusa de zero ou negativo, FR-005, em `vidro-app/src/tests/quantidade.test.ts`
+- [x] T024 [P] [C2] Teste do formulário de movimento: botão desabilitado durante o envio (toque duplo), mensagem de saldo insuficiente e aviso "Sem conexão. O estoque exige conexão.", FR-006 e FR-012, em `vidro-app/src/tests/MovimentoForm.test.tsx`
+- [x] T025 [P] [C1] Teste e2e: listar, adicionar item, entrada, saída, saída maior que o saldo, histórico e inativar, CA-1 a CA-4, em `vidro-app/e2e/estoque.spec.ts`
 
 ### Implementação
 
-- [ ] T026 [P] Cliente da API de estoque em `vidro-app/src/lib/estoque/api.ts` (FR-001 a FR-010)
-- [ ] T027 [P] Conversão e validação de quantidade (vírgula decimal, inteiros por unidade) em `vidro-app/src/lib/estoque/quantidade.ts` (FR-005)
-- [ ] T028 [C1] `EstoqueLista.tsx` portando a tela `Estoque` do protótipo (`vidro-docs/prototipo/components/Screens2.tsx`): busca, filtro de baixos, marca "Baixo" e aviso do topo, em `vidro-app/src/components/estoque/EstoqueLista.tsx` (CA-1, CA-3, FR-002, FR-007)
-- [ ] T029 [C2] `MovimentoForm.tsx` (tipo, quantidade, data de hoje por padrão, observação) em `vidro-app/src/components/estoque/MovimentoForm.tsx` (CA-2, CA-4, FR-003, FR-004)
-- [ ] T030 [C3] `ItemEstoqueForm.tsx` (escolher material ativo, mínimo, alterar mínimo, inativar) em `vidro-app/src/components/estoque/ItemEstoqueForm.tsx` (FR-008, FR-009)
-- [ ] T031 [C4] `HistoricoMovimentos.tsx` em `vidro-app/src/components/estoque/HistoricoMovimentos.tsx` (FR-010)
-- [ ] T032 Rota `vidro-app/src/app/sistema/estoque/page.tsx` e entrada "Estoque" no menu Mais (`vidro-app/src/components/AppShell.tsx`)
-- [ ] T033 Estado offline: aviso, ações desabilitadas e service worker sem cache de `/api/estoque`, em `vidro-app/src/components/estoque/EstoqueLista.tsx` e na configuração do PWA (FR-012, FR-015)
-- [ ] T034 [P] Conferir tela, formulários e histórico em 320, 390 e 820 px e desktop, sem rolagem horizontal e com alvos de toque confortáveis (SC-003)
+- [x] T026 [P] Cliente da API de estoque em `vidro-app/src/lib/estoque/api.ts` (FR-001 a FR-010)
+- [x] T027 [P] Conversão e validação de quantidade (vírgula decimal, inteiros por unidade) em `vidro-app/src/lib/estoque/quantidade.ts` (FR-005)
+- [x] T028 [C1] `EstoqueLista.tsx` portando a tela `Estoque` do protótipo (`vidro-docs/prototipo/components/Screens2.tsx`): busca, filtro de baixos, marca "Baixo" e aviso do topo, em `vidro-app/src/components/estoque/EstoqueLista.tsx` (CA-1, CA-3, FR-002, FR-007)
+- [x] T029 [C2] `MovimentoForm.tsx` (tipo, quantidade, data de hoje por padrão, observação) em `vidro-app/src/components/estoque/MovimentoForm.tsx` (CA-2, CA-4, FR-003, FR-004)
+- [x] T030 [C3] `ItemEstoqueForm.tsx` (escolher material ativo, mínimo, alterar mínimo, inativar) em `vidro-app/src/components/estoque/ItemEstoqueForm.tsx` (FR-008, FR-009)
+- [x] T031 [C4] `HistoricoMovimentos.tsx` em `vidro-app/src/components/estoque/HistoricoMovimentos.tsx` (FR-010)
+- [x] T032 Rota `vidro-app/src/app/sistema/estoque/page.tsx` e entrada "Estoque" no menu Mais (`vidro-app/src/components/AppShell.tsx`)
+- [x] T033 Estado offline: aviso, ações desabilitadas e service worker sem cache de `/api/estoque`, em `vidro-app/src/components/estoque/EstoqueLista.tsx` e na configuração do PWA (FR-012, FR-015)
+- [x] T034 [P] Conferir tela, formulários e histórico em 320, 390 e 820 px e desktop, sem rolagem horizontal e com alvos de toque confortáveis (SC-003)
 
 ## Fase 4: Verificação e acabamento
 
