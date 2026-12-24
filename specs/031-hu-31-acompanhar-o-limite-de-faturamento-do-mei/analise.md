@@ -25,13 +25,16 @@ Rotas, campos e mensagens coerentes. A carga inicial dos limites é dado editáv
 
 ## Decisões tomadas (recomendação adotada)
 
-1. Faturamento pela data de conclusão, não pelo recebimento.
-2. Obras sem data aparecem à parte.
-3. Vendas externas em tabela própria.
-4. Avisos em 80% e 100%.
+1. Faturamento pelo recebimento (decisão do Ramon, 24/12/2026), substituindo a data de conclusão. O aviso de obras sem data deixou de existir.
+2. Vendas externas em tabela própria.
+3. Avisos em 80% e 100%.
+4. Limite proporcional no ano de abertura: parametrizado pela data de abertura do MEI informada pelo administrador (meses até dezembro, mês da abertura inteiro).
+5. Vigência dos novos limites: parametrizada, com data de vigência opcional por limite.
 
-## Lacunas em aberto
+## Lacunas decididas
 
-1. A contadora conta o faturamento por conclusão, recebimento ou emissão da nota?
-2. Qual é o limite proporcional se o MEI abriu no meio do ano (informar o valor à mão no limite do ano).
-3. A vigência dos novos limites depende de condição orçamentária citada por uma fonte.
+1. Momento que conta como faturamento: recebimento. Recibos não são somados, para não duplicar.
+2. Limite proporcional na abertura: parametrizado (FR-011).
+3. Vigência dos novos limites: parametrizada (FR-010).
+
+Restam a confirmar com a contadora apenas os valores dos limites e a condição orçamentária da LC 238/2026, ambos editáveis.
