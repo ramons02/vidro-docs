@@ -51,23 +51,23 @@
 
 ### Testes primeiro
 
-- [ ] T031 [P] [C4] Teste de `compartilhar.ts`: normaliza telefone, monta o link do WhatsApp, usa o compartilhamento com arquivo quando existe e cai no download mais link quando não, FR-009, em `vidro-app/src/tests/compartilhar.test.ts`
-- [ ] T032 [P] [C1] Teste dos componentes `ContratoPapel` e `ReciboPapel` e da troca de abas com os campos do documento, CA-1 e CA-2, em `vidro-app/src/tests/DocumentosAbas.test.tsx`
-- [ ] T033 [P] [C5] Teste do `EditorModelo`: aviso de modelo de exemplo, campo desconhecido, contagem de caracteres, FR-011 e FR-012, em `vidro-app/src/tests/EditorModelo.test.tsx`
-- [ ] T034 [P] [C1] Teste dos formulários: botão desabilitado durante o envio e aviso "Sem conexão. Contratos e recibos exigem conexão.", FR-015, em `vidro-app/src/tests/DocumentosOffline.test.tsx`
-- [ ] T035 [P] [C1] Teste e2e: gerar contrato, gerar recibo, PDF, envio e edição do modelo, CA-1 a CA-5, em `vidro-app/e2e/documentos.spec.ts`
+- [x] T031 [P] [C4] Teste de `compartilhar.ts`: normaliza telefone, monta o link do WhatsApp, usa o compartilhamento com arquivo quando existe e cai no download mais link quando não, FR-009, em `vidro-app/src/tests/compartilhar.test.ts`
+- [x] T032 [P] [C1] Teste dos componentes `ContratoPapel` e `ReciboPapel` e da troca de abas com os campos do documento, CA-1 e CA-2, em `vidro-app/src/tests/DocumentosAbas.test.tsx`
+- [x] T033 [P] [C5] Teste do `EditorModelo`: aviso de modelo de exemplo, campo desconhecido, contagem de caracteres, FR-011 e FR-012, em `vidro-app/src/tests/EditorModelo.test.tsx`
+- [x] T034 [P] [C1] Teste dos formulários: botão desabilitado durante o envio e aviso "Sem conexão. Contratos e recibos exigem conexão.", FR-015, em `vidro-app/src/tests/DocumentosOffline.test.tsx`
+- [x] T035 [P] [C1] Teste e2e: gerar contrato, gerar recibo, PDF, envio e edição do modelo, CA-1 a CA-5, em `vidro-app/e2e/documentos.spec.ts`
 
 ### Implementação
 
-- [ ] T036 [P] Cliente da API com download autenticado de PDF em `vidro-app/src/lib/documentos/api.ts` (FR-008)
-- [ ] T037 [P] `compartilhar.ts` (compartilhamento do aparelho com o PDF, alternativa de baixar e abrir `wa.me`) em `vidro-app/src/lib/documentos/compartilhar.ts` (CA-4, FR-009)
-- [ ] T038 [C1] `ContratoPapel.tsx` e `FormGerarContrato.tsx` portando a tela `Contratos` do protótipo (`vidro-docs/prototipo/components/Screens2.tsx`), com entrada, prazo, garantia e complemento, em `vidro-app/src/components/documentos/` (CA-1, FR-001, FR-003)
-- [ ] T039 [C2] `ReciboPapel.tsx` e `ReciboForm.tsx` (valor sugerido, soma, cancelar) em `vidro-app/src/components/documentos/` (CA-2, FR-005, FR-006, FR-007)
-- [ ] T040 [C3] Botões "Gerar PDF" e "Enviar por WhatsApp" nos dois documentos, com aviso "Cliente sem telefone cadastrado. Anexe o PDF manualmente." em `vidro-app/src/components/documentos/` (CA-3, CA-4, FR-008, FR-009)
-- [ ] T041 [C5] `EditorModelo.tsx` (título, texto, valores padrão, lista de campos permitidos, aviso de exemplo) em `vidro-app/src/components/documentos/EditorModelo.tsx` (CA-5, FR-010, FR-011, FR-012)
-- [ ] T042 Rota `vidro-app/src/app/sistema/documentos/page.tsx`, entrada "Contratos e recibos" no menu Mais (`vidro-app/src/components/AppShell.tsx`) e atalho a partir do relatório do orçamento aprovado
-- [ ] T043 Estado offline: aviso, ações desabilitadas e service worker sem cache de `/api/contratos` e `/api/recibos`, na configuração do PWA e em `vidro-app/src/components/documentos/` (FR-015, FR-019)
-- [ ] T044 [P] Conferir telas, formulários e editor em 320, 390 e 820 px e desktop, sem rolagem horizontal (SC-003)
+- [x] T036 [P] Cliente da API com download autenticado de PDF em `vidro-app/src/lib/documentos/api.ts` (FR-008)
+- [x] T037 [P] `compartilhar.ts` (compartilhamento do aparelho com o PDF, alternativa de baixar e abrir `wa.me`) em `vidro-app/src/lib/documentos/compartilhar.ts` (CA-4, FR-009)
+- [x] T038 [C1] `ContratoPapel.tsx` e `FormGerarContrato.tsx` portando a tela `Contratos` do protótipo (`vidro-docs/prototipo/components/Screens2.tsx`), com entrada, prazo, garantia e complemento, em `vidro-app/src/components/documentos/` (CA-1, FR-001, FR-003)
+- [x] T039 [C2] `ReciboPapel.tsx` e `ReciboForm.tsx` (valor sugerido, soma, cancelar) em `vidro-app/src/components/documentos/` (CA-2, FR-005, FR-006, FR-007)
+- [x] T040 [C3] Botões "Gerar PDF" e "Enviar por WhatsApp" nos dois documentos, com aviso "Cliente sem telefone cadastrado. Anexe o PDF manualmente." em `vidro-app/src/components/documentos/` (CA-3, CA-4, FR-008, FR-009)
+- [x] T041 [C5] `EditorModelo.tsx` (título, texto, valores padrão, lista de campos permitidos, aviso de exemplo) em `vidro-app/src/components/documentos/EditorModelo.tsx` (CA-5, FR-010, FR-011, FR-012)
+- [x] T042 Rota `vidro-app/src/app/sistema/documentos/page.tsx`, entrada "Contratos e recibos" no menu Mais (`vidro-app/src/components/AppShell.tsx`) e atalho a partir do relatório do orçamento aprovado
+- [x] T043 Estado offline: aviso, ações desabilitadas e service worker sem cache de `/api/contratos` e `/api/recibos`, na configuração do PWA e em `vidro-app/src/components/documentos/` (FR-015, FR-019)
+- [x] T044 [P] Conferir telas, formulários e editor em 320, 390 e 820 px e desktop, sem rolagem horizontal (SC-003)
 
 ## Fase 4: Verificação e acabamento
 
