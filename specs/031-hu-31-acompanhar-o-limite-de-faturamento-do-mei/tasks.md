@@ -5,12 +5,12 @@
 
 ## Fase 1: API
 
-- [ ] T001 [P] [C1] Testes do cálculo: percentual, limiares 79,99, 80, 99,99 e 100, excedente, ano sem limite, em `TS/faturamento/CalculoFaturamentoTest.java` (FR-003, FR-004, SC-001)
-- [ ] T002 [P] [C1] Testes da consulta: conclusão no ano, sem data, externas, fuso, em `TS/faturamento/FaturamentoConsultaTest.java` (FR-001, FR-002, SC-002, CA-1 a CA-4)
-- [ ] T003 Migrações em `vidro-api/src/main/resources/db/migration/`, com número maior que o da última aplicada (FR-005, FR-006)
-- [ ] T004 [P] [C2] [C3] Testes de limites e vendas externas, autorização e log, em `TS/faturamento/` (FR-005, FR-006, FR-008, CA-5 a CA-7)
-- [ ] T005 `CalculoFaturamento`, `FaturamentoConsulta`, serviço, repositórios e `FaturamentoController` em `BR/business/faturamento/` (FR-001 a FR-006, FR-008)
-- [ ] T006 Atualizar `TS/ControllersProtegidosTest.java` (FR-008)
+- [x] T001 [P] [C1] Testes do cálculo: percentual, limiares 79,99, 80, 99,99 e 100, excedente, ano sem limite, em `TS/faturamento/CalculoFaturamentoTest.java` (FR-003, FR-004, SC-001)
+- [x] T002 [P] [C1] Testes da consulta: conclusão no ano, sem data, externas, fuso, em `TS/faturamento/FaturamentoConsultaTest.java` (FR-001, FR-002, SC-002, CA-1 a CA-4)
+- [x] T003 Migrações em `vidro-api/src/main/resources/db/migration/`, com número maior que o da última aplicada (FR-005, FR-006)
+- [x] T004 [P] [C2] [C3] Testes de limites e vendas externas, autorização e log, em `TS/faturamento/` (FR-005, FR-006, FR-008, CA-5 a CA-7)
+- [x] T005 `CalculoFaturamento`, `FaturamentoConsulta`, serviço, repositórios e `FaturamentoController` em `BR/business/faturamento/` (FR-001 a FR-006, FR-008)
+- [x] T006 Atualizar `TS/ControllersProtegidosTest.java` (FR-008)
 
 ## Fase 2: App
 
