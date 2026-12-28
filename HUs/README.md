@@ -60,6 +60,7 @@ As fases seguem o `ESBOCO.md`: **MVP**, **F2** (segunda entrega) e **F3** (terce
 | [HU-31](HU-31-acompanhar-o-limite-de-faturamento-do-mei.md) | Acompanhar o limite de faturamento do MEI | Financeiro | F2 | Rascunho |
 | [HU-32](HU-32-proteger-dados-pessoais-conforme-a-lgpd.md) | Proteger dados pessoais conforme a LGPD | Segurança e privacidade | F2 | Rascunho |
 | [HU-33](HU-33-maquete-3d-pronta-com-ferragens.md) | Mostrar a maquete 3D pronta da peça, com a lista de ferragens | Orçamentos | F3 | Implementada |
+| [HU-34](HU-34-maquete-3d-de-vidro-temperado-blindex.md) | Mostrar a maquete 3D de vidro temperado (Blindex) com alumínio apenas de fixação | Orçamentos | F3 | Especificada |
 
 Situações possíveis: `Rascunho`, `Pronta`, `Especificada`, `Implementada`, `Descartada`.
 

@@ -2,7 +2,7 @@
 
 **Branch**: `033-hu-33-maquete-3d-pronta-com-ferragens`
 **Criada em**: 2026-12-24
-**Status**: Implementada
+**Status**: Implementada (revisada pela [HU-34](../034-hu-34-maquete-3d-blindex/spec.md): janelas e portas de vidro temperado passam ao padrão Blindex; o desenho de alumínio completo vale só para a esquadria cadastrada)
 **Origem**: [HUs/HU-33-maquete-3d-pronta-com-ferragens.md](../../HUs/HU-33-maquete-3d-pronta-com-ferragens.md)
 **Módulo / Fase**: Orçamentos / F3
 
