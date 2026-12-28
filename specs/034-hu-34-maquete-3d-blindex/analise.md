@@ -36,6 +36,12 @@ Rotas, tipos, estilos, famílias, mensagens e limites coerentes entre spec, plan
 4. Sem furos desenhados; ferragens que abraçam o vidro.
 5. Lista sugerida por modelo, calculada pela própria maquete.
 
+## Verificação após a implementação
+
+- App: 1403 testes passando, lint e tsc limpos, CI verde (PR 53 do vidro-app).
+- e2e do 3D: 33 testes (24 famílias Blindex, 6 esquadrias de alumínio, 3 larguras), com cada PNG aberto e conferido a olho: vidro como peça principal, trilhos, cantoneiras e ferragens, sem moldura.
+- Achado: o reflexo do ambiente e as faixas de brilho no vidro fizeram a maquete parecer vidro temperado; a dobradiça vidro com vidro da porta camarão foi engrossada.
+
 ## Lacunas em aberto
 
 1. Nomes reais das ferragens e do kit da vidraçaria (roldana, cantoneira de roldana, cavalete, dobradiça de canto e de box, pivô, aranha) e os tipos usados por produto.

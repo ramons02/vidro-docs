@@ -2,7 +2,7 @@
 
 **Branch**: `034-hu-34-maquete-3d-blindex`
 **Criada em**: 2026-12-28
-**Status**: Especificada
+**Status**: Implementada
 **Origem**: [HUs/HU-34-maquete-3d-de-vidro-temperado-blindex.md](../../HUs/HU-34-maquete-3d-de-vidro-temperado-blindex.md)
 **Módulo / Fase**: Orçamentos / F3
 **Revisa**: [HU-33](../033-hu-33-maquete-3d-pronta-com-ferragens/spec.md)
