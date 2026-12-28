@@ -7,6 +7,8 @@
 **Módulo:** Orçamentos
 **Fase:** F3
 
+> **Revisada pela [HU-34](HU-34-maquete-3d-de-vidro-temperado-blindex.md):** a maquete de janelas e portas desta HU desenhava esquadrias de alumínio completas, mas a vidraçaria vende vidro temperado (Blindex). O desenho de alumínio completo vale agora só para a esquadria de alumínio cadastrada; o vidro temperado segue o padrão Blindex. O histórico abaixo fica como foi aprovado.
+
 ## Critérios de aceite
 1. **Dado** um item de janela de correr de 2 folhas, **quando** o 3D for aberto, **então** mostra a maquete pronta: marco, trilhos, duas folhas em planos diferentes, vidro, fecho, puxador e roldanas, nas proporções das medidas.
 2. **Dado** um item de qualquer outro modelo do catálogo (janelas de 1, 3, 4 e 6 folhas, maxim-ar, basculante, pivotante, fixa; portas de abrir, de correr, pivotante e camarão; box frontal, de canto e de abrir; guarda-corpo, sacada, cortina de vidro, divisória, vitrine e fachada), **quando** o 3D for aberto, **então** mostra a maquete pronta daquele modelo, com as ferragens dele.
