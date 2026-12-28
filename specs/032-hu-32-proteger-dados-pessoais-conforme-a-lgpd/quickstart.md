@@ -30,6 +30,8 @@
 
 ## Texto-modelo do aviso de privacidade (proposta e contrato)
 
+Revisado pela [HU-35](../035-hu-35-aviso-de-privacidade/spec.md): o PDF passa a trazer um bloco de 3 a 4 linhas e a página `/privacidade` traz o texto completo. O modelo abaixo fica como histórico.
+
 "Usamos seus dados (nome, contato, endereço e documento) para elaborar o orçamento, executar o serviço e cumprir obrigações fiscais. Você pode pedir acesso, correção ou eliminação dos seus dados pelo contato da vidraçaria, e responderemos em até 15 dias."
 
 Automatizados: `mvn test`; `npm test`, `npm run typecheck`, `npm run build`, `npm run test:e2e`; `scripts/verificar.sh` na infra.
