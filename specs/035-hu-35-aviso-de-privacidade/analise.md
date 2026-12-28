@@ -43,3 +43,9 @@ Rotas, campo, limite de 120, mensagens, ordem das linhas do bloco e decisões de
 2. Prazo de guarda real (hoje genérico, "pelo prazo exigido pela legislação fiscal e contratual").
 3. Existência de encarregado (DPO) ou de um e-mail de privacidade dedicado: enquanto não houver, o campo opcional cobre.
 4. Valor correto de `ARTE_VIDROS_URL_PUBLICA` em produção (conferir na implantação).
+
+## Verificação após a implementação
+
+- API (PR 56 do vidro-api): suite completa sem falhas, CI verde. Achado: o teste do caminho legado da contração (`ContracaoLgpdTest`) para o banco antes da V34_6 e o inventário consultava a coluna nova, que ainda não existe ali; corrigido com a lista `InventarioProtegido.POSTERIORES`, só para colunas criadas depois da V34_6.
+- App (PR 55 do vidro-app): 1408 testes passando, lint, typecheck e build limpos, CI verde; `/privacidade` sai como página estática no build.
+- Bloco conferido por extração de texto do PDF (proposta e o `DocumentoPdf` usado por contrato e recibo), com e sem contato de privacidade.

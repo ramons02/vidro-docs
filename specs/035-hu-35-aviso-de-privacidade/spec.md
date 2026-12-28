@@ -2,7 +2,7 @@
 
 **Branch**: `035-hu-35-aviso-de-privacidade`
 **Criada em**: 2026-12-28
-**Status**: Especificada
+**Status**: Implementada
 **Origem**: [HUs/HU-35-aviso-de-privacidade.md](../../HUs/HU-35-aviso-de-privacidade.md)
 **Módulo / Fase**: Segurança e privacidade / F3
 **Complementa**: [HU-32](../032-hu-32-proteger-dados-pessoais-conforme-a-lgpd/spec.md) (FR-022)
